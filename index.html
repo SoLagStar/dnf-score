@@ -211,7 +211,170 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   .profession{grid-template-columns:1fr}
   .percent input{font-size:15px}
 }
+/* Form guidance and numeric overrides */
+.region{height:36px;width:auto;max-width:142px;padding:4px 23px 4px 12px;border-color:#42675d;color:var(--mint);font-weight:620;font-size:14px;background:#132b29}
+.ribbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.ribbon>div{display:flex;gap:9px;align-items:center;min-width:0;font-size:14px;color:#d1dfdc;padding:11px 12px;border-top:1px solid #41605c;background:linear-gradient(180deg,#1c333350,transparent);transition:border-color .16s}
+.ribbon i,#tune>summary i{color:var(--gold);font-size:12px;font-style:normal;letter-spacing:.06em}
+.ribbon b{font-size:12px;font-weight:540;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ribbon [data-state=done]{border-color:#81c5a9}
+.ribbon [data-state=done] b{color:var(--mint)}
+.ribbon [data-state=error]{border-color:var(--bad)}
+.ribbon [data-state=error] b{color:var(--bad)}
+.typeHint{display:flex;align-items:center;align-self:end;min-height:46px;color:#9ec5bb;font-size:14px}
+.typeHint:before{content:"";width:6px;height:6px;border-radius:50%;margin:0 9px;background:#78bba9;box-shadow:0 0 0 4px #4bb39413}
+#directLabel,#krGrades,#krRegister,#quickStacks label,#krReview,#krReview label,.branch{margin-top:14px}
+#krReview summary{font-size:14px;color:var(--mint)}
+#krReview[open],.branch{border-left:2px solid #73988b;padding-left:12px}
+#krReview[open]>summary{padding-block:4px}
+#krLineRow .tip{margin:0}
+#tune>summary span{font-size:17px}#tune>summary i{margin-right:8px}
+.verifyRow,.presets,.autoRead{display:flex;align-items:center;gap:10px}
+.verifyRow{justify-content:space-between;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.verifyRow .tip{margin:0}
+.presets{margin:9px 0 2px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.presets button{padding:7px 14px;background:#102a29}
+.presets button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:var(--green)}
+#quickSum{display:grid;grid-template-columns:4.7em repeat(3,minmax(0,1fr));gap:6px;margin:13px 0}
+#quickSum.twoBands{grid-template-columns:4.7em repeat(2,minmax(0,1fr))}
+#quickSum button,#quickSum>span{display:grid;align-content:center;gap:4px;text-align:center;line-height:1.45;padding:7px 0;font-variant-numeric:tabular-nums}
+#quickSum>span{text-align:left}
+#quickSum b{font-weight:600;font-size:14px}
+#quickSum small{font-size:12px;white-space:nowrap;font-weight:400}
+#quickSum.singleTotal small:last-child{display:none}
+@media(max-width:360px){#quickSum{gap:4px}#quickSum small{font-size:11px}}
+.checklist{margin:15px 0 0;border:1px solid #7c9a802b;background:#0b191b59;padding:11px 14px;border-radius:11px;font-size:14px}
+.checklist strong{font-weight:600;color:var(--gold)}
+.checklist.ready strong{color:var(--mint)}
+.checklist p.tip{margin:3px 0 0;color:#c4d5ce}
+.autoRead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13px;align-content:center}
+.autoRead span{grid-column:span 2;color:var(--muted)}
+.autoRead b{font-weight:550;color:var(--mint);line-height:1.5}
+.autoRead button{padding-left:0}
+#regChoiceRow label{color:var(--gold)}
+#nextNote,#nextHeading{overflow-wrap:anywhere}
+@media(max-width:920px){
+  .ribbon{gap:6px}
+  .ribbon>div{padding-inline:7px;gap:5px}
+}
+@media(max-width:780px){
+  .ribbon{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin-top:12px}
+  .ribbon>div{font-size:13px;padding-block:6px}
+  .ribbon b,.ribbon i{font-size:11px}
+  .region{font-size:13px;height:32px;padding-left:8px;max-width:106px}
+  .topActions{gap:5px}
+  .typeHint{font-size:12px;line-height:1.55;justify-content:center}
+  #krLineRow label{display:grid;grid-template-columns:1fr minmax(0,1.4fr)}
+  .autoRead{grid-template-columns:1fr;gap:2px}
+  .autoRead span{grid-column:auto}
+  .autoRead button{text-align:left;padding:2px 0}
+  .presets{gap:6px}.presets button{padding:6px 10px}
+  .verifyRow button{flex:none}
+}
+@media(max-width:420px){
+  .brand{font-size:14px}
+  .brand svg{width:23px}
+  .region{font-size:12px;padding:3px 4px;width:84px}
+  .topActions #share{padding:6px;font-size:11px}
+  #krGrades .grid,#openingFields,#tune .grid:has(#specialGroup:not([hidden])){grid-template-columns:1fr}
+  .ribbon i{display:none}
+}
+@media(max-width:365px){.brand svg{display:none}.typeHint{min-height:0;justify-content:start}.topActions{gap:2px}}
+.inlineBox{margin-top:13px}
+.inlineBox summary{color:var(--mint);font-size:13px;width:fit-content}
+.inlineBox[open]{border-radius:11px;padding:12px 14px;background:#142b2b}
+.inlineBox summary:after{width:5px;height:5px}
+.guideList{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 15px;margin:14px 0;font-size:14px;line-height:1.65}
+.guideList dt{margin:0;color:var(--gold);font-weight:600}
+.guideList dd{margin:0;color:#d4e8e1;overflow-wrap:anywhere}
+#readingGuide[open]{border:1px solid #34534b}
+#readingGuide summary{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:430px){
+  .guideList{display:block}
+  .guideList dt{font-size:13px;margin-top:10px}
+  .guideList dd{margin-top:3px}
+}
+.pasteLine{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;margin-top:9px}
+.pasteLine button{font-size:13px;min-height:42px;padding:9px 12px}
+#pasteValues{display:block;resize:vertical;font-size:15px;width:100%;margin-top:5px;border-radius:8px;background:#0b191c;color:var(--ink);padding:9px 10px;border:1px solid var(--line2);font-family:inherit}
+#pasteStatus.error,#sumPreview.error,#gradePreview.error{color:var(--bad)}
+#sumTool .sheetActions,#gradeTool .sheetActions{align-items:center}
+#sumTool button,#gradeTool button{padding:8px 14px}
+#krWhich,#gradeInputs label{overflow-wrap:anywhere}
+#krWhich{border-left:3px solid #558c7f;padding:5px 10px;color:#c8dfd6;background:#122c2b}
+#gradeInputs{align-items:end}
+@media(max-width:500px){#gradeInputs{grid-template-columns:1fr}}
+.pointsBox{display:flex;gap:6px;align-items:center}
+.pointsBox button{padding:8px 10px;font-size:13px;min-height:42px}
+.pointsBox button[aria-pressed=true]{border-color:var(--mint)}
+#pairPresets{margin-top:12px;gap:7px}
+#pairPresets button{padding:7px 9px;font-size:12px}
+#pairPresets span{flex-basis:100%}
+@media(max-width:480px){
+  .pointsBox button{padding-inline:6px;font-size:12px}
+  .pointsBox input::placeholder{font-size:0}
+  .pasteLine{grid-template-columns:1fr}
+  #pairPresets button{flex-basis:46%;flex-grow:1}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.sheetActions{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-top:6px}
+.sheetActions button{padding-left:0}
+.sheetActions .tip{flex:1 0 170px}
+#proof{margin-top:22px}
+#proof .heading{flex-wrap:wrap;margin-bottom:12px}
+#proof .heading .muted{font-size:13px}
+#proof .proofIntro{font-size:14px;color:#c6dbd6}
+#proof .proofIntro strong{font-weight:550;color:var(--gold)}
+.proofStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 22px}
+.proofStats>div{display:flex;flex-direction:column;gap:3px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#0b191c}
+.proofStats>div:first-child{border-color:#416958;background:#18372f}
+.proofStats b{font-weight:720;font-size:clamp(23px,2.3vw,30px);color:#e6f5ef;letter-spacing:-.02em}
+.proofStats span{color:#c0d6cd;font-size:14px}
+.proofStats small{font-size:12px;color:var(--muted)}
+.proofStats>div:first-child b,.proofLine b{color:var(--mint)}
+.proofStats>div:last-child b{color:#f3bda5}
+#proofJob{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;background:#112827;border-left:3px solid #598e82;border-radius:0 10px 10px 0;font-size:14px;padding:12px 15px;margin:0 0 23px}
+#proofJob strong{color:var(--mint);font-weight:600}
+#proofJob small{font-size:12px;color:var(--muted);width:100%}
+.proofBars{padding:0 0 6px}
+.proofBars h3{margin-bottom:16px;color:var(--gold);font-size:15px}
+.proofLine{font-size:14px;display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(120px,3fr) 180px;gap:16px;align-items:center;margin:12px 0}
+.proofLine span:last-child{text-align:right}
+.proofLine b{padding-left:5px;font-weight:650}
+.proofRail{width:100%;height:10px;background:#233a3b;border-radius:5px;overflow:hidden}
+.proofRail i{display:block;border-radius:6px;background:#568690;height:100%}
+.proofLine:last-child i{background:#80d7b0}
+.proofDetails{border-top:1px solid var(--line);padding-top:15px}
+.proofDetails table{font-size:14px;margin:15px 0;width:100%;border-collapse:collapse;text-align:right}
+.proofDetails th,.proofDetails td{border-bottom:1px solid var(--line);padding:9px 4px}
+.proofDetails th{color:var(--muted);font-size:13px;font-weight:500}
+.proofDetails th:first-child,.proofDetails td:first-child{text-align:left}
+.proofDetails:not(#fieldProof) tr:nth-last-child(2) td{color:var(--mint);background:#16312e}
+.proofDetails+.proofDetails{margin-top:15px}
+#fieldProof td:nth-child(2){color:var(--muted)}
+#fieldProof td:nth-child(5){color:#f3bda5}
+.proofDetails .tip{margin-top:10px}
+@media(max-width:870px){
+  .proofStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proofLine{gap:10px;font-size:13px;grid-template-columns:192px 1fr 154px}
+}
+@media(max-width:690px){
+  #proof{margin-top:14px}
+  .proofStats{gap:8px;margin-top:15px}
+  .proofStats>div{padding:10px;overflow-wrap:anywhere}
+  .proofStats span{font-size:12px}
+  .proofStats b{font-size:clamp(18px,5.4vw,23px)}
+  .proofStats small{font-size:11px}
+  .proofLine{grid-template-columns:minmax(0,1fr) auto;font-size:12px;gap:6px}
+  .proofLine .proofRail{grid-row:2;grid-column:span 2;height:7px}
+  .proofDetails table,.proofDetails tbody,.proofDetails td{display:block}
+  .proofDetails thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .proofDetails tr{border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 0;gap:6px}
+  .proofDetails td{font-size:12px;padding:3px 0;overflow-wrap:anywhere;border:0}
+  .proofDetails td:first-child{font-weight:630;text-align:left}
+  .proofDetails td:before{display:block;color:var(--muted);font-size:11px;content:attr(data-col)}
+  .proofDetails:not(#fieldProof) tr:nth-last-child(2){background:#16312e}
+}
 </style>
 </head>
 <body>
@@ -222,13 +385,21 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <span>DNF <b>面板试算</b></span>
   </div>
   <div class="topActions">
-    <span class="badge">国服 · Lv.115</span>
+    <select form="inputs" name="region" class="region" aria-label="面板来源">
+      <option value="cn">国服试算</option><option value="kr">韩服对照</option>
+    </select>
     <button id="share" type="button" hidden>复制页面链接</button>
   </div>
 </header>
 <div class="intro">
   <h1>输出装备分计算器</h1>
-  <p>选择转职，抄下站街面板的六个数字，再核对技能和登记。数据只在本机参与计算。</p>
+  <p id="introNote">填六项城镇属性可先看粗估。要比较装备分，请继续核对冷却、技能、登记与第 04 组基础技伤。</p>
+  <div class="ribbon" aria-label="填写进度">
+    <div id="tagPanel"><i>01</i><span>城镇面板</span><b>0 / 6</b></div>
+    <div id="tagSkills"><i>02</i><span>技能等级</span><b>参考</b></div>
+    <div id="tagBuff"><i>03</i><span>增益登记</span><b>参考</b></div>
+    <div id="tagTune"><i>04</i><span>技伤换算</span><b>参考</b></div>
+  </div>
 </div>
 <div class="mobileScore" aria-hidden="true"></div>
 <div class="layout">
@@ -237,8 +408,37 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   <div class="heading"><h2><i>01</i>城镇面板</h2><button type="button" class="subtle" id="clearPanel">清空本次填写</button></div>
   <div class="grid profession">
     <label>转职<select name="job"></select></label>
-    <label>输出类型<select name="type"></select></label>
+    <label id="typeField">输出类型<select name="type"></select></label>
+    <div id="fixedType" class="typeHint" hidden></div>
   </div>
+  <label id="directLabel" hidden>攻击力的填写方式<select name="krDirect">
+    <option value="0">强化 +12 起 · 填独立攻击力</option>
+    <option value="1">低强化或三攻有差异 · 填物攻或魔攻</option>
+  </select></label>
+  <details id="readingGuide" class="inlineBox">
+    <summary id="guideTitle">按转职查看填写清单</summary>
+    <dl class="guideList">
+      <dt>城镇面板</dt><dd id="guideCard"></dd>
+      <dt>技能窗口</dt><dd id="guideSkills"></dd>
+      <dt>增益登记</dt><dd id="guideBuff"></dd>
+      <dt>技伤换算</dt><dd id="guideBases"></dd>
+      <dt id="guideIfTitle">按需核对</dt><dd id="guideIf"></dd>
+    </dl>
+    <div class="sheetActions">
+      <button type="button" class="subtle" id="copyGuide">复制核对清单</button>
+      <span class="tip">仅复制所需项目，不含角色属性值。保存已填数值请用下方的填写单。</span>
+    </div>
+  </details>
+  <details id="pasteBox" class="inlineBox">
+    <summary>粘贴面板数字或上次填写单</summary>
+    <p class="tip" id="pasteHelp"></p>
+    <div class="pasteLine">
+      <label>按顺序粘贴<textarea rows="2" id="pasteValues" aria-describedby="pasteHelp" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="用空格、制表符或换行分隔"></textarea></label>
+      <button type="button" id="pasteApply">填入面板</button>
+    </div>
+    <div class="sheetActions"><button type="button" class="subtle" id="copyInputs" disabled>复制当前填写单</button><span class="tip">自行保存，下次粘贴即可恢复。仅含计算所需的选项和数值。</span></div>
+    <p id="pasteStatus" role="status" class="tip"></p>
+  </details>
   <div class="panelColumns">
     <div class="panelSide">
       <h3>角色信息</h3>
@@ -250,25 +450,44 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
       <h3>装备攻击信息</h3>
       <label>攻击强化<span class="box percent"><input name="inc" inputmode="decimal" placeholder="如 71,104.5" maxlength="24" required></span></label>
       <label>攻击强化增幅<span class="box percent"><input name="amp" inputmode="decimal" placeholder="如 135.6" maxlength="24" required></span></label>
-      <label>技能伤害<span class="box percent"><input name="damage" inputmode="decimal" placeholder="完整百分数" maxlength="30" required></span></label>
+      <label><span id="damageLabel">技能伤害</span><span class="box percent"><input name="damage" inputmode="decimal" placeholder="完整百分数" maxlength="30" required></span></label>
     </div>
   </div>
-  <p class="tip">技能伤害填右栏完整数字，可直接粘贴逗号和 %。已显示在面板上的加成只计一次。</p>
-  <div class="coolRow">
-    <label>减少冷却时间（可选）<span class="box percent"><input name="reduction" inputmode="decimal" maxlength="12" placeholder="如 34.2" aria-describedby="coolNote"></span></label>
-    <p class="tip" id="coolNote"></p>
+  <p class="tip" id="panelHelp">填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。</p>
+  <div class="coolRow" id="krLineRow" hidden>
+    <label>面板外单列终伤<select name="krLines"></select></label>
+    <p class="tip">只用于韩服官网。核对面板外两条单列的「최종 데미지 증가」。没有该项或已计入总数就选 0%，两条都已计入时选 0% 与 0%。</p>
+  </div>
+  <div class="coolRow" id="coolFromCard">
+    <label>减少冷却时间<span class="box percent"><input name="reduction" inputmode="decimal" maxlength="12" placeholder="如 34.2" aria-describedby="coolNote"></span></label>
+    <div><p class="tip" id="coolNote"></p><button id="enterCount" type="button" class="subtle" aria-controls="coolChoice">改填真谛冷却档数</button></div>
   </div>
   <div class="coolRow" id="coolChoice" hidden>
-    <label>真谛冷却档数<select name="cdChoice"><option value="">暂不折算</option></select></label>
-    <p class="tip">只有读数不能确定档数时才需核对。查看真谛里选择了几次减少 8% 冷却时间。每次折算 4%，不要把其他冷却算进去。</p>
+    <label>真谛冷却档数<select name="cdChoice" aria-describedby="countHelp"><option value="">暂不折算</option></select></label>
+    <div><p class="tip" id="countHelp">只数真谛中「减少 8% 冷却时间」的选择次数，每档折算 4%。不要计入其他冷却。</p><button id="enterReading" type="button" class="subtle" aria-controls="coolFromCard">改填面板冷却</button></div>
   </div>
 </section>
 <section>
   <div class="heading"><h2><i>02</i>技能最终等级</h2><button id="resetSkills" type="button" class="subtle">恢复参考等级</button></div>
-    <p class="tip lead">打开技能栏，按当前生效的总等级核对。预选值仅供参考，换算规则为估计。</p>
+    <p class="tip lead" id="levelHelp">按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。</p>
   <div id="levels"></div>
   <p class="tip" id="attackNote"></p>
   <div id="skills"></div>
+  <div id="krGrades" hidden>
+    <p class="tip" id="krWhich"></p>
+    <div class="grid">
+      <label>普通额外等级合计<select name="krNormal" aria-describedby="krWhich"></select></label>
+      <label><span id="lateLabel"></span><select name="krLate"><option value="1">额外 +1 级</option><option value="0">无额外等级</option></select></label>
+      <label id="specialSkillField"><span id="specialSkillLabel"></span><select name="krSpecial"></select></label>
+    </div>
+    <details class="inlineBox" id="gradeTool">
+      <summary>按技能分别选加级，帮我合计</summary>
+      <p class="tip">只选技能说明中额外加了几级。无加级保留 +0。已单列的等级和 95 级被动不在这里重复选。</p>
+      <div class="grid" id="gradeInputs"></div>
+      <div class="sheetActions"><button type="button" id="gradeApply">使用合计</button><span class="tip" role="status" id="gradePreview"></span></div>
+    </details>
+    <p class="tip" id="krSkillNote"></p>
+  </div>
   <p class="tip" id="levelNote"></p>
   <details id="moreSkills">
     <summary>更换或补充核心技能</summary>
@@ -278,6 +497,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     </div>
     <p class="tip">两项都按最终等级计算，同一技能只需填一次。只想看常规配置时保留预选即可。</p>
   </details>
+  <div class="verifyRow"><span class="tip" id="skillState"></span><button type="button" class="subtle" id="verifySkills">等级已核对</button></div>
 </section>
 <section>
   <div class="heading"><h2><i>03</i>增益登记</h2><span class="muted" id="buffCap"></span></div>
@@ -285,49 +505,90 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <label><span id="buff"></span><select name="level"></select></label>
     <label id="effectBox"><span id="effectLabel">实际增幅</span><span class="box percent"><input name="effect" inputmode="decimal" maxlength="20" placeholder="可留空" aria-describedby="buffNote"></span></label>
   </div>
+  <div id="regChoiceRow" class="branch" hidden>
+    <label><span id="registrationQuestion">核对登记件数</span><select name="regChoice" aria-describedby="registrationClue"><option value="">暂不确定，显示区间</option></select></label>
+    <p class="tip" id="registrationClue"></p>
+  </div>
+  <div id="krRegister" hidden>
+    <label id="krPieceRow">或填强化登记件数<select name="krPieces"></select></label>
+    <details id="krReview">
+      <summary>显示等级与来源不一致时核对</summary>
+      <label>额外等级合计<select name="krAdditional"></select></label>
+      <p id="regCrossCheck" class="tip"></p>
+      <p class="tip">合计独立加级和已生效的穿戴补位。同一件上衣的固定属性与可选属性若各有 +1，应合计 +2。不要加基础和套装等级。确认没有加级才选 +0，资料不全时留空。</p>
+    </details>
+  </div>
   <p id="buffNote" class="tip"></p>
 </section>
 <details class="advanced">
   <summary>补充面板属性 <small>可选</small></summary>
   <div class="grid">
     <label>进图额外属强<span class="box"><input name="extra" placeholder="默认 130" value="130" inputmode="numeric" maxlength="12"></span></label>
-    <label>三攻被动总增幅<span class="box percent"><input name="passive" placeholder="按技能计算" inputmode="decimal" maxlength="20"></span></label>
+    <label id="passiveField">三攻被动总增幅<span class="box percent"><input name="passive" placeholder="按技能计算" inputmode="decimal" maxlength="20"></span></label>
   </div>
-  <p class="tip">额外属强默认 +130，只填进图后多出的数值。总增幅留空时按技能换算，填写后直接覆盖三攻被动倍率。</p>
+  <p class="tip" id="advancedNote">进图额外属强默认 +130。总增幅仅用于覆盖三攻被动，已核对等级可留空。</p>
 </details>
 <details id="tune" class="conversion">
-  <summary>核对技能伤害换算 <small id="tuneStatus">选填</small></summary>
+  <summary><span><i>04</i> 核对技能伤害换算</span> <small id="tuneStatus">完整计算请核对</small></summary>
   <div class="inside">
-    <p class="tip">面板已经包含各种打造。计分时，部分基础技伤要换成同档通用值。比较同一角色的小幅提升时可跳过。对比不同配置时，建议核对下面的数字。</p>
+    <p class="tip">总技伤已经含有基础倍率。这里用武器、套装、誓约的三条基础百分数和生效点数换算到相同档位，保留附魔和打造。只核对出现的项目。</p>
     <div class="tuneGroup">
       <h3>武器基础倍率</h3>
       <div class="grid">
         <label>武器基础技伤<span class="box percent"><input name="baseFD" inputmode="decimal" maxlength="12" placeholder="参考 482"></span></label>
-        <label>单列开封技伤<span class="box percent"><input name="releaseFD" inputmode="decimal" maxlength="12" placeholder="自动 · 0"></span></label>
+        <div class="autoRead" id="openingInfo"><span>开封与调适</span><b id="openingValue">按基础技伤判断</b><button type="button" class="subtle" id="editOpening" aria-expanded="false" aria-controls="openingFields">手动核对</button></div>
       </div>
-      <p class="tip">抄「调适阶段」的基础技伤，不含附魔和强化。完全开封且单列 13.7% 时填 13.7，没有单列时填 0。留空按已知毕业档估算，部分开封暂不支持。</p>
+      <div class="grid branch" id="openingFields" hidden>
+        <label>单列开封技伤<span class="box percent"><input name="releaseFD" inputmode="decimal" maxlength="12" placeholder="自动 · 0"></span></label>
+        <label id="tuneLineField">武器调适阶段<select name="tuneLine"></select></label>
+      </div>
+      <p class="tip">抄「调适阶段」的基础技伤，不含附魔和强化。已知档位自动判断，提示核对时直接选 0–3 阶。无调适功能就选「不可调适」。有单列开封时单独填 13.7%，没有则填 0%。部分开封尚未验证。</p>
     </div>
     <div class="tuneGroup">
       <h3>套装与誓约</h3>
+      <div id="pairPresets" class="presets"><span>常见同系列组合</span></div>
       <div class="grid">
         <label>套装基础技伤<span class="box percent"><input name="setFD" inputmode="decimal" maxlength="12" placeholder="参考 532.7"></span></label>
         <label>誓约套装技伤<span class="box percent"><input name="oathFD" inputmode="decimal" maxlength="12" placeholder="参考 471.7"></span></label>
-        <label>生效誓约点数<span class="box"><input name="points" inputmode="numeric" maxlength="8" placeholder="参考 2,830"></span></label>
-        <label>同系列联动<select name="match"><option value="">按百分数估计</option><option value="1">同系列</option><option value="0">跨系列</option></select></label>
-        <label id="specialGroup" hidden>誓约附加技伤<span class="box percent"><input name="specialFD" inputmode="decimal" maxlength="12" placeholder="韩服 2.5 或 20"></span></label>
+        <label>生效誓约点数<span class="box pointsBox"><input name="points" inputmode="numeric" maxlength="8" placeholder="参考 2,830"><button type="button" id="pointsMax" aria-label="填入 2830 点">2,830</button></span></label>
+        <div class="autoRead" id="pairInfo"><span>系列联动</span><b id="pairValue">按两条百分数判断</b><button type="button" class="subtle" id="editMatch" aria-expanded="false" aria-controls="matchField">手动核对</button></div>
+        <label id="matchField" hidden>同系列联动<select name="match"><option value="">按百分数估计</option><option value="1">同系列</option><option value="0">跨系列</option></select></label>
+        <label id="specialGroup" hidden>誓约附加技伤<span class="box percent"><input name="specialFD" inputmode="decimal" maxlength="12" placeholder="按词条百分数填写"></span></label>
       </div>
       <p class="tip">填两条套装效果的基础百分数。不要把誓约本体、庇护、结晶或记忆加进去。庇护按点数推算，记忆已经包含在总技伤中。</p>
     </div>
     <div class="tuneGroup" id="links">
       <h3>强化与增幅联动</h3>
+      <p class="tip" id="linkShortcut"></p>
+      <div class="presets" id="quickSum" role="group" aria-label="按联动档位填写" aria-describedby="linkShortcut">
+        <span><b>折算档</b><small>11 件</small><small>首饰 3 件</small></span>
+        <button type="button" data-rank="10"><b>+10</b><small>110–120</small><small>30–32</small></button>
+        <button type="button" data-rank="11"><b>+11</b><small>121–131</small><small>33–35</small></button>
+        <button type="button" data-rank="12"><b>+12</b><small>≥132</small><small>≥36</small></button>
+      </div>
       <div class="grid">
         <label>非武器 11 件合计<span class="box"><input name="sum11" inputmode="numeric" maxlength="4" placeholder="参考 132"></span></label>
         <label id="jewelGroup">其中首饰 3 件合计<span class="box"><input name="sum3" inputmode="numeric" maxlength="4" placeholder="参考 36"></span></label>
       </div>
-      <p class="tip">每件取实际强化或增幅等级一次。11 件均 +11 时填 121，3 件首饰均 +11 时填 33。只消去套装联动，保留各部位自身的打造。</p>
+      <p class="tip">每件只取强化或增幅等级一次。快捷按钮填入等效合计，只换算套装联动，各部位自身的打造仍按面板计入。换套对比请核对实际合计。</p>
+      <details id="sumTool" class="inlineBox" hidden>
+        <summary>混搭时帮我算合计</summary>
+        <p class="tip" id="sumTip">不含武器。每组全相同就填一个等级，否则用空格分开，也可写 11×6 12×2 表示六件 +11、两件 +12。</p>
+        <div class="grid">
+          <label>防具和特殊装备 · 8 件<span class="box"><input id="sumOther" maxlength="96" placeholder="例如 11×6 12×2" aria-describedby="sumTip" spellcheck="false"></span></label>
+          <label>首饰 · 3 件<span class="box"><input id="sumJewels" maxlength="48" placeholder="例如 12 12 11" aria-describedby="sumTip" spellcheck="false"></span></label>
+        </div>
+        <div class="sheetActions"><button type="button" id="sumApply" disabled>使用合计</button><span id="sumPreview" class="tip" role="status"></span></div>
+      </details>
+    </div>
+    <div id="quickStacks" class="tuneGroup">
+      <h3>面板外的条件技伤</h3>
+      <p id="stackGuide" class="tip"></p>
+      <label>按词条选一组<select name="combination" aria-describedby="stackGuide combinationNote"></select></label>
+      <p class="tip" id="combinationNote"></p>
     </div>
     <details id="stackBox">
-      <summary>面板外的条件技伤 <small>特定配置</small></summary>
+      <summary>逐条核对条件技伤 <small id="stackDetail">其他组合</small></summary>
       <div class="grid">
         <label>每层 1% 的生效层数<span class="box"><input name="layer1" inputmode="numeric" maxlength="2" placeholder="0–5，默认 0"></span></label>
         <label>每层 3% · 上限 3 层<select name="layer3">
@@ -351,10 +612,11 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 <aside>
   <section class="result">
     <svg class="sigil" viewBox="0 0 220 220" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="110" cy="110" r="78"/><circle cx="110" cy="110" r="86"/><circle cx="110" cy="110" r="96" stroke-dasharray="1 7"/><path d="m110 1 24 85 85 24-85 24-24 85-24-85-85-24 85-24ZM43 43l67 41 67-41-41 67 41 67-67-41-67 41 41-67Z"/><path d="m110 25 60 85-60 85-60-85Z"/><path d="m110 52 12 46 46 12-46 12-12 46-12-46-46-12 46-12Z" fill="currentColor"/></g></svg>
-    <div class="scoreTitle"><b>面板参考分</b><span id="resultJob"></span></div>
+    <div class="scoreTitle"><b id="scoreLabel">面板参考分</b><span id="resultJob"></span></div>
     <output id="score" aria-live="polite">—</output>
     <div id="status" role="status"></div>
     <div id="progress" aria-hidden="true"><span></span></div>
+    <div class="checklist" id="nextSteps"><strong id="nextHeading"></strong><p class="tip" id="nextNote"></p></div>
     <div id="delta" hidden></div>
     <details id="changes" hidden>
       <summary>哪些属性发生了变化？</summary>
@@ -384,7 +646,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
       <button type="button" id="closeCopy">关闭</button>
     </div>
   </section>
-  <p class="scope">适用于 115 级输出职业、单一太初套和毕业档武器。职业技能折算及国服换算为估计。参考分可能与逐件计算有差异。</p>
+  <p class="scope" id="scope">适用于 115 级输出职业与单一太初套。国服为试算，尚无国服官分验证。数据仅在当前页面计算。</p>
 </aside>
 </div>
 <section id="breakdown">
@@ -407,7 +669,66 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <p class="tip">这里只演示一个基础倍率怎么抵消，不改动上方输入和分数。跨过记忆档位、改变联动或更换附魔时，其他乘区仍会变化。</p>
   </details>
 </section>
-<footer>DNF SCORE　/　国服 115 级输出职业　·　纯面板版</footer>
+<section id="proof">
+<div class="heading"><h2><i>KR</i>韩服官分对照 · 独立盲验</h2><span class="muted">V45 冻结评测　·　2026-12-23</span></div>
+<p class="proofIntro">近期活跃、全身 115 级的 511 名输出角色，覆盖 67 个转职。按韩服公开面板、技能等级和属性词条换算。<strong>国服为试算，暂无国服官分可验证。</strong></p>
+<div class="proofStats">
+<div><span>误差小于 1%</span><b>99.41%</b><small>共 508 / 511 人</small></div>
+<div><span>整数分完全相同</span><b>28 人</b><small>已计入达标人数</small></div>
+<div><span>绝对误差 P90</span><b>0.1929%</b><small>中位数 0.0493%</small></div>
+<div><span>最大绝对误差</span><b>2.1046%</b><small>可算 511 / 511 人</small></div></div>
+<p class="tip" id="currentRule"><b>当前填写指引为 V45.1。</b>盲验后补充龙骑士、女柔道和男气功的加级归类。下方分段和转职数据保留 V45 的原始结果，修改后的回放另列。</p>
+<div id="proofJob" data-counts="{&quot;元素师&quot;:[8,8,1,0.3579,0.3579],&quot;元素爆破师&quot;:[10,10,1,0.0781,0.0798],&quot;冰结师&quot;:[9,9,2,0.4591,0.4591],&quot;决战者&quot;:[1,1,0],&quot;刃影&quot;:[10,10,0,0.1276,0.1877],&quot;剑影&quot;:[10,10,0,0.0495,0.3735],&quot;剑魂&quot;:[10,10,0,0.1189,0.1686],&quot;召唤师&quot;:[10,10,1,0.0775,0.0873],&quot;合金战士&quot;:[9,9,0,0.4412,0.4412],&quot;圣骑士(男·审判)&quot;:[1,1,1],&quot;奇美拉&quot;:[10,10,0,0.0497,0.0498],&quot;契魔者&quot;:[10,10,0,0.3586,0.4254],&quot;妖护使&quot;:[7,7,0,0.1058,0.1058],&quot;帕拉丁&quot;:[10,10,0,0.0906,0.381],&quot;弹药专家(女)&quot;:[10,10,0,0.2137,0.2231],&quot;弹药专家(男)&quot;:[10,10,1,0.0907,0.1038],&quot;影舞者&quot;:[10,10,0,0.1111,0.36],&quot;征战者&quot;:[1,1,0],&quot;忍者&quot;:[9,9,0,0.3583,0.3583],&quot;惩戒者&quot;:[1,1,0],&quot;战斗法师&quot;:[8,8,0,0.0825,0.0825],&quot;战线佣兵&quot;:[1,1,0],&quot;散打(女)&quot;:[10,10,1,0.0494,0.0505],&quot;散打(男)&quot;:[7,7,0,0.3912,0.3912],&quot;旅人&quot;:[7,7,1,0.3918,0.3918],&quot;暗刃&quot;:[1,1,0],&quot;暗星&quot;:[6,6,0,0.0492,0.0492],&quot;暗枪士&quot;:[1,1,0],&quot;暗殿骑士&quot;:[10,10,0,0.0492,0.0496],&quot;机械师(女)&quot;:[8,8,0,0.1152,0.1152],&quot;机械师(男)&quot;:[10,10,2,0.0993,0.1189],&quot;枪炮师(女)&quot;:[10,10,0,0.0741,0.1113],&quot;枪炮师(男)&quot;:[9,9,0,0.0906,0.0906],&quot;柔道家(女)&quot;:[10,9,0,0.1111,2.1046],&quot;柔道家(男)&quot;:[7,7,1,0.0824,0.0824],&quot;次元行者&quot;:[6,6,0,0.1244,0.1244],&quot;正义审判者&quot;:[7,7,1,0.4212,0.4212],&quot;气功师(女)&quot;:[10,10,0,0.0995,0.4848],&quot;气功师(男)&quot;:[9,8,3,1.0097,1.0097],&quot;流浪武士&quot;:[9,9,1,0.0904,0.0904],&quot;混沌魔灵&quot;:[9,9,1,0.1055,0.1055],&quot;源能专家&quot;:[1,1,0],&quot;漫游枪手(女)&quot;:[10,10,0,0.0944,0.2178],&quot;漫游枪手(男)&quot;:[9,9,0,0.0497,0.0497],&quot;特工&quot;:[1,1,0],&quot;狂战士&quot;:[9,9,1,0.2495,0.2495],&quot;狩猎者&quot;:[1,1,0],&quot;猎人&quot;:[7,7,1,0.1319,0.1319],&quot;破浪者&quot;:[5,5,1,0.0496,0.0496],&quot;精灵骑士&quot;:[8,8,0,0.3633,0.3633],&quot;缔造者&quot;:[7,7,0,0.1662,0.1662],&quot;蓝拳使者(女)&quot;:[9,9,0,0.4085,0.4085],&quot;蓝拳使者(男)&quot;:[10,10,0,0.0661,0.1937],&quot;血法师&quot;:[6,6,1,0.0967,0.0967],&quot;街霸(女)&quot;:[8,8,1,0.1968,0.1968],&quot;街霸(男)&quot;:[9,9,0,0.8434,0.8434],&quot;逐风者&quot;:[10,10,0,0.3589,0.3599],&quot;阿修罗&quot;:[9,9,1,0.0975,0.0975],&quot;除恶者&quot;:[8,8,2,0.4086,0.4086],&quot;驭剑士&quot;:[10,10,0,0.0865,0.3912],&quot;驱魔师(女)&quot;:[9,9,1,0.1573,0.1573],&quot;驱魔师(男)&quot;:[8,8,0,0.4209,0.4209],&quot;鬼泣&quot;:[10,10,1,0.0499,0.0906],&quot;魔道学者&quot;:[9,9,0,0.0496,0.0496],&quot;黑夜术士&quot;:[8,8,0,0.1678,0.1678],&quot;黑暗武士&quot;:[9,9,0,0.1929,0.1929],&quot;龙骑士&quot;:[10,9,0,0.1646,1.6139]}"><strong id="proofJobName"></strong><span id="proofJobValue"></span><small id="proofJobNote"></small></div>
+<div class="proofBars"><h3>同一批角色，不同填写方式的达标率</h3>
+<div class="proofLine"><span>六项面板，其余按参考值</span><div class="proofRail" aria-hidden="true"><i style="width:0.78278%"></i></div><span>4 / 511 人 <b>0.78%</b></span></div>
+<div class="proofLine"><span>补冷却、单列终伤、技能和登记</span><div class="proofRail" aria-hidden="true"><i style="width:0.97847%"></i></div><span>5 / 511 人 <b>0.98%</b></span></div>
+<div class="proofLine"><span>再补三条基础技伤与誓约点数</span><div class="proofRail" aria-hidden="true"><i style="width:57.33855%"></i></div><span>293 / 511 人 <b>57.34%</b></span></div>
+<div class="proofLine"><span>补联动与条件词条，登记按显示等级</span><div class="proofRail" aria-hidden="true"><i style="width:98.63014%"></i></div><span>504 / 511 人 <b>98.63%</b></span></div>
+<div class="proofLine"><span>完整核对，含必要的登记补级</span><div class="proofRail" aria-hidden="true"><i style="width:99.41292%"></i></div><span>508 / 511 人 <b>99.41%</b></span></div>
+</div>
+<p class="tip">强化与增幅合计这一步，400 人无需填写，100 人可直接点选档位，11 人需要实际合计，可用混搭工具按两组等级自动相加。</p>
+<details class="proofDetails"><summary>查看分段、模型对照和统计方法</summary>
+<table><thead><tr><th>官分段或方法</th><th>完全相同</th><th>误差 &lt;1%</th><th>占本组</th><th>P90</th><th>最大</th></tr></thead><tbody>
+<tr><td data-col="分组">10 万以下</td><td data-col="人数">无样本</td><td data-col="误差 &lt;1%">—</td><td data-col="占本组">—</td><td data-col="P90">—</td><td data-col="最大">—</td></tr>
+<tr><td data-col="分组">10–30 万</td><td data-col="完全相同">2</td><td data-col="误差 &lt;1%">50 / 50</td><td data-col="占本组">100.00%</td><td data-col="P90">0.3592%</td><td data-col="最大">0.4212%</td></tr>
+<tr><td data-col="分组">30–50 万</td><td data-col="完全相同">14</td><td data-col="误差 &lt;1%">184 / 185</td><td data-col="占本组">99.46%</td><td data-col="P90">0.3585%</td><td data-col="最大">1.6139%</td></tr>
+<tr><td data-col="分组">50–80 万</td><td data-col="完全相同">12</td><td data-col="误差 &lt;1%">255 / 257</td><td data-col="占本组">99.22%</td><td data-col="P90">0.1038%</td><td data-col="最大">2.1046%</td></tr>
+<tr><td data-col="分组">80–100 万</td><td data-col="完全相同">0</td><td data-col="误差 &lt;1%">19 / 19</td><td data-col="占本组">100.00%</td><td data-col="P90">0.0907%</td><td data-col="最大">0.1686%</td></tr>
+<tr><td data-col="分组">100 万及以上</td><td data-col="人数">无样本</td><td data-col="误差 &lt;1%">—</td><td data-col="占本组">—</td><td data-col="P90">—</td><td data-col="最大">—</td></tr>
+<tr><td data-col="分组">V40 手填</td><td data-col="完全相同">28</td><td data-col="误差 &lt;1%">504 / 511</td><td data-col="占本组">98.63%</td><td data-col="P90">0.2137%</td><td data-col="最大">2.0104%</td></tr>
+<tr><td data-col="分组">V41 手填</td><td data-col="完全相同">28</td><td data-col="误差 &lt;1%">505 / 511</td><td data-col="占本组">98.83%</td><td data-col="P90">0.2015%</td><td data-col="最大">2.0104%</td></tr>
+<tr><td data-col="分组">V42 手填</td><td data-col="完全相同">28</td><td data-col="误差 &lt;1%">506 / 511</td><td data-col="占本组">99.02%</td><td data-col="P90">0.2006%</td><td data-col="最大">1.6256%</td></tr>
+<tr><td data-col="分组">V43 手填</td><td data-col="完全相同">28</td><td data-col="误差 &lt;1%">508 / 511</td><td data-col="占本组">99.41%</td><td data-col="P90">0.1929%</td><td data-col="最大">1.5874%</td></tr>
+<tr><td data-col="分组">V44 手填</td><td data-col="完全相同">28</td><td data-col="误差 &lt;1%">508 / 511</td><td data-col="占本组">99.41%</td><td data-col="P90">0.1929%</td><td data-col="最大">1.5874%</td></tr>
+<tr><td data-col="分组">V45 手填</td><td data-col="完全相同">28</td><td data-col="误差 &lt;1%">508 / 511</td><td data-col="占本组">99.41%</td><td data-col="P90">0.1929%</td><td data-col="最大">2.1046%</td></tr>
+<tr><td data-col="分组">V32 逐件</td><td data-col="完全相同">352</td><td data-col="误差 &lt;1%">506 / 511</td><td data-col="占本组">99.02%</td><td data-col="P90">0.0682%</td><td data-col="最大">2.1163%</td></tr>
+</tbody></table>
+<p class="tip">按预定次序筛查 813 名候选，读取官分前排除 302 名，主要原因是名望发生变化或近期活跃条件不符。其余 511 名均计入结果。</p>
+<p class="tip">上一批 588 人在 V44 首次验证时有 581 人达标。用 V45 再算同一批，588 人均达标。这批资料参与过修正，未计入本次独立盲验。</p>
+<p class="tip" id="proofDelta">与 V44 同人对照，双方可算的 511 人中，3 人预测值改变，1 人分差缩小，2 人分差扩大。V45 按转职拆分加级，未确认的加级暂不纳入普通合计。这批的龙骑士漏计了 드래곤포스。女柔道和男气功各有一项技能的加级归类也需调整。</p>
+<p class="tip" id="postCheck"><b>V45.1 事后复算</b>　四人的技能输入改变。用更新后的指引重读原有资料，511 / 511 人误差小于 1%，P90 为 0.1688%，最大误差 0.8434%。这些角色参与了规则调整，复算不能代表新角色准确率。</p>
+<p class="tip">主批没有 100 万以上角色。另按预先固定的高名望名单复核了 2 人，其中 1 人超过百万，误差 0.0489%。独立列示，人数不足以代表该分段。</p>
+<p class="tip">按转职和名望预先选样。V45 的名单和计算规则在本批采集前固定，排除了前几轮的整份候选名单。各版本使用同一批人，未合并历史回放。先记录预测，再读取两次 Nexon 官分并复核资料是否变化。误差为预测整数与官分之差的绝对值除以官分。恰好 1%、缺少预测或预测超时均计为未达标。P90 取可算误差从小到大排列后的第 ⌈人数 × 0.9⌉ 项。</p>
+<p class="tip">韩服使用单列终伤、有效被动加级和登记等信息，部分转职按独立攻击力估算基础三攻。程序将公开属性转成表单数值，未测试玩家抄写失误。官分仅用于核对。样本按条件筛选，结果不代表所有配装。国服的技能等级换算另有参考假设。</p></details>
+<details id="fieldProof" class="proofDetails"><summary>哪些数值值得核对？逐项查看省略后的误差</summary>
+<p class="tip" id="entryProof">在浏览器里按公开资料重填 511 人，511 人可把六项面板和冷却一次粘贴。之后 330 人至多再手打四格，另需按实际属性点选。417 人核对后无需修改预选技能等级。快捷填写和逐项填写逐分一致。</p>
+<p class="tip">每次只省略一组，其余资料保持完整。末两列显示同一批人中，有多少人因此跨过 1% 误差线。多项一起省略时，人数不能相加。</p>
+<table><thead><tr><th>省略的项目</th><th>省略后</th><th>误差 &lt;1%</th><th>占全部</th><th>转为未达标</th><th>转为达标</th></tr></thead><tbody>
+<tr><td data-col="省略的项目">冷却</td><td data-col="省略后">按 0 档</td><td data-col="误差 &lt;1%">294 / 511</td><td data-col="占全部">57.53%</td><td data-col="转为未达标">214 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">单列终伤不核对</td><td data-col="省略后">暂按 9.6% 和 1.5%</td><td data-col="误差 &lt;1%">286 / 511</td><td data-col="占全部">55.97%</td><td data-col="转为未达标">223 人</td><td data-col="转为达标">1 人</td></tr>
+<tr><td data-col="省略的项目">韩服两项单列终伤</td><td data-col="省略后">均按 0%</td><td data-col="误差 &lt;1%">11 / 511</td><td data-col="占全部">2.15%</td><td data-col="转为未达标">497 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">普通和单独加级</td><td data-col="省略后">按参考级数</td><td data-col="误差 &lt;1%">483 / 511</td><td data-col="占全部">94.52%</td><td data-col="转为未达标">26 人</td><td data-col="转为达标">1 人</td></tr>
+<tr><td data-col="省略的项目">95 级被动加级</td><td data-col="省略后">按 +1</td><td data-col="误差 &lt;1%">429 / 511</td><td data-col="占全部">83.95%</td><td data-col="转为未达标">80 人</td><td data-col="转为达标">1 人</td></tr>
+<tr><td data-col="省略的项目">登记增幅和补级</td><td data-col="省略后">只看显示等级</td><td data-col="误差 &lt;1%">49 / 511</td><td data-col="占全部">9.59%</td><td data-col="转为未达标">459 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">登记额外等级</td><td data-col="省略后">保留增幅或件数</td><td data-col="误差 &lt;1%">504 / 511</td><td data-col="占全部">98.63%</td><td data-col="转为未达标">4 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">武器基础技伤与调适</td><td data-col="省略后">按 482%</td><td data-col="误差 &lt;1%">42 / 511</td><td data-col="占全部">8.22%</td><td data-col="转为未达标">466 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">套装与誓约基础技伤</td><td data-col="省略后">按 532.7% 和 471.7%</td><td data-col="误差 &lt;1%">96 / 511</td><td data-col="占全部">18.79%</td><td data-col="转为未达标">412 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">生效誓约点数</td><td data-col="省略后">按 2,830 点</td><td data-col="误差 &lt;1%">498 / 511</td><td data-col="占全部">97.46%</td><td data-col="转为未达标">10 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">强化或增幅合计</td><td data-col="省略后">按每件 +12</td><td data-col="误差 &lt;1%">482 / 511</td><td data-col="占全部">94.32%</td><td data-col="转为未达标">26 人</td><td data-col="转为达标">0 人</td></tr>
+<tr><td data-col="省略的项目">条件技伤与精密度</td><td data-col="省略后">均不折算</td><td data-col="误差 &lt;1%">326 / 511</td><td data-col="占全部">63.80%</td><td data-col="转为未达标">182 人</td><td data-col="转为达标">0 人</td></tr>
+</tbody></table><p class="tip">每项只需按页面提示核对一次。某些省略值碰巧抵消其他误差，也会让个别人达标。韩服单列终伤仅在该区服单独核对，国服直接填写完整技能伤害。</p></details>
+</section>
+<footer>DNF SCORE　/　115 级输出职业　·　手填版</footer>
 </main>
 <script>
 "use strict";
@@ -424,14 +745,15 @@ const PanelNorm = (()=>{
     points:["生效誓约点数",750,5000,true],sum11:["非武器 11 件合计",0,341,true],
     sum3:["首饰 3 件合计",0,93,true],match:["联动状态",0,1,true],
     layer1:["每层 1% 的生效层数",0,5,true],layer3:["每层 3% 的条件技伤",0,3,true],
-    specialFD:["同档附加技伤",0,100],stonePct:["特殊魔法石精密度",0,100],earPct:["特殊耳环精密度",0,100]
+    specialFD:["同档附加技伤",0,100],stonePct:["特殊魔法石精密度",0,100],earPct:["特殊耳环精密度",0,100],
+    tuneLine:["调适栏增益量",0,100000,true]
   };
   const keys=Object.keys(fields);
   // Observed pairs of numeric attributes. A shared percentage need not imply a shared effect.
   const pairs=[
-    [532.7,404.9,471.7,497.1,518],[418.9,304.8,338.1,371.4,404.8,471.4,502.9,505.1],
-    [594.1,290,406.8,430,500],[462.8,408.9,476.2,476.9,493.9],
-    [437.2,186.2,203,311.7,332.9,625.8,680.2],[558.3,284.3,353.3,448.2,488.3,537.5,564.5],
+    [532.7,304.9,338.2,371.5,404.9,471.7,497.1,518],[418.9,304.8,338.1,371.4,404.8,471.4,502.9,505.1],
+    [594.1,290,367.3,406.8,430,454.5,500],[462.8,375.3,408.9,476.2,476.9,493.9],
+    [437.2,186.2,203,311.7,332.9,625.8,680.2],[558.3,284.3,353.3,422.3,448.2,488.3,537.5,564.5],
     [462,83.1,102.9,135,184,379.7,413.6,475.3,596.9],[493.8,290,360,430,500],
     [476.1,296.8,384.4,395.2,435.6,460.8],[569.8,414.1,424.8,472.4,529],
     [615.4,329.3,448.7,489.8,506,524.2],[455.8,442.6,448.4]
@@ -444,6 +766,18 @@ const PanelNorm = (()=>{
   // Match the numeric line under adjustment. In particular 407.7 (two
   // archived tooltips with separate +13.7%) and 407.9 are different.
   const knownOpening=[349.9,417.4,428,404.3,425.4,402.9,422.8,319.5,407.7];
+  // Paired readings from the same tooltip. Different numbers in the second
+  // column identify the same stage. The target follows the 4.5% stage rule.
+  const tuning=[
+    [44261,4.767,0,[353.1,318.6,267.2,355.3,362.4,367.3,372,376.7]],
+    [45961,4.767,1,[388.3,395.6,337.4,371.1,342.1,393.2]],
+    [47661,4.767,2,[374.2,394.8,359.6,392.3,357.1,379.3,393.3,415.4]],
+    [49361,4.767,3,[382.8,384.7,419.6,360.5,444,417.1,414.4,433.3,380.3,395.5,377.7,438.6]],
+    [42761,4.568,0,[356.8]],[44461,4.568,1,[377.4]],
+    [46161,4.568,2,[398.8]],[47861,4.568,3,[421.3]]
+  ];
+  const fixedWeapon=[349.9,500,417.4,473.1,434.6,362.2,494.1,428,482,432.6,426.9,464,488.2,404.3,494,
+    468.6,452.4,470.3,485.2,425.4,406.1,429,407.7,446.5,407.9,467.4,...knownOpening];
   function read(get,inc) {
     const values={};
     const take=k=>{
@@ -452,6 +786,7 @@ const PanelNorm = (()=>{
       if(v!=null)values[k]=v;
     };
     for(const k of ["baseFD","releaseFD","setFD","oathFD","points","match","layer1","layer3"])take(k);
+    if(values.baseFD!=null&&!values.releaseFD&&!(values.releaseFD==null&&knownOpening.includes(values.baseFD)))take("tuneLine");
     // Ignore hidden controls even when their old text was temporarily invalid.
     const kind=resolve(values,inc);
     if(kind.useTotal)take("sum11");
@@ -488,14 +823,14 @@ const PanelNorm = (()=>{
       if(w===427.7)notes.push("请核对调适阶段那一行。若该行是 407.7%，请填 407.7，不要抄装备选项的 427.7%。");
       else notes.push("暂按未单列开封换算。若另有开封 13.7%，请单独填写。");
     }
-    if((lower&&o>=471.7)||(!lower&&[83.1,135,404.8,404.9,338.1,413.6,414.1,395.2,408.9].includes(o)))
+    if((lower&&o>=471.7)||(!lower&&[83.1,135,404.8,404.9,338.2,371.5,338.1,413.6,414.1,395.2,408.9].includes(o)))
       notes.push("点数和基础百分数与已知档位不符，请核对这两项。");
-    const gold=[471.7,404.9,348.2].includes(o);
+    const gold=[471.7,404.9,371.5,348.2,338.2,304.9].includes(o);
     const useSet=s===532.7&&!(same&&[497.1,518].includes(o));
     const useTotal=useSet||gold||(same&&o===497.1);
     if(useSet&&own("sum11")&&own("sum3")&&(j>t||t-j>8*31))invalid("sum3","首饰 3 件包含在非武器 11 件合计中，请核对两项");
     if(useSet&&j>t)invalid(own("sum3")?"sum11":"sum3","首饰合计不能大于 11 件合计，请核对两项");
-    const links=[],useSpecial=same&&s===493.8&&o===500;
+    const links=[],useSpecial=same&&s===493.8&&[500,430].includes(o);
     if(useSet)links.push(Math.min(12,Math.floor(j/3)),2*Math.min(2,Math.max(0,Math.floor((t-110)/11))));
     if(s===455.8)links.push(3);
     if(gold){
@@ -506,16 +841,27 @@ const PanelNorm = (()=>{
     else if([564.5,448.2].includes(o))links.push(3);
     else if(o===505.1)links.push(49);
     else if(same){
-      const extra={332.9:11.6,488.3:3.5,475.3:2,413.6:2,476.2:1.9,
-        460.8:5,395.2:5,472.4:3,414.1:3,448.4:1,471.4:2,338.1:2};
+      const extra={332.9:11.6,488.3:3.5,422.3:3.5,475.3:2,413.6:2,476.2:1.9,375.3:1.9,408.9:1.9,
+        460.8:5,395.2:5,472.4:3,414.1:3,454.5:3,367.3:3,448.4:1,471.4:2,338.1:2,404.8:2};
       if(possible&&extra[o])links.push(extra[o]);
       if(useSpecial&&input.specialFD===2.5)links.push(2.5);
-      else if(useSpecial&&input.specialFD===20){
+      else if(useSpecial&&input.specialFD===16&&o===500){
+        links.push(2.8);
+        notes.push("附加 16% 档仅消去面板内的约 2.8%，按韩服样本估算。");
+      }else if(useSpecial&&(input.specialFD===20||input.specialFD===13&&o===430)){
         links.push(25.28);
-        notes.push("附加 20% 档按韩服样本估计扣除 ×1.2528，国服未验证。");
+        notes.push("附加 "+input.specialFD+"% 档按韩服样本估计扣除 ×1.2528，国服未验证。");
       }else if(s===493.8)notes.push("该档位有多种附加效果，未确认的联动未扣除，分差可能较大。");
     }
-    const targetW=r===13.7?5.277*1.137:6;
+    const byDamage=tuning.filter(a=>a[3].includes(w));
+    const inferredLine=byDamage.length===1?byDamage[0]:null;
+    const tune=r?null:own("tuneLine")?tuning.find(a=>a[0]===input.tuneLine):inferredLine;
+    if(!r&&own("tuneLine")&&input.tuneLine&&!tune)invalid("tuneLine","该调适栏增益量尚无对应档位");
+    const unknownWeapon=own("baseFD")&&!r&&!own("tuneLine")&&!inferredLine&&!fixedWeapon.includes(w);
+    if(unknownWeapon)notes.push("该数值尚未确认调适档位，暂按不可调适。可用同一行的增益量核对。");
+    if(tune)notes.push("按调适 "+tune[2]+" 阶换算，参考增益量 "+tune[0]+"。若实际不可调适，可手动选择。");
+    const unroundedW=tune?tune[1]*1.045**tune[2]:r===13.7?5.277*1.137:6;
+    const targetW=tune&&!lower&&tune[2]>=2?Math.round(unroundedW*1000)/1000:unroundedW;
     const [floor,first]=tier(bands,p);
     const b=first+Math.floor((p-floor)/25)*(lower ? 0.5 : 1);
     const n=p>=1200?5:0;
@@ -524,9 +870,11 @@ const PanelNorm = (()=>{
     const stage=tier(stages,p)[1];
     const layer=(base,k)=>Math.round(base*(1+k/100)**(input["layer"+k]||0)*1000)/1000/base;
     const stoneAvailable=[72184.5,72724.5,73264.5].includes(inc);
-    const earAvailable=inc===73264.5;
+    const earAvailable=inc===73264.5||inc===72724.5;
     const stone=stoneAvailable&&input.stonePct===100;
-    const ear=earAvailable&&input.earPct===100&&stone&&input.layer1===5&&input.layer3===3;
+    const ear=earAvailable&&input.earPct===100&&stone&&input.layer3===3&&
+      (inc===73264.5?input.layer1===5:!input.layer1);
+    if(ear&&inc===72724.5)notes.push("仅有每层 3% 词条且两处满精密度的组合样本较少，结果为估算。");
     if((stoneAvailable&&input.stonePct&&!stone)||(earAvailable&&input.earPct&&!ear))
       notes.push("特殊精密度条件不完整，仅应用已核实的部分。");
     if(stone)notes.push("特殊满精密度系数取自韩服逐件模型，国服未验证。");
@@ -540,12 +888,12 @@ const PanelNorm = (()=>{
     const used=keys.filter(k=>own(k)&&active[k]!==false);
     const defaults=["baseFD","setFD","oathFD","points",...(useSet?["sum3"]:[]),...(useTotal?["sum11"]:[])].filter(k=>!own(k));
     return {input,used,defaults,useTotal,useSet,useSpecial,stoneAvailable,earAvailable,stone,ear,assumedOpening,
-      w,r,s,o,p,t,j,same,inferred,notes,links,stage,b,n,targetB,targetW,
+      w,r,s,o,p,t,j,same,inferred,notes,links,stage,b,n,targetB,targetW,tune,unknownWeapon,
       parts,lower,value:prod(Object.values(parts))};
   }
-  return {keys,fields,ref,read,resolve};
+  return {keys,fields,ref,read,resolve,tuning};
 })();
-// 115 级国服面板分。输入限于职业、面板、技能等级与增益效果。
+// Manual 115 card. Region selects the representation of the inputs, never a fitted score.
 // 面板中的基础技伤按有效档位替换，未核对的部分沿用公开版原有参考值。
 const PanelMath = (() => {
   const UNIT = 333 * 1.16 * 1e5 / 25000 / 3300 / 1e12;
@@ -556,6 +904,60 @@ const PanelMath = (() => {
   const product = ns => ns.reduce((a,b) => a*b,1);
   const fixed = n => Number(n.toFixed(6));
   const names = {str:"力量",int:"智力",P:"物理攻击力",M:"魔法攻击力",I:"独立攻击力"};
+  const krAttack=(job,type)=>type.at(-1)!=="I"&&job!=="弹药专家(男)"&&job!=="流浪武士"&&
+    (Jobs[job].always||Object.values(Jobs[job].atk).some(a=>a.options.some(o=>o[type.at(-1)])))?"I":type.at(-1);
+  const krCap=(job,p)=>job==="惩戒者"?20:p.cap;
+  const lines=[[9.6,1.5],[8,0],[9.6,0],[8,1.5],[0,1.5],[0,0],[1.5,0]];
+  const rareSkills={
+    "柔道家(女)":"单独加级 · 파워 슬램","气功师(男)":"单独加级 · 뇌명 : 사나운 빛의 넨수",
+    "破浪者":"单独加级 · 백병전 전문가","黑夜术士":"单独加级 · 흑마법서: 망자의 혼","剑魂":"单独加级 · 무기의 극의",
+    "鬼泣":"单独加级 · 몽롱한 눈의 브레멘","街霸(男)":"单独加级 · 클로 마스터리",
+    "合金战士":"单独加级 · 어썰트의 자동권총 마스터리","帕拉丁":"单独加级 · 세라픽 폴",
+    "圣骑士(男·审判)":"守护恩赐等独立生效的条数","召唤师":"60 级加成与单独的召唤兽强化",
+    "暗刃":"额外的熟练专家","暗枪士":"额外的侵蚀","龙骑士":"单独的龙语召唤 · 아스트라 소환",
+    "决战者":"单独的长枪精通","漫游枪手(女)":"单独的左轮强化",
+    "漫游枪手(男)":"单独的左轮强化","剑影":"单独的青血斗鬼","征战者":"单独的战戟控制",
+    "除恶者":"单独的镰刀精通","惩戒者":"单独的镰刀精通","特工":"单独的特工战术",
+    "契魔者":"单独的唤魔·蛇腹剑","驱魔师(男)":"单独的巨兵精通"
+  };
+  function krMastery(job,i){
+    const plate="暗殿骑士 阿修罗 剑影 流浪武士 刃影 精灵骑士 帕拉丁 暗枪士 特工 旅人 妖护使 漫游枪手(男) 弹药专家(男) 战斗法师 魔道学者 圣骑士(男·审判) 驱魔师(男) 漫游枪手(女) 弹药专家(女) 暗星 影舞者 冰结师 血法师 逐风者".split(" ");
+    const heavy="狂战士 契魔者 混沌魔灵 征战者 狩猎者 正义审判者 除恶者 战线佣兵 猎人 奇美拉 街霸(女) 枪炮师(男) 枪炮师(女) 街霸(男) 惩戒者".split(" ");
+    const adj=plate.includes(job)?41:heavy.includes(job)?14:0;
+    if(i&&["惩戒者","除恶者","混沌魔灵","街霸(女)","狩猎者"].includes(job))return adj+76;
+    return i&&job==="黑夜术士"?adj+95:adj;
+  }
+  // A shared source granting one late passive is independent of ordinary ranks.
+  // An independently credited +1 must never also be in the ordinary count.
+  function krSkill(regular,special,late,lower){
+    const base=(64+(regular-4)*1.00187)/50, separate=1+.011*special;
+    const multiplier=base*separate, adjustment=late?1:lower?68/69:1/1.0145;
+    const value=multiplier*adjustment;
+    return {multiplier,late:adjustment,regular,special,base,separate,shared:late,low:value,high:value};
+  }
+  function krRegistration(p,job,level,effect,pieces=null,additional=null){
+    const cap=krCap(job,p);
+    // Korean values do not include the annual CN bonus. Never count a
+    // percentage AND a piece count in the same evaluation.
+    const avenger=job==="惩戒者";
+    const base=avenger?60+level+Math.max(0,level-10):p.reg.levels[level-1];
+    const verified=avenger&&level>=1&&level<=12&&additional!=null;
+    let n=level?(pieces??0):0,mode=level&&pieces!=null?"pieces":"level";
+    if(level&&effect!=null){
+      const offsets=p.reg.curves.filter(r=>r[2]===0);
+      const opts=[...new Set(offsets.filter(([d])=>Math.abs(base+d-effect)<1e-5).map(u=>u[1]*4))];
+      if(opts.length!==1){
+        const near=offsets.map(([d])=>fixed(base+d)).sort((a,b)=>Math.abs(a-effect)-Math.abs(b-effect))[0];
+        return {mode:"unmatched",near};
+      }
+      n=opts[0];mode="exact";
+    }
+    const visible=additional==null?null:Math.min(cap,cap-7+additional);
+    const corrected=visible!=null&&(level===visible+1||verified&&visible>level);
+    const effective=corrected?visible:level;
+    const value=(100-2*(cap-effective)+n/4)/100;
+    return {value,low:value,high:value,mode,n,cap,effective,corrected,visible};
+  }
   function number(value, label, lo, hi, integer=false, percent=false) {
     let s = String(value ?? "").normalize("NFKC").trim();
     if (percent) s = s.replace(/%\s*$/, "").trim();
@@ -574,10 +976,13 @@ const PanelMath = (() => {
       catch(error){error.field=k;throw error;}
     };
     const optional=(k,label,lo,hi,int=false,pct=false)=>String(fields[k]??"").trim()===""?null:val(k,label,lo,hi,int,pct);
+    const kr=fields.region==="kr", substitute=kr&&String(fields.krDirect)!=="1"&&krAttack(fields.job,fields.type)!==fields.type.at(-1);
+    const cap=kr?krCap(fields.job,p):p.cap;
     const values={
+      kr,substitute,
       job:fields.job,type:fields.type,
       stat:val("stat",names[fields.type.slice(0,3)],1,99999,true),
-      attack:val("attack",names[fields.type.at(-1)],1,99999,true),
+      attack:val("attack",names[substitute?"I":fields.type.at(-1)],1,99999,true),
       element:val("element","最高属强",0,3000,true),
       inc:val("inc","攻击强化",1,500000,false,true),
       amp:val("amp","攻击强化增幅",0,1000,false,true),
@@ -585,16 +990,28 @@ const PanelMath = (() => {
       reduction:optional("reduction","减少冷却时间",0,100,false,true),
       cdChoice:optional("cdChoice","真谛冷却档数",0,4,true),
       extra:optional("extra","进图额外属强",0,2000,true)??130,
-      level:val("level",p.buff,0,p.cap,true),
-      effect:optional("effect",p.buff+"实际增幅",0,10000,false,true),
-      passive:optional("passive","三攻总增幅",0,1000,false,true)
+      level:val("level",p.buff,0,cap,true),
+      effect:Number(fields.level)?optional("effect",p.buff+"实际增幅",0,10000,false,true):null,
+      passive:substitute?null:optional("passive","三攻总增幅",0,1000,false,true)
     };
+    if(kr){
+      const card=optional("krLines","面板外终伤",0,lines.length-1,true)??0;
+      values.lines=lines[card];
+      values.regular=optional("krNormal","普通额外等级",0,6,true)??4;
+      values.special=rareSkills[fields.job]?(optional("krSpecial","单独计算的加成",0,fields.job==="圣骑士(男·审判)"?16:fields.job==="召唤师"?4:3,true)??0):0;
+      values.late=optional("krLate","95 级被动额外等级",0,1,true)??1;
+      values.pieces=values.level&&values.effect==null?optional("krPieces","强化登记件数",0,12,true):null;
+      values.additional=values.level>0&&(values.level>=cap-6||fields.job==="惩戒者"&&values.level<=12)?optional("krAdditional","登记栏额外等级",0,10,true):null;
+    }else if(values.effect!=null&&registration(p,values.level,values.effect).mode==="range"){
+      values.regChoice=optional("regChoice","登记加成组合",0,100,true);
+    }
     values.conversion=PanelNorm.read(optional,values.inc);
     return values;
   }
   // Distinguish 8% steps from unrelated cooldown reduction. The displayed
   // percentage is rounded once. Recovery speed is a different stat.
   function cooldown(reading,norm=null,choice=null) {
+    if(reading==null&&choice!=null)return {mode:"manual",factor:1.04**choice,count:choice,counts:[],extra:1};
     if(reading==null)return {mode:"empty",factor:1,counts:[]};
     let options=[];
     // One separate 4% town line in the verified four-piece combination.
@@ -626,7 +1043,7 @@ const PanelMath = (() => {
     const {levels,curves}=p.reg, base=levels[level-1];
     return [base,fixed(base+curves.at(-1)[0])];
   }
-  function registration(p,level,effect) {
+  function registration(p,level,effect,choice=null) {
     const {levels,curves,factor,share}=p.reg;
     const basic = 100-2*(p.cap-level);
     const only = {value:basic/100, low:basic/100, high:basic/100, mode:"level"};
@@ -640,7 +1057,7 @@ const PanelMath = (() => {
       const before=fixed(100+factor*fixed(base+offset-effective));
       const after=fixed(before+factor*effective);
       const gain=1+share*(after/before-1);
-      values.push({value:(basic+score)/100*gain,base:basic/100,score:score/100,share,before,after,gain});
+      values.push({value:(basic+score)/100*gain,base:basic/100,score:score/100,share,before,after,gain,pieces:score*4,effective});
     }
     if(!values.length){
       const near=curves.map(([delta])=>fixed(base+delta)).sort((a,b)=>Math.abs(a-effect)-Math.abs(b-effect))[0];
@@ -649,7 +1066,13 @@ const PanelMath = (() => {
     values.sort((a,b)=>a.value-b.value);
     const low=values[0].value, high=values.at(-1).value;
     const multi=high-low>1e-9;
+    if(multi&&choice!=null){
+      const selected=values[choice];
+      if(!selected){const e=Error("请重新选择登记加成组合");e.field="regChoice";throw e;}
+      return {value:selected.value,low:selected.value,high:selected.value,mode:"chosen",cases:[selected],choices:values};
+    }
     return {value:(low+high)/2,low,high,mode:multi?"range":"exact",
+      choices:values,
       cases:multi?[values[0],values.at(-1)]:[values[0]]};
   }
   function skillCredit(p,s) {
@@ -703,27 +1126,32 @@ const PanelMath = (() => {
   }
   function compute(v,s) {
     const p=Jobs[v.job], i=v.type.startsWith("str")?0:1,g=p.grow;
-    const direct=v.job==="元素师" && i===1;
-    const growth={base:g[i],steps:direct?14:15,early:g[i+2],late:g[i+4],awaken:335,
+    const direct=v.kr||v.job==="元素师" && i===1;
+    const growth={base:g[i],steps:direct?14:15,early:g[i+2],late:g[i+4],awaken:v.kr?0:335,
       mastery:g[6].includes(v.type.slice(0,3))?360:0,direct};
     const natural=Math.floor((growth.base+growth.steps*growth.early+100*growth.late)/10)+growth.awaken;
-    const normalized=direct?0:455-growth.mastery-48;
+    const uniform=v.kr?krMastery(v.job,i):0;
+    const dress=v.kr?(v.job==="圣骑士(男·审判)"&&v.special>=7&&v.regular<=2?480:i?60:115):0;
+    const normalized=v.kr?uniform+dress:direct?0:455-growth.mastery-48;
     const stat=restoreStat(p,v.type,s,v.stat);
     const net=stat.value+normalized-natural;
-    const {factor,method,parts}=passiveRate(p,v.type,s,v.passive);
+    const {factor,method,parts}=v.substitute?{factor:1,method:"用独立攻击力估算未受精通放大的三攻",parts:[]}:passiveRate(p,v.type,s,v.passive);
     const norm=PanelNorm.resolve(v.conversion,v.inc);
     const atk=Math.ceil(v.attack/factor-1e-8);
     const approx=Math.floor(atk*factor+1e-8)!==v.attack;
-    const skill=skillCredit(p,s), reg=registration(p,v.level,v.effect), cool=cooldown(v.reduction,norm,v.cdChoice);
-    if(norm.lower&&skill.shared<2){
+    const special=v.kr&&v.job==="刃影"?clamp(s.levels["孤勇之志"]-11,0,3):v.special;
+    const skill=v.kr?krSkill(v.regular,special,v.late,norm.lower):skillCredit(p,s);
+    const reg=v.kr?krRegistration(p,v.job,v.level,v.effect,v.pieces,v.additional):registration(p,v.level,v.effect,v.regChoice);
+    const cool=cooldown(v.reduction,norm,v.cdChoice);
+    if(!v.kr&&norm.lower&&skill.shared<2){
       skill.late=68/69;
       const a=skill.multiplier*skill.late,b=skill.shared===1?(60+skill.extra)/50:a;
       skill.low=Math.min(a,b);skill.high=Math.max(a,b);
     }
-    const inc=norm.ear?728.245*73264.5/72724.5:[71644.5,72184.5].includes(v.inc)?v.inc/100*712.045/711.045:pct(v.inc);
+    const inc=norm.ear&&v.inc===73264.5?728.245*73264.5/72724.5:[71644.5,72184.5].includes(v.inc)?v.inc/100*712.045/711.045:pct(v.inc);
     const unit=norm.lower?333*1.165*1e5/25000/3300/1e12:UNIT;
     const power=norm.lower?net+467050+Math.trunc(3.08*net+2886):4.08*net+470450;
-    const panel=[power/250,(norm.lower?31215:31310)+atk,inc,pct(v.amp),(105+.45*(v.element+v.extra))/100,pct(v.damage)];
+    const panel=[power/250,(norm.lower?31215:31310)+atk,inc,pct(v.amp),(105+.45*(v.element+v.extra))/100,pct(v.damage)*product((v.lines||[]).map(pct))];
     if(reg.mode==="unmatched"){
       const err=Error(p.buff+"的实际增幅不在当前档位表中，请核对或留空");
       err.field="effect";throw err;
@@ -733,16 +1161,18 @@ const PanelMath = (() => {
     const raw=beforeReg*reg.value,score=round(raw);
     if(!Number.isSafeInteger(score)||score<=0||atk<=0||net<=0||stat.value<=natural)
       throw Error("请核对站街主属性、攻击力和百分数单位");
-    return {score,raw,stat,net,atk,approx,factor,method,parts,skill,reg,cool,panel,natural,normalized,unit,norm,growth,
+    return {score,raw,stat,net,atk,approx,factor,method,parts,skill,reg,cool,panel,natural,normalized,uniform,dress,unit,norm,growth,
       low:round(baseScore*skill.low*reg.low),high:round(baseScore*skill.high*reg.high)};
   }
-  return {UNIT,SCALE,names,number,readFrom,cooldown,thresholds,registration,skillCredit,passiveRate,restoreStat,compute};
+  return {UNIT,SCALE,names,number,readFrom,cooldown,thresholds,registration,skillCredit,passiveRate,restoreStat,compute,
+    krAttack,krCap,lines,krSkill,krRegistration,rareSkills};
 })();
 (()=>{
   const M=PanelMath, $=id=>document.getElementById(id);
   const form=$("inputs"), f=k=>form.elements.namedItem(k);
   const keys=["stat","attack","element","inc","amp","damage"];
-  const names=["job","type",...keys,"reduction","level","effect","extra","passive","cdChoice",...PanelNorm.keys];
+  const names=["region","job","type",...keys,"reduction","level","effect","regChoice","extra","passive","cdChoice",
+    "krLines","krDirect","krNormal","krLate","krSpecial","krPieces","krAdditional",...PanelNorm.keys];
   const values=()=>Object.fromEntries(names.map(k=>[k,f(k).value]));
   const mobile=document.querySelector(".mobileScore");
   const fmt=(n,d=6)=>n.toLocaleString("zh-CN",{maximumFractionDigits:d});
@@ -750,6 +1180,26 @@ const PanelMath = (() => {
   const pct=n=>fmt(n)+"%";
   const show=(id,s)=>$(id).textContent=s;
   const profile=()=>Jobs[f("job").value], axis=()=>f("type").value.at(-1);
+  const rankLabels=Object.assign({},{"元素师":["속성마스터리","쇼타임","엘레멘탈포텐셜","초월의룬"],"元素爆破师":["검은눈","원소의이해"],"冰结师":["발현","아이스크래프트"],"决战者":["무형의창술사","미라지부스트","미라지스트림"],"刃影":["빈티지","인퍼머스"],"剑影":["검귀의도마스터리","악귀현신"],"剑魂":["검기상인","극귀검술:참철식","극한의경지"],"召唤师":["교감","이클립스하이브"],"合金战士":["리컨스트럭션바디","센서빌리티"],"圣骑士(男·审判)":["신념의오라","썬더해머:유피테르","용기의은총"],"奇美拉":["깨달음그리고매달음","복제의유산"],"契魔者":["마검제어","마인의검세"],"妖护使":["인요합의","특이체질"],"帕拉丁":["세라픽페더","커맨드먼트"],"弹药专家(女)":["병기숙련","증명의열쇠"],"弹药专家(男)":["병기숙련","전장의영웅"],"影舞者":["날카로운단검","베일드어택"],"征战者":["마창각성","임팩트스매쉬"],"忍者":["야타의거울","인법:잔영남기기"],"惩戒者":["이블스트라이커","환청"],"战斗法师":["니우의전투술","문무겸비","배틀메이지의무기마스터리"],"战线佣兵":["리인포스파이어","중검마스터리","황야의무법자"],"散打(女)":["급소지정","리미트브레이크"],"散打(男)":["머슬시프트","화력개방","화염의각"],"旅人":["서바이벌","여행자의직감","유랑하는별의문장"],"暗刃":["B.C트레이닝","장도마스터리"],"暗星":["로그의무기마스터리","문아크","히트블리드"],"暗枪士":["심연에드리운어둠","어둠의투창마스터리"],"暗殿骑士":["베스퍼스","스티그마"],"机械师(女)":["G-오퍼레이터","트랜스포메이션","하이테크놀로지"],"机械师(男)":["HS-1친구들","아크리액터"],"枪炮师(女)":["알파서포트","중화기마스터리"],"枪炮师(男)":["중화기개조","중화기마스터리"],"柔道家(女)":["강렬한테이크다운","체인그랩"],"柔道家(男)":["가장강한녀석은누구냐?","강렬한테이크다운"],"次元行者":["SSTH","도그마디바이스"],"正义审判者":["배틀액스마스터리","성화","세큐리스말레피카룸"],"气功师(女)":["나선의넨","낙화태염성","뇌명:사나운빛의넨수"],"气功师(男)":["광풍나선력","나선의넨","넨의극의"],"流浪武士":["등봉조극","삼매진화","삼화취정"],"混沌魔灵":["아텐의화신","혼혈"],"源能专家":["인젝션","코어블레이드마스터리","코어패러다임"],"漫游枪手(女)":["스타일리쉬","쏘우블레이드"],"漫游枪手(男)":["사격술","스타일리쉬"],"特工":["냉혈","소태도마스터리"],"狂战士":["블러드인카넷","프렌지","혈십자"],"狩猎者":["광창마스터리","잔류감각","힘의근원"],"猎人":["기어업그레이드!","사냥감식별","크로스슈터마스터리"],"破浪者":["노쿼터","철의노래"],"精灵骑士":["강인한신념","대자연의가호","용기의방패","체인러쉬"],"缔造者":["계열강화","천지창조"],"蓝拳使者(女)":["감춰진본능","불완전연소","윌오브피스트"],"蓝拳使者(男)":["데스블로우","윌드라이버"],"血法师":["블러드","블러드혼","트루블러드"],"街霸(女)":["도발","독문무공","용독술","클로마스터리"],"街霸(男)":["도발","룰브레이크"],"逐风者":["세컨드윈드","풍신의힘","휘몰아치는질풍의봉마스터리"],"阿修罗":["뇌신의기운","심안","정신이번쩍!"],"除恶者":["죄업에짓눌린육신","퍼스트프라나:금단의결정체"],"驭剑士":["고대의맹약","무기숙련"],"驱魔师(女)":["법력강화","용신의힘","천녀기우제"],"驱魔师(男)":["결의식신-황룡","신선의경지","퇴마의서"],"鬼泣":["달의커튼","팬텀마스터리"],"魔道学者":["성공예감","퍼밀리어와친하게지내기","현자의돌"],"黑夜术士":["발라크르의맹약","언홀리마스터리"],"黑暗武士":["어둠의검사","차원일치"],"龙骑士":["계승자","대식가","드래곤포스"]});
+  const heldRanks={
+    "特工":"目标捕捉（목표 포착）与月食（월식）是主动技能。",
+    "战线佣兵":"85 级主动技能 인크레더블 不计入。",
+    "元素爆破师":"85 级主动技能 아마겟돈 스트라이크 不计入。",
+    "惩戒者":"85 级主动技能 언홀리 퓨리 不计入。",
+    "弹药专家(女)":"手雷精通（유탄 마스터리）只强化部分技能，暂不作为通用加级。",
+    "流浪武士":"主动攻击 난화검 不计入。",
+    "龙骑士":"드래곤포스 计入普通合计。龙语召唤另选加级。",
+    "柔道家(女)":"파워 슬램 只填单独加级。例如总共加 4 级，其中这项加 2 级，填普通 2、单独 2。",
+    "气功师(男)":"뇌명 只填单独加级。例如总共加 4 级，其中这项加 2 级，填普通 2、单独 2。"
+  };
+  const korean=()=>f("region").value==="kr";
+  const cap=()=>korean()?M.krCap(f("job").value,profile()):profile().cap;
+  const canSimplify=()=>korean()&&M.krAttack(f("job").value,f("type").value)!==axis();
+  const directThreshold=()=>["黑暗武士","街霸(女)"].includes(f("job").value)?13:12;
+  const simplified=()=>canSimplify()&&f("krDirect").value!=="1";
+  const attackName=()=>M.names[simplified()?"I":axis()];
+  const empty=k=>!f(k).value.trim();
+  let openWeapon=false,openSeries=false,directCD=false;
   const element=(tag,cls,text)=>{
     const el=document.createElement(tag);
     if(cls)el.className=cls;
@@ -777,6 +1227,11 @@ const PanelMath = (() => {
     const split=levels[p.focus]===ref+2||f("job").value==="驱魔师(男)";
     levels[p.focus]=Math.min(p.skills[p.focus][1],ref+(split?2:3));
     if(split)levels[p.high]++;
+    if(f("region")?.value==="kr"){
+      for(const [skill,v] of Object.entries({"孤勇之志":11,"鲜血之忆":26,"幻想之境":11,"次元融合":19})){
+        if(Object.hasOwn(levels,skill))levels[skill]=v;
+      }
+    }
     return {levels,focus:[p.focus],mastery,variant:0};
   }
   function addRow(parent,title,label,control=false){
@@ -790,6 +1245,37 @@ const PanelMath = (() => {
     parent.append(row);
     return {select,help};
   }
+  function gradePreview(){
+    const n=[...$("gradeInputs").querySelectorAll("select")].reduce((v,x)=>v+Number(x.value),0);
+    const same=Number(f("krNormal").value)===n;
+    $("gradePreview").classList.toggle("error",n>6);
+    show("gradePreview",n>6?"当前合计 "+n+" 级，超出已核实的 0–6 级。请核对加级，原合计保留。":
+      "合计 +"+n+" 级"+(same?"，与当前计算相同。":"，点「使用合计」后计入。"));
+    $("gradeApply").disabled=n>6||same;
+    return n;
+  }
+  function prepareGradeTool(){
+    const box=$("gradeTool"),target=$("gradeInputs");
+    box.open=false;target.replaceChildren();
+    if(!korean())return;
+    const name=f("job").value,skills=rankLabels[name];
+    const clue=heldRanks[name]||"";
+    const trial=["龙骑士","柔道家(女)","气功师(男)"].includes(name);
+    show("krWhich","普通加级参考　"+skills.join("、")+"。"+clue+
+      (trial?"此项归类经盲验后调整，样本较少。导入旧填写单时请重新核对。":""));
+    for(const skill of skills){
+      const label=element("label","",skill),select=element("select");
+      select.setAttribute("aria-label",skill+" 额外等级");
+      list(select,Array.from({length:7},(_,i)=>[i,"+"+i+" 级"]),0);
+      select.onchange=gradePreview;label.append(select);target.append(label);
+    }
+    gradePreview();
+  }
+  $("gradeApply").onclick=()=>{
+    const n=gradePreview();
+    if(n>6||!korean())return;
+    f("krNormal").value=String(n);s.checked=false;update();gradePreview();
+  };
   function renderSkills(){
     const p=profile(), root=$("levels"), grade=$("skills");
     root.replaceChildren();grade.replaceChildren();
@@ -797,35 +1283,35 @@ const PanelMath = (() => {
     const candidates=Object.keys(p.skills).filter(n=>n!==p.high&&n!==p.last);
     list(f("primary"),candidates,s.focus[0]);
     list(f("secondary"),[["","无"],...candidates.filter(n=>n!==s.focus[0])],s.focus[1]||"");
-    $("moreSkills").hidden=candidates.length<2;
-    const attackRows=attacks().filter(([n,r])=>!r.branch||n===s.mastery);
-    const credited=new Set([...s.focus,p.high,p.last]);
+    $("moreSkills").hidden=korean()||candidates.length<2;
+    const attackRows=simplified()?[]:attacks().filter(([n,r])=>!r.branch||n===s.mastery);
+    const credited=new Set(korean()?Object.keys(p.statRates||{}):[...s.focus,p.high,p.last]);
     const addLevel=(parent,n,r)=>{
       const {select,help}=addRow(parent,n,n+" 最终等级");
       const max=r?vectors(r)[0].length-1:p.skills[n][1];
       list(select,range(max),s.levels[n]);
       select.dataset.skill=n;
       select.onchange=()=>{
-        s.levels[n]=Number(select.value);
+        s.levels[n]=Number(select.value);s.checked=false;
         if(r)f("passive").value="";
         update();
       };
       rows.push({n,r,help,credited:credited.has(n)});
     };
     if(attackRows.length)root.append(element("div","skillHead","站街攻击力相关技能"));
-    if(p.always){
+    if(p.always&&!simplified()){
       const fixed=element("div","fixedSkill",p.always.name+" · 固定 1 级");
       fixed.append(element("span","","二次觉醒后"+M.names[axis()]+" +"+pct(p.always.rate)));
       root.append(fixed);
     }
-    if(s.mastery){
+    if(s.mastery&&!simplified()){
       const {select}=addRow(root,"生效的精通","生效的精通",true);
       select.dataset.mode="mastery";
       list(select,attacks().filter(([,r])=>r.branch).map(([n])=>n),s.mastery);
       select.onchange=()=>{
         const chosen=select.value;
         s.levels[chosen]=Math.min(vectors(p.atk[chosen])[0].length-1,s.levels[s.mastery]);
-        s.mastery=chosen;s.variant=0;f("passive").value="";
+        s.mastery=chosen;s.variant=0;s.checked=false;f("passive").value="";
         renderSkills();update();
         root.querySelector("[data-mode=mastery]").focus({preventScroll:true});
       };
@@ -837,11 +1323,27 @@ const PanelMath = (() => {
         select.dataset.mode="variant";
         help.textContent="按技能说明核对";
         variantPicker=select;
-        select.onchange=()=>{s.variant=Number(select.value);f("passive").value="";update();};
+        select.onchange=()=>{s.variant=Number(select.value);s.checked=false;f("passive").value="";update();};
       }
     }
     if(credited.size)grade.append(element("div","skillHead","影响等级换算的技能"));
     for(const n of credited)addLevel(grade,n,null);
+    $("krGrades").hidden=!korean();
+    prepareGradeTool();
+    $("passiveField").hidden=simplified()||(!attackRows.length&&!p.always&&empty("passive"));
+    show("advancedNote",$("passiveField").hidden?"只填进图后额外增加的属强。+130 为参考值。":"进图额外属强默认 +130。总增幅只覆盖三攻还原，已核对等级可留空。");
+    show("levelHelp",korean()?"按实际加级核对。韩服对照按生效的等级数折算，参考值可改。":"按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。");
+    show("atkLabel",attackName());
+    show("pasteHelp",[M.names[f("type").value.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",korean()?"最终伤害增加":"技能伤害"].join(" → ")+"。可在末尾加第七项「减少冷却时间」。保留千位逗号和百分号即可。");
+    if(korean()){
+      const label=M.rareSkills[f("job").value];
+      show("lateLabel",p.last+" · 95 级被动");
+      $("specialSkillField").hidden=!label;
+      show("specialSkillLabel",label||"");
+      show("krSkillNote","核心被动额外 +3、75 级被动额外 +1，合计就填 4。主动攻击、登记和其他转职技能不计。95 级被动另选一次。以上为已观察到的常用加级，未列出的效果尚未核实。"+
+        (label?"上方单独加级只填该项额外增加的级数，普通合计里要扣掉这几级。":"")+
+        (f("job").value==="召唤师"?"召唤兽强化单独计入。若另有 60 级特化，在此项再加 1，合计最多 4。组合较少，仅供试算。":""));
+    }
   }
   function refreshSkills(){
     const p=profile(), c=M.skillCredit(p,s);
@@ -860,7 +1362,8 @@ const PanelMath = (() => {
         const rate=vectors(r)[r.branch?s.variant:0][s.levels[n]];
         details.push(M.names[axis()]+" +"+pct(rate)+(override?"（已覆盖）":""));
       }
-      if(credited){
+      if(korean()&&n==="孤勇之志")details.push("超过 11 级的部分单独计入，最多 3 级");
+      if(credited&&!korean()){
         if(n===p.last)details.push("95 级技能 · 估算共同提升 "+c.shared+" 级");
         else{
           const kind=n===p.high?"75 级技能":n===s.focus[0]?"核心技能":"第二项技能";
@@ -869,7 +1372,7 @@ const PanelMath = (() => {
       }
       help.textContent=details.join("　");
     }
-    const rate=M.passiveRate(p,f("type").value,s,null).factor;
+    const rate=simplified()?1:M.passiveRate(p,f("type").value,s,null).factor;
     f("passive").placeholder="自动 · "+pct((rate-1)*100);
     let msg=override?"已采用手填的三攻总增幅，技能倍率不再重复扣除。":
       attacks().length?"用站街"+M.names[axis()]+" ÷ "+fmt(rate)+" 还原基础攻击力。":"直接使用站街"+M.names[axis()]+"。";
@@ -877,49 +1380,135 @@ const PanelMath = (() => {
       if(p.inferred)msg+=" 该增幅根据样本推定。";
       if(s.mastery)msg+=" 精通等级含奥义的提升，填一次即可。";
     }
-    show("attackNote",msg);
+    show("attackNote",simplified()?"按独立攻击力估算未受精通放大的三攻。如果强化不足 +"+directThreshold()+"，或物魔独立加成不同，请在上方切换填写方式。":msg);
+    const n=rows.length+(korean()?(M.rareSkills[f("job").value]?3:2):0);
+    show("skillState",s.checked?"本次技能等级已确认。":"共 "+n+" 项，参考值与实际相同时无需逐项重选。");
+    show("verifySkills",s.checked?"撤销确认":"等级已核对");
+    $("verifySkills").setAttribute("aria-pressed",String(!!s.checked));
+    if(korean()){
+      const auto=f("job").value==="刃影"?Math.min(3,Math.max(0,s.levels["孤勇之志"]-11)):0;
+      const autoNote=f("job").value==="刃影"?"孤勇之志按 11 级为参考，已自动单独计入 "+auto+" 级，请从普通加级中排除。":"";
+      show("levelNote",autoNote+"95 级被动没有额外等级时按较低档计算。");
+      return;
+    }
     levelNotes.push("按 95 级技能估计共同提升，扣去重复部分后，核心与 75 级技能合计取 "+c.extra+" 级（上限 3）。");
     if(c.shared===1)levelNotes.push("只有 1 级共同提升时可能有两种折算，结果附范围。");
     if(c.capped)levelNotes.push("等级换算已达当前模型上限。");
     show("levelNote",levelNotes.join(""));
   }
   function buffHelp(){
-    const p=profile(),lv=Number(f("level").value);
+    const p=profile(),lv=Number(f("level").value),kr=korean(),job=f("job").value;
     $("effectBox").hidden=!lv;
-    show("buffCap","上限 "+p.cap+" 级");
+    $("krRegister").hidden=!kr||!lv;
+    $("krPieceRow").hidden=!kr||!empty("effect");
+    const avenger=job==="惩戒者"&&lv>0&&lv<=12;
+    $("krReview").hidden=!kr||!(avenger||lv>=cap()-6);
+    $("krReview").querySelector("summary").textContent=avenger?"登记显示偏低，请核对额外等级":"仅在登记显示比实际来源高 1 级时展开";
+    if(kr&&lv){
+      const n=lv-cap()+6;
+      const clue=avenger?"按能核实的来源填写，资料不全时留空。":n>=0?"当前显示 "+lv+" 级。若额外加级共 "+n+" 级，需复核是否实际只有 "+(lv-1)+" 级。已确认达到显示等级时留空。":"";
+      show("regCrossCheck",clue);
+    }
+    $("regChoiceRow").hidden=true;
+    show("buffCap","上限 "+cap()+" 级");
     show("buff",p.buff+" · 最终等级");
-    show("effectLabel",p.reg.factor===5?"每层增幅（可选）":"实际增幅（可选）");
-    const [lo,hi]=M.thresholds(p,lv);
+    show("effectLabel",p.reg.factor===5?"每层增幅":"实际增幅");
+    let [lo,hi]=M.thresholds(p,lv);
+    if(kr&&lv){
+      if(job==="惩戒者")lo=60+lv+Math.max(0,lv-10);
+      hi=lo+Math.max(...p.reg.curves.filter(v=>v[2]===0).map(v=>v[0]));
+    }
     f("effect").placeholder=fmt(lo)+"–"+fmt(hi);
     const notes={"五气朝元":"请填每层的数值，按 5 层折算。","幻影化身":"按双重幻影 1.5 倍折算。","涂毒":"仅中毒部分生效，伤害占比暂取 50%。","元素点燃":"按 4 个标志计算。"};
-    let text=lv?"查看「"+p.buff+"」的「"+p.reg.effect+"」，填最终百分数，留空只按等级计分。"+(notes[p.buff]||""):"按未登记计算。";
+    let text=lv?"查看「"+p.buff+"」的「"+p.reg.effect+"」，填最终百分数。"+(notes[p.buff]||""):"按未登记计算。";
     if(lv&&p.reg.estimated)text+=" 该职业的百分数参考值使用韩服数据估算。";
-    if(lv&&f("effect").value.trim()){
+    if(lv&&!empty("effect")){
       try{
         const effect=M.number(f("effect").value,"实际增幅",0,10000,false,true);
-        const r=M.registration(p,lv,effect);
+        const r=kr?M.krRegistration(p,job,lv,effect):M.registration(p,lv,effect);
         if(r.mode==="unmatched"){
           text+=" 当前表中最近的数值为 "+pct(r.near)+"，请核对读数，或清空此项。";
-        }else if(r.mode==="range")text+=" 该百分数对应多种倍率，分数取区间中点。";
+        }else if(r.mode==="range"){
+          $("regChoiceRow").hidden=false;
+          const chosen=f("regChoice").value;
+          const byRate=new Set(r.choices.map(c=>c.effective)).size===r.choices.length;
+          const byCount=new Set(r.choices.map(c=>c.pieces)).size===r.choices.length;
+          const caption=byRate&&byCount?"额外增幅或强化登记件数，任选一项核对":
+            byCount?"核对强化登记件数":byRate?"核对单条额外增幅":"核对强化登记件数和额外增幅";
+          show("registrationQuestion",caption);
+          show("registrationClue",(byRate?"额外增幅看单独一条给「"+p.buff+"」的加成。":"相同额外增幅仍可能有不同结果。")+
+            "件数只算增益强化中对当前技能有额外加成的部位，包含武器。");
+          // Keep the numeric value tied to the original curve index for saved sheets.
+          const choices=r.choices.map((c,i)=>[i,c.pieces+" 件　·　额外 +"+pct(c.effective)]);
+          choices.sort((a,b)=>r.choices[a[0]].pieces-r.choices[b[0]].pieces);
+          list(f("regChoice"),[["","暂不确定，显示区间"],...choices],chosen);
+          text+=empty("regChoice")?" 当前百分数对应多个结果，暂取区间中点。":" 已按所选数值确定登记倍率。";
+        }else if(kr)text+=" 已从百分数识别 "+r.n+" 件，无需再填件数。";
+        else if(r.choices?.length===1)text+=" 已确定倍率，按 "+r.choices[0].pieces+" 件、额外 +"+pct(r.choices[0].effective)+" 计算。";
       }catch{ /* The form reports invalid input. */ }
     }
+    if(lv&&empty("effect")){
+      if(kr&&!empty("krPieces"))text="已按 "+f("krPieces").value+" 件试算。填写实际增幅后以百分数为准。";
+      else text+=kr?"也可以直接填件数，两种方式只取一种。":"留空只按等级粗估。完整换算请填最终百分数。";
+    }
+    if(kr&&lv)text+=" 若 12 件均为强化登记，且混入其他技能的词条，清空增幅后填实际 12 件。此类组合仅有少量样本。";
+    if(kr&&avenger)text+=" 低等级读数请核对额外加级。登记位置为空且能确认实穿补位时，补位的等级也只计一次。";
+    if(kr&&!lv)text="登记读数为 0，可能没有输出技能的有效记录。当前只能粗估，请先核对输出登记。";
     show("buffNote",text);
+  }
+  // Descriptive KR counts only. The calculator never reads a result from this section.
+  function showJobProof(name){
+    if(!$("proofJob"))return;
+    const group=JSON.parse($("proofJob").dataset.counts)[name];
+    show("proofJobName","韩服同转职 · "+name);
+    show("proofJobValue",group?"误差小于 1% 的有 "+group[1]+" / "+group[0]+" 人，整数同分 "+group[2]+" 人。"+
+      (group.length>3?"P90 "+group[3].toFixed(4)+"%，最大误差 "+group[4].toFixed(4)+"%。":""):"本次没有该转职的合格样本。");
+    show("proofJobNote",!group||group[0]<30?"单一转职样本较少，不能据此推断个人误差。上下图表均为全样本。":"此行随上方转职切换。上下图表均为全样本。");
   }
   function resetJob(name,type,keepPanel=false){
     const p=Jobs[name];
     f("job").value=name;
+    showJobProof(name);
     list(f("type"),p.types.map(t=>[t,typeText[t]]),type||p.types[0]);
     f("type").disabled=p.types.length===1;
+    $("typeField").hidden=p.types.length===1;
+    $("fixedType").hidden=p.types.length!==1;
+    show("fixedType",typeText[f("type").value]+" · 自动");
+    $("pasteBox").open=false;$("pasteValues").value="";show("pasteStatus","");
+    const kr=korean();
+    $("directLabel").hidden=!canSimplify();
+    if(canSimplify()){
+      const min=directThreshold();
+      f("krDirect").options[0].textContent="强化 +"+min+" 起 · 填独立攻击力";
+      f("krDirect").options[1].textContent="强化 ≤ +"+(min-1)+" 或三攻有差异 · 填"+M.names[axis()];
+    }
+    $("krLineRow").hidden=!kr;
+    show("damageLabel",kr?"最终伤害增加":"技能伤害");
+    show("panelHelp",kr?"只抄官网的「최종 데미지 증가」完整读数。面板外单列的两项在下方补一次。":"填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。");
+    show("introNote",kr?"按韩服城镇面板填写。只填六项可看粗估，比较官分时请核对单列终伤、冷却、技能、登记与第 04 组。":"填六项城镇属性可先看粗估。要比较装备分，请继续核对冷却、技能、登记与第 04 组基础技伤。");
+    show("scope",kr?"适用韩服 115 级主流输出配装。技能加级与三攻为估算，异常登记不适合比较。全部数据只在本页计算。":"适用于 115 级输出职业与单一太初套。国服为试算，尚无国服官分验证。数据仅在当前页面计算。");
+    f("krDirect").value="0";
     show("mainLabel",M.names[f("type").value.slice(0,3)]);
     show("atkLabel",M.names[axis()]);
     for(const k of keepPanel?["stat","attack"]:keys)f(k).value="";
     f("passive").value="";
     if(!keepPanel){
+      lastConditionInc=null;
+      clearSumTool();
+      openWeapon=openSeries=false;
       for(const k of PanelNorm.keys)f(k).value="";
       f("extra").value="130";
-      f("reduction").value="";
+      directCD=false;f("reduction").value="";
       f("cdChoice").value="";
-      list(f("level"),range(p.cap,"未登记"),p.cap);
+      list(f("level"),range(cap(),"未登记"),cap());
+      f("regChoice").value="";
+      f("krLines").value="";
+      f("krNormal").value="4";
+      f("krLate").value="1";
+      list(f("krSpecial"),range(name==="圣骑士(男·审判)"?16:name==="召唤师"?4:3,"无"),0);
+      f("krPieces").value=f("krAdditional").value="";
+      $("krReview").open=false;
+      f("combination").value="";
       f("effect").value="";
     }
     $("moreSkills").open=false;
@@ -928,7 +1517,7 @@ const PanelMath = (() => {
   const factorNames=["净主属性","基础三攻","攻击强化","攻击强化增幅","属性伤害","技能伤害","技能等级","增益登记","冷却折算","技伤换算","计分单位"];
   const factors=r=>[...r.panel,r.skill.multiplier*r.skill.late,r.reg.value,r.cool.factor,r.norm.value,r.unit];
   const unitText=n=>"333 × "+(n.lower?"1.165":"1.16")+" × 100,000 ÷ 25,000 ÷ 3,300 ÷ 10¹²";
-  const incText=(v,n)=>n.ear?"728.245 × 73,264.5 ÷ 72,724.5":[71644.5,72184.5].includes(v.inc)?fmt(v.inc)+" ÷ 100 × 712.045 ÷ 711.045":"1 + "+fmt(v.inc)+" ÷ 100";
+  const incText=(v,n)=>n.ear&&v.inc===73264.5?"728.245 × 73,264.5 ÷ 72,724.5":[71644.5,72184.5].includes(v.inc)?fmt(v.inc)+" ÷ 100 × 712.045 ÷ 711.045":"1 + "+fmt(v.inc)+" ÷ 100";
   const factorsText=(x,i)=>i===10?fmt(x*1e13,6)+" × 10⁻¹³":fmt(x,8);
   const growthText=g=>"向下取整(("+g.base+" + "+g.steps+" × "+g.early+" + 100 × "+g.late+") ÷ 10) + "+g.awaken;
   const masteryText=g=>g.direct?"":" + 455 − "+g.mastery+" − 48";
@@ -970,17 +1559,20 @@ const PanelMath = (() => {
     line(fmt(r.stat.value)+" − "+fmt(r.natural)+"（职业基础）"+(r.normalized?" "+sign(r.normalized)+"（统一修正）":"")+" = "+fmt(r.net));
     line(fmt(v.attack)+" ÷ "+fmt(r.factor)+"，向上取整为 "+fmt(r.atk)+"。"+r.method+"。");
     line("职业成长与唤醒　"+growthText(r.growth)+" = "+fmt(r.natural));
+    if(v.kr)line("职业精通差 "+sign(r.uniform)+"，装扮与徽章估计 "+sign(r.dress)+"，合计 "+sign(r.normalized)+"。");
     if(!r.growth.direct)line("统一精通 455 − 参考精通 "+r.growth.mastery+" − 勋章 48 = "+fmt(r.normalized));
     const mainStep=x=>n.lower?"("+x+" + 467,050 + 向下取整(3.08 × "+x+" + 2,886)) ÷ 250":"(4.08 × "+x+" + 470,450) ÷ 250";
     const steps=[mainStep(fmt(r.net)),(n.lower?"31,215":"31,310")+" + "+fmt(r.atk),
       incText(v,n),
-      "1 + "+fmt(v.amp)+" ÷ 100","(105 + 0.45 × ("+fmt(v.element)+" + "+fmt(v.extra)+")) ÷ 100","1 + "+fmt(v.damage)+" ÷ 100"];
+      "1 + "+fmt(v.amp)+" ÷ 100","(105 + 0.45 × ("+fmt(v.element)+" + "+fmt(v.extra)+")) ÷ 100","(1 + "+fmt(v.damage)+" ÷ 100)"+(v.kr?v.lines.map(a=>" × (1 + "+fmt(a)+" ÷ 100)").join(""):"")];
     r.panel.forEach((factor,i)=>{add(factorNames[i],"× "+fmt(factor,8));line(steps[i]);});
     add("技能等级","× "+fmt(c.multiplier*c.late,8));
-    const skillStep="(60 + "+Math.min(1,c.shared)+" + "+c.extra+") ÷ 50"+sharedText(n,c);
-    line(skillStep+"。共同提升取 "+Math.min(1,c.shared)+" 级，其他取 "+c.extra+" 级。");
+    const skillStep=v.kr?"(64 + ("+c.regular+" − 4) × 1.00187) ÷ 50 × (1 + 0.011 × "+c.special+")"+sharedText(n,c):"(60 + "+Math.min(1,c.shared)+" + "+c.extra+") ÷ 50"+sharedText(n,c);
+    if(v.kr)line(skillStep+"。普通等级 "+c.regular+"，单独加级 "+c.special+"，95 级被动额外 "+c.shared+" 级。");
+    else line(skillStep+"。共同提升取 "+Math.min(1,c.shared)+" 级，其他取 "+c.extra+" 级。");
     add(p.buff+" "+v.level+" 级","× "+fmt(r.reg.value,8));
-    line("等级倍率 "+fmt(1-.02*(p.cap-v.level))+(v.effect===null?"，未加额外增幅。":"，按实际 "+pct(v.effect)+" 换算。"));
+    if(v.kr)line("计分等级 "+r.reg.effective+" / "+r.reg.cap+"，强化登记 "+r.reg.n+" 件。"+(r.reg.corrected?"已根据可见来源校正显示等级。":""));
+    else line("等级倍率 "+fmt(1-.02*(p.cap-v.level))+(v.effect===null?"，未加额外增幅。":"，按实际 "+pct(v.effect)+" 换算。"));
     const regSteps=[];
     for(const a of r.reg.cases||[]){
       const fraction=fmt(a.after)+" ÷ "+fmt(a.before);
@@ -990,7 +1582,7 @@ const PanelMath = (() => {
       line(step+" ≈ "+fmt(a.value,8));
     }
     if(r.reg.mode==="range")line("可行倍率 "+fmt(r.reg.low,8)+" 至 "+fmt(r.reg.high,8)+"，取中点。");
-    if(v.reduction!==null){
+    if(v.reduction!==null||v.cdChoice!=null){
       add("冷却折算","× "+fmt(r.cool.factor,8));
       if(r.cool.mode==="unique"){
         const t=r.cool;
@@ -1005,8 +1597,8 @@ const PanelMath = (() => {
     line("庇护原始 "+pct(n.b)+"，含冷却按 "+fmt(1+n.b/100)+" × 1.02^"+n.n+(n.lower?"":" 向上保留三位小数")+"，得 "+fmt(n.targetB,12)+"。");
     add("计分单位","× "+factorsText(r.unit,10));
     line(unitText(n));
-    const regStep=regSteps.length===2?"("+regSteps.join(" + ")+") ÷ 2":regSteps[0]||"1 − 0.02 × ("+p.cap+" − "+v.level+")";
-    const net="("+statStep(v,r)+" − ("+growthText(r.growth)+")"+masteryText(r.growth)+")";
+    const regStep=v.kr?"1 − 0.02 × ("+r.reg.cap+" − "+r.reg.effective+") + "+r.reg.n+" × 0.0025":regSteps.length===2?"("+regSteps.join(" + ")+") ÷ 2":regSteps[0]||"1 − 0.02 × ("+p.cap+" − "+v.level+")";
+    const net="("+statStep(v,r)+" − ("+growthText(r.growth)+")"+(v.kr?" + "+r.uniform+" + "+r.dress:masteryText(r.growth))+")";
     const atk="向上取整("+fmt(v.attack)+" ÷ "+(r.parts.length?"("+r.parts.map(a=>fmt(1+a[1]/100,10)).join(" × ")+")":"1")+")";
     const main=mainStep(net).replace("470,450","3,400 + 800 + 168,350 + 297,900").replace("467,050","800 + 168,350 + 297,900");
     const all=[main,(n.lower?"31,215":"31,215 + 95")+" + "+atk,...steps.slice(2),
@@ -1047,6 +1639,13 @@ const PanelMath = (() => {
       "总技伤含有各自的基础倍率。先除去这些倍率和已生效的特定联动，再换成统一值。已计入的附魔、强化和独立技伤保留。",
       "沿用韩服逐件模型拟合的分值单位。同档比较时，这个常数会在前后比值中抵消。"
     ];
+    if(korean()){
+      expl[0]="韩服站街属性按职业成长、精通和装扮参考值还原。部分徽章数值无法只从面板判断。";
+      expl[1]=simplified()?"选用独立攻击力时不再除以职业精通倍率。如果三攻加成不一致，请改为按物理或魔法攻击力还原。":expl[1];
+      expl[5]="使用韩服官网最终伤害增加，另乘未包含在该数字里的两条单列终伤。";
+      expl[6]="普通额外等级、独立加级和 95 级被动分开计入。三者不能重复填写。";
+      expl[7]="以输出登记为准。优先用实际增幅确定强化登记件数，每件加 0.25 个百分点。";
+    }
     const inner=element("div","explanation");
     const body=element("div","whyLead");
     body.append(element("h3","",factorNames[i]+(r?"　× "+factorsText(vals[i],i):"")),element("p","tip",expl[i]));
@@ -1070,6 +1669,7 @@ const PanelMath = (() => {
       for(const a of r.stat.parts)line(a.name+" "+a.level+" 级","力智 +"+pct(a.rate));
       if(r.stat.factor!==1)line("还原被动前力智",statStep(v,r)+" = "+fmt(r.stat.value));
       line("职业成长与唤醒",growthText(r.growth)+" = "+fmt(r.natural));
+      if(v.kr)line("精通与装扮估算",sign(r.uniform)+" "+sign(r.dress));
       if(!r.growth.direct)line("精通与勋章","455 − "+r.growth.mastery+" − 48 = "+sign(r.normalized));
       line("扣除职业基础",fmt(r.stat.value)+" − "+fmt(r.natural)+(r.normalized?" "+sign(r.normalized):""));
       line("净主属性",fmt(r.net));
@@ -1084,51 +1684,518 @@ const PanelMath = (() => {
     }else if(i===3||i===5){
       const rate=i===3?v.amp:v.damage;
       line("面板读数",pct(rate));line("倍率","1 + "+fmt(rate)+" ÷ 100");
+      if(i===5&&v.kr)line("面板外终伤",v.lines.map(x=>"×"+fmt(1+x/100)).join(" "));
       if(i===5)line("换算后倍率",fmt(r.panel[5]*n.value,7));
     }else if(i===4){
       line("最高属强 + 进图额外",fmt(v.element)+" + "+fmt(v.extra));
       line("倍率","(105 + 0.45 × "+fmt(v.element+v.extra)+") ÷ 100");
+    }else if(i===6&&v.kr){
+      const c=r.skill;
+      line("普通等级合计 +"+c.regular,"(64 + ("+c.regular+" − 4) × 1.00187) ÷ 50");
+      line("单独加级 "+c.special+" 条","×"+fmt(c.separate));
+      line(p.last+" +"+c.shared,"×"+fmt(c.late,8));
     }else if(i===6){
       const c=r.skill;
       line(p.last+" "+s.levels[p.last]+" 级","共同提升 "+c.shared+" 级");
       for(const [name,value]of Object.entries(c.increments))line(name,s.levels[name]+" − "+c.refs[name]+"，认可 "+value+" 级");
       line("合计认可","(60 + "+c.count+") ÷ 50"+sharedText(n,c));
     }else if(i===7){
-      line(p.buff,v.level+" / "+p.cap+" 级");
-      line("实际增幅",v.effect===null?"未填，仅按等级":pct(v.effect));
+      line(p.buff,v.level+" / "+cap()+" 级");
+      line("实际增幅",v.effect===null?(r.reg.mode==="pieces"?"按件数填写":"未填，仅按等级"):pct(v.effect));
+      if(v.kr){
+        line("计分等级",r.reg.effective+" 级"+(r.reg.corrected?"（已校正）":""));
+        line("识别件数",r.reg.n+" 件 · +"+pct(.25*r.reg.n));
+      }else if(r.reg.cases?.length===1){
+        const a=r.reg.cases[0];
+        line("强化登记",a.pieces+" 件");
+        line("独立额外增幅",pct(a.effective));
+      }
       line("倍率",r.reg.mode==="range"?fmt(r.reg.low,7)+" – "+fmt(r.reg.high,7):fmt(r.reg.value,8));
     }else if(i===8){
-      line("减少冷却时间",v.reduction===null?"未填":pct(v.reduction));
+      if(v.reduction==null&&v.cdChoice!=null)line("真谛冷却档数",fmt(v.cdChoice)+" 档");
+      else line("减少冷却时间",v.reduction===null?"未填":pct(v.reduction));
       line("换算",r.cool.count!=null?"1.04^"+r.cool.count:"未折算");
       if(r.cool.byBase)line("已排除其他冷却","基础技伤 349.9% 档对应 30% 冷却");
       if(r.cool.extra===.96)line("另有独立冷却","4% 不计档数");
     }
     inner.append(body,list);box.replaceChildren(inner);
   }
+  // Plain text only. The round trip carries input readings, never a score or an identity.
+  const sheetHeader="DNF 面板填写单 1";
+  const sheetLabels={
+    stat:"主属性",attack:"站街攻击力",element:"最高属强",inc:"攻击强化",amp:"攻击强化增幅",damage:"完整技能伤害",
+    reduction:"减少冷却时间",cdChoice:"真谛冷却档数",level:"登记最终等级",effect:"登记实际增幅",regChoice:"登记选项序号",
+    extra:"进图额外属强",passive:"三攻被动总增幅",krPieces:"强化登记件数",krNormal:"普通额外等级",
+    krLate:"95级被动加级",krSpecial:"单独加级",krAdditional:"登记额外等级",
+    ...Object.fromEntries(PanelNorm.keys.map(k=>[k,PanelNorm.fields[k][0]])),
+    match:"同系列联动",tuneLine:"调适阶段"
+  };
+  function sheetText(v,r,state,visible,pendingLines=v.kr&&empty("krLines")){
+    const output=[sheetHeader];
+    const push=(label,value)=>output.push(label+"="+value);
+    push("区服",v.kr?"韩服":"国服");push("转职",v.job);push("方向",typeText[v.type]);
+    push("攻击类型",M.names[v.substitute?"I":v.type.at(-1)]);
+    for(const k of [...keys,"reduction","cdChoice","level","effect","regChoice","extra","passive"]){
+      if(v[k]==null||k==="cdChoice"&&r.cool.mode!=="manual")continue;
+      push(sheetLabels[k],k==="regChoice"?v[k]+1:v[k]);
+    }
+    if(v.kr){
+      push("单列终伤",pendingLines?"待核对":v.lines.join("/"));
+      for(const [k,value]of [["krNormal",v.regular],["krLate",v.late],["krSpecial",M.rareSkills[v.job]?v.special:null],
+          ["krPieces",v.pieces],["krAdditional",v.additional]])if(value!=null)push(sheetLabels[k],value);
+    }else push("核心技能",state.focus.join("|"));
+    if(state.mastery&&!v.substitute){push("生效精通",state.mastery);push("精通选项序号",state.variant+1);}
+    for(const n of visible)push("等级·"+n,state.levels[n]);
+    push("技能已核对",state.checked?"是":"否");
+    for(const k of r.norm.used){
+      const value=r.norm.input[k];
+      push(sheetLabels[k],k==="tuneLine"?(value===0?"不可调适":r.norm.tune[2]):k==="match"?(value?"是":"否"):value);
+    }
+    return output.join("\n");
+  }
+  function readSheet(text){
+    const fail=()=>{throw Error("填写单不完整或选项不匹配，请重新复制整份填写单");};
+    const lines=text.trim().split(/\r?\n/);if(lines.shift()!==sheetHeader||lines.length>66)fail();
+    const data=new Map();
+    for(const row of lines){
+      if(!row.trim())continue;
+      const pair=row.split("=").map(x=>x.trim());
+      if(pair.length!==2||!pair[0]||!pair[1]||data.has(pair[0]))fail();
+      data.set(pair[0],pair[1]);
+    }
+    const integer=(v,max)=>M.number(v,"等级或档数",0,max,true);
+    const job=data.get("转职"),region=data.get("区服")==="韩服"?"kr":data.get("区服")==="国服"?"cn":null;
+    if(!region||!Object.hasOwn(Jobs,job))fail();
+    const p=Jobs[job],type=p.types.find(t=>typeText[t]===data.get("方向"));
+    if(!type)fail();
+    const kr=region==="kr",ax=type.at(-1);
+    const raw={region,job,type};
+    if(kr){
+      if(M.rareSkills[job]?.startsWith("单独加级 ·")&&!data.has("单独加级"))data.set("单独加级","0");
+      raw.krLines=data.get("单列终伤")==="待核对"?"":M.lines.findIndex(q=>q.join("/")===data.get("单列终伤"));
+      if(raw.krLines<0)fail();
+      raw.krDirect=M.krAttack(job,type)!==ax&&data.get("攻击类型")===M.names[ax]?1:0;
+    }
+    for(const [k,label]of Object.entries(sheetLabels)){
+      if(!data.has(label))continue;
+      let z=data.get(label);
+      if(k==="regChoice")z=integer(z,101)-1;
+      if(k==="match"){if(!["是","否"].includes(z))fail();z=Number(z==="是");}
+      if(k==="tuneLine"){
+        if(z==="不可调适")z=0;
+        else{
+          const t=integer(z,3),base=Number(data.get(sheetLabels.baseFD));
+          z=(Math.round((4.568*1.045**t-1)*1000)/10===base?42761:44261)+1700*t;
+        }
+      }
+      if(!/^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(String(z)))fail();
+      if(f(k).tagName==="INPUT"&&String(z).length>f(k).maxLength)fail();
+      raw[k]=String(z);
+    }
+    const v=M.readFrom(raw);
+    const focus=kr?[p.focus]:(data.get("核心技能")||"").split("|");
+    if(focus.length>2||new Set(focus).size!==focus.length||focus.some(n=>!Object.hasOwn(p.skills,n)||n===p.high||n===p.last))fail();
+    const atk=v.substitute?[]:Object.entries(p.atk).filter(([,r])=>r.options.some(o=>o[ax]));
+    const branches=atk.filter(([,r])=>r.branch);
+    const mastery=data.get("生效精通")||"";
+    if(branches.length?!branches.some(([n])=>n===mastery):mastery)fail();
+    const variant=mastery?integer(data.get("精通选项序号"),100)-1:0;
+    if(mastery&&(variant<0||variant>=p.atk[mastery].options.filter(o=>o[ax]).length))fail();
+    const active=atk.filter(([n,r])=>!r.branch||mastery===n);
+    const visible=new Set([...active.map(([n])=>n),...(kr?Object.keys(p.statRates||{}):[...focus,p.high,p.last])]);
+    const levels={};
+    for(const n of visible){
+      const attack=active.find(([name])=>name===n)?.[1];
+      const max=attack?attack.options.find(o=>o[ax])[ax].length-1:p.skills[n][1];
+      levels[n]=integer(data.get("等级·"+n),max);
+    }
+    const state={levels,focus,mastery,variant,checked:data.get("技能已核对")==="是"};
+    const result=M.compute(v,state);
+    // Round-trip and reject stale/inapplicable rows before touching any live control.
+    const valid=sheetText(v,result,state,visible,kr&&raw.krLines==="").split("\n").slice(1);
+    if(data.size!==valid.length||valid.some(row=>{const [k,value]=row.split("=");return data.get(k)!==value}))fail();
+    return {raw,state,result};
+  }
+  function restoreSheet(incoming){
+    const {raw,state}=readSheet(incoming);
+    const sameJob=f("job").value===raw.job&&f("region").value===raw.region;
+    if(!sameJob)pinned=null;
+    f("region").value=raw.region;
+    resetJob(raw.job,raw.type);
+    for(const [k,v] of Object.entries(raw))if(k!=="regChoice")f(k).value=String(v);
+    openWeapon=!empty("releaseFD")||!empty("tuneLine");openSeries=!empty("match");
+    directCD=empty("reduction")&&!empty("cdChoice");
+    s={...state,mastery:state.mastery||s.mastery,levels:{...s.levels,...state.levels}};
+    renderSkills();buffHelp();f("regChoice").value=raw.regChoice??"";
+    $("pasteBox").open=true;
+    $("pasteValues").value="";
+    update();
+    $("pasteStatus").classList.remove("error");
+    show("pasteStatus","已回填"+(raw.region==="kr"?"韩服":"国服")+" · "+raw.job+"。只需修改变化的项目。");
+  }
+  $("copyInputs").onclick=async()=>{
+    if(!latest)return;
+    const text=sheetText(latest.v,latest.r,s,rows.map(x=>x.n));
+    const note=$("pasteStatus");
+    note.classList.remove("error");
+    try{
+      await navigator.clipboard.writeText(text);
+      note.textContent="填写单已复制。请自行保存，下次可粘贴到这里。";
+    }catch{
+      $("pasteValues").value=text;
+      $("pasteValues").focus({preventScroll:true});$("pasteValues").select();
+      note.textContent="浏览器未允许自动复制，已选中填写单，请手动复制。";
+    }
+  };
+  function setupShortcuts(){
+    for(const [s,o] of [[532.7,471.7],[418.9,502.9],[594.1,500],[437.2,332.9]]){
+      const b=element("button","",s+" / "+o);
+      b.type="button";b.dataset.pair=s+"-"+o;
+      b.setAttribute("aria-label","同系列套装 "+s+"%，誓约 "+o+"%");
+      b.onclick=()=>{
+        clearSumTool();
+        f("setFD").value=String(s);f("oathFD").value=String(o);
+        f("specialFD").value="";openSeries=false;
+        f("match").value=PanelNorm.resolve({setFD:s,oathFD:o}).inferred?"":"1";
+        if(!PanelNorm.resolve({setFD:s,oathFD:o}).useTotal)f("sum11").value=f("sum3").value="";
+        update();
+      };
+      $("pairPresets").append(b);
+    }
+    $("pointsMax").onclick=()=>{f("points").value="2830";update();};
+    $("pasteApply").onclick=()=>{
+      const incoming=$("pasteValues").value.trim();
+      if(incoming.startsWith("DNF")){
+        try{restoreSheet(incoming);}
+        catch{$("pasteStatus").classList.add("error");show("pasteStatus","填写单不完整或选项不匹配。请粘贴整份填写单，原输入已保留。");}
+        return;
+      }
+      const parts=$("pasteValues").value.normalize("NFKC").trim().replace(/\s+%/g,"%").split(/[\s、|]+/).filter(Boolean);
+      const note=$("pasteStatus");
+      note.classList.add("error");
+      const withCool=parts.length===keys.length+1;
+      if(!withCool&&parts.length!==keys.length){
+        note.textContent="识别到 "+parts.length+" 项。请按顺序填六项，末尾可加减少冷却时间。用空格或换行分开。";
+        return;
+      }
+      try{
+        const inputs=withCool?[...keys,"reduction"]:keys;
+        const test=Object.fromEntries(inputs.map((k,i)=>[k,parts[i]]));
+        for(const [k,t]of Object.entries(test))if(t.length>f(k).maxLength)throw Error("数字长度超出范围");
+        const fresh=M.readFrom({...test,region:f("region").value,job:f("job").value,type:f("type").value,level:cap(),krDirect:f("krDirect").value});
+        const reset=clearConditionsIfChanged(fresh.inc);
+        if(withCool){directCD=false;f("cdChoice").value="";}
+        for(const [k,t]of Object.entries(test))f(k).value=t;
+        $("pasteValues").value="";
+        note.classList.remove("error");
+        note.textContent=(withCool?"已填入六项和冷却读数。":"已填入六项。"+(!empty("cdChoice")||!empty("reduction")?"保留原冷却，请核对。":""))+
+          (reset?"攻击强化已变，请重新核对条件技伤。":"")+"技能、登记和换算请按当前角色核对。";
+        update();
+      }catch(err){note.textContent=err.message+"。原输入已保留。";}
+    };
+    $("pasteValues").addEventListener("input",()=>show("pasteStatus",""));
+  }
+  const combinations={
+    none:["没有这两类条件技伤",0,0,0,0],
+    ring:["仅每层 1% · 5 层",5,0,0,0],
+    sub:["仅每层 3% · 上限 3 层",0,3,0,0],
+    both:["两条都有 · 5 层与 3 层",5,3,0,0],
+    ringFull:["每层 1% · 5 层，魔法石满精密",5,0,100,0],
+    subStone:["每层 3%，仅魔法石满精密",0,3,100,0],
+    bothFull:["两条都有，魔法石满精密",5,3,100,0],
+    subFull:["仅每层 3%，魔法石与耳环均满精密",0,3,100,100],
+    complete:["两条都有，魔法石与耳环均满精密",5,3,100,100]
+  };
+  const conditionKeys=["layer1","layer3","stonePct","earPct"];
+  function currentInc(){
+    try{return M.number(f("inc").value,"攻击强化",1,500000,false,true);}
+    catch{return null;}
+  }
+  // A percentage copied in a different format is still the same tier.
+  // A genuine tier change invalidates both the combination and its hidden details.
+  let lastConditionInc=null;
+  function clearConditionsIfChanged(inc){
+    if(inc==null||lastConditionInc==null||lastConditionInc===inc)return false;
+    const hadChoice=conditionKeys.some(k=>!empty(k));
+    for(const k of conditionKeys)f(k).value="";
+    return hadChoice;
+  }
+  function stackGuide(inc){
+    const common="看戒指「每件防具 +1%」和辅助装备「每件首饰 +3%」。";
+    if(inc===71644.5)return common+"这一攻强档两种都有可能，请确认是哪一条。";
+    if(inc===72184.5)return common+"若只找到一条，再核对基础技伤 48.9% 的魔法石是否满精密度。";
+    if(inc===72724.5||inc===73264.5)return common+"再核对基础技伤 48.9% 的魔法石和 50.2% 的耳环是否满精密度。";
+    return common+"没有这两条时选「没有这两类条件技伤」。";
+  }
+  function combinationOptions(v,n){
+    const sel=f("combination"), inc=v?.inc??currentInc();
+    if(inc!=null)lastConditionInc=inc;
+    const order=inc===71644.5?["ring","sub","none","both"]:
+      inc===72184.5?["both","ringFull","subStone","none","ring","sub","bothFull"]:
+      inc===72724.5?["bothFull","subFull","both","ringFull","subStone","none","ring","sub"]:
+      inc===73264.5?["complete","bothFull","both","ringFull","subStone","ring","sub","none"]:["none","ring","sub","both"];
+    const available=!!n?.stoneAvailable, ear=!!n?.earAvailable;
+    const changed=conditionKeys.some(k=>!empty(k));
+    const explicit=!empty("layer1")&&!empty("layer3");
+    const key=explicit?order.find(key=>conditionKeys.every((k,i)=>Number(f(k).value||0)===combinations[key][i+1])):null;
+    const value=key||(changed?"custom":"");
+    const options=[["","未核对 · 暂不计"],...order.map(k=>[k,combinations[k][0]]),["custom","其他组合 · 逐项填写"]];
+    if(sel.dataset.options!==order.join()){
+      list(sel,options,value);sel.dataset.options=order.join();
+    }else sel.value=value;
+    const standard=inc===71104.5&&!changed;
+    $("quickStacks").hidden=standard||inc==null&&!changed;
+    show("stackGuide",stackGuide(inc));
+    const precise=available?"满精密度只认基础技伤 48.9% 的魔法石"+(ear?"和 50.2% 的耳环":"")+"。":"";
+    show("combinationNote",value==="custom"?"当前使用下方分项。"+precise:key?
+      "已按所选组合计算，下面的分项无需重复填写。":"只算城镇总技伤未包含的效果。非满层或其他组合可在下方逐条填写。");
+    show("stackDetail",key?"已同步，无需重填":standard?"常规情况免填":"其他组合");
+    return {standard,changed,value};
+  }
+  function setCombination(key){
+    if(key==="custom"){$("stackBox").open=true;return;}
+    const row=combinations[key];
+    for(const [i,k] of conditionKeys.entries())f(k).value=row?(i>=2&&!row[i+1]?"":String(row[i+1])):"";
+    $("stackBox").open=false;
+  }
+  // The stage is visible even when the second line is absent. The two
+  // conversion families differ at exactly the same numbered stage.
+  const stagesByRank=[...PanelNorm.tuning].sort((a,b)=>a[2]-b[2]);
+  function stageOptions(n){
+    const options=f("tuneLine").options;
+    for(const [i,[id,,stage]] of stagesByRank.entries()){
+      const second=Math.round((4.568*1.045**stage-1)*1000)/10===n?.w;
+      const off=(id===42761+1700*stage)!==second;
+      options[i+2].hidden=off;options[i+2].disabled=off;
+    }
+  }
+  // Explicit 조율불가 in all 33 Korean archived tooltip observations. Calculation stays unchanged.
+  const fixedInKorea=n=>korean()&&n?.unknownWeapon&&[497,429.8,431.9,444.3].includes(n.w);
+  const pendingTune=n=>!!n?.unknownWeapon&&!fixedInKorea(n);
+  function displayNotes(n){
+    return n.notes.map(text=>text.includes("尚未确认调适档位")
+      ?fixedInKorea(n)?"该基础技伤对应的韩服记录均标明不可调适，可手动核对。":"调适阶段尚未确认。请选 0–3 阶或不可调适，留空时暂按不可调适。"
+      :text.includes("参考增益量")?"按调适 "+n.tune[2]+" 阶换算。可手动核对。":text);
+  }
+  // A temporary scratch area. Only the two totals can reach the calculation or a saved sheet.
+  function clearSumTool(){
+    $("sumTool").open=false;
+    $("sumOther").value=$("sumJewels").value="";
+    $("sumApply").disabled=true;
+    $("sumPreview").classList.remove("error");
+    show("sumPreview","");
+  }
+  function levelSum(id,size){
+    const value=$(id).value.normalize("NFKC").trim();
+    if(!value)return null;
+    const words=value.replace(/\s*[xX*×]\s*/g,"×").split(/[\s,、]+/);
+    let count=0,total=0;
+    const group=size===3?"首饰":"防具和特殊装备";
+    for(const word of words){
+      const match=/^\+?(\d{1,2})(?:×([1-9]))?$/.exec(word);
+      if(!match||Number(match[1])>31)throw Error(group+"请按 0 至 31 级填写，多个等级用空格隔开。");
+      const copies=match[2]?Number(match[2]):words.length===1?size:1;
+      count+=copies;total+=copies*Number(match[1]);
+    }
+    if(count!==size)throw Error(group+"抄了 "+count+" 件，需要 "+size+" 件。");
+    return total;
+  }
+  function sumPreview(){
+    $("sumApply").disabled=true;
+    $("sumPreview").classList.remove("error");
+    try{
+      const other=levelSum("sumOther",8),j=levelSum("sumJewels",3);
+      if(other===null||j===null){
+        show("sumPreview",other===null&&j===null?"":other===null?"再填防具和特殊装备的等级。":"再填首饰的等级。");
+        return;
+      }
+      const t=other+j,withJewels=!$("jewelGroup").hidden;
+      const note="11 件合计 "+t+(withJewels?"，其中首饰 "+j:"");
+      const applied=String(t)===f("sum11").value&&(!withJewels||String(j)===f("sum3").value);
+      show("sumPreview",note+(applied?"，已计入。":"，暂未计入。"));
+      $("sumApply").disabled=applied;
+      return {t,j,withJewels};
+    }catch(err){
+      $("sumPreview").classList.add("error");
+      show("sumPreview",err.message);
+    }
+  }
+  $("sumApply").onclick=()=>{
+    const pair=sumPreview();
+    if(!pair)return;
+    f("sum11").value=String(pair.t);
+    f("sum3").value=pair.withJewels?String(pair.j):"";
+    update();sumPreview();
+  };
+  function linkShortcut(n){
+    if(!n||empty("setFD")||empty("oathFD"))return "先填上方两条套装技伤。没有联动时，本组自动隐藏。";
+    if(!n.useTotal)return "";
+    if(!n.useSet&&n.same&&n.o===497.1)return "本组只看非武器 11 件合计是否达到 121。达到时点 +11，未达到点 +10，无需另算首饰。";
+    if(n.useSet)return "非武器 11 件都不低于 +12，直接点 +12。两项合计在同一列就点该列，跨列可用下方工具求和。";
+    return "按非武器 11 件的合计点选，无需另算首饰。没有对应档位时填实际合计。";
+  }
+  function showSumBands(n){
+    const box=$("quickSum");
+    box.hidden=!n||!n.useTotal||empty("setFD")||empty("oathFD");
+    $("sumTool").hidden=box.hidden||(!n.useSet&&n.same&&n.o===497.1);
+    if(box.hidden)return;
+    const cutoff=!n.useSet&&n.same&&n.o===497.1;
+    const short=cutoff||(!n.useSet&&!n.same&&n.lower);
+    box.classList.toggle("singleTotal",!n.useSet);
+    box.classList.toggle("twoBands",short);
+    const t=empty("sum11")?NaN:n.t,j=empty("sum3")?NaN:n.j;
+    const band=cutoff?(t<121?10:t>=121?11:NaN):Math.min(short?11:12,Math.floor(t/11));
+    for(const button of box.querySelectorAll("button")){
+      const x=Number(button.dataset.rank);
+      button.hidden=short&&x===12;
+      const amount=x===10?(cutoff?"<121":"110–120"):x===11?(short?"≥121":"121–131"):"≥132";
+      const line=button.querySelector("small");
+      if(line.textContent!==amount)line.textContent=amount;
+      const hint="11 件合计 "+amount+(n.useSet?"，其中首饰 3 件合计 "+button.lastElementChild.textContent:"");
+      button.setAttribute("aria-label","按 +"+x+" 档换算，"+hint);
+      button.setAttribute("aria-pressed",String(band===x&&(!n.useSet||Math.min(12,Math.floor(j/3))===x)));
+    }
+  }
+  // Keep a complete entry distinct from a verified conversion. These warnings
+  // only describe existing estimates, never change a submitted value or score.
+  function ruleWarning(n){
+    if(!n)return "";
+    const cases=[
+      ["未确认的联动未扣除","这一档的附加技伤尚未确认，当前未扣除这条联动。"],
+      ["特殊精密度条件不完整","精密度组合尚未确认，只换算已核实的部分。"],
+      ["点数和基础百分数与已知档位不符","誓约点数与基础技伤的档位不符，请核对两项。"],
+      ["联动状态与已知组合不同","手选联动与已知组合不同，请核对同系列或跨系列。"],
+      ["未核实的基础百分数","这组基础技伤尚未验证，联动可能不完整。"]
+    ];
+    for(const [match,text] of cases)if(n.notes.some(line=>line.includes(match)))return text;
+    return "";
+  }
+  function visibleInputs(n,invalid){
+    stageOptions(n);
+    const showW=openWeapon||pendingTune(n)||["releaseFD","tuneLine"].includes(invalid);
+    $("openingFields").hidden=!showW;
+    $("editOpening").setAttribute("aria-expanded",String(showW));
+    show("editOpening",showW?"恢复自动":"手动核对");
+    $("tuneLineField").hidden=!!n?.r&&invalid!=="tuneLine";
+    show("openingValue",empty("baseFD")?"按基础技伤判断":n?.r?"开封 +"+pct(n.r):n?.tune?"调适 "+n.tune[2]+" 阶" :fixedInKorea(n)||n?.input.tuneLine===0?"不可调适":pendingTune(n)?"需核对档位":"未单列开封");
+    const ambiguous=!!n&&!n.inferred&&!empty("setFD")&&!empty("oathFD");
+    const showM=openSeries||ambiguous||invalid==="match";
+    $("matchField").hidden=!showM;
+    $("editMatch").setAttribute("aria-expanded",String(showM));
+    show("editMatch",showM?"恢复自动":"手动核对");
+    show("pairValue",!n||empty("setFD")||empty("oathFD")?"按两条百分数判断":ambiguous&&empty("match")?"有多个可能":n.same?"同系列":"跨系列");
+    $("editMatch").hidden=ambiguous&&empty("match");
+    $("editOpening").hidden=pendingTune(n)&&empty("releaseFD")&&empty("tuneLine");
+    for(const b of $("pairPresets").querySelectorAll("button")){
+      b.setAttribute("aria-pressed",String(!!n?.same&&!empty("setFD")&&!empty("oathFD")&&b.dataset.pair===n.s+"-"+n.o));
+    }
+    $("pointsMax").setAttribute("aria-pressed",String(n?.p===2830&&!empty("points")));
+    showSumBands(n);
+  }
+  const unusualAttack=v=>!!v?.kr&&(v.substitute||v.type.endsWith("I"))&&v.attack<2500;
+  function progress(raw,missing,r,issue,states){
+    const n=r?.norm;
+    const group=(id,state,hint)=>{
+      const node=$(id);node.dataset.state=state;node.lastElementChild.textContent=hint;
+    };
+    const badge=issue?.field;
+    const badPanel=keys.includes(badge)||["reduction","cdChoice","krLines"].includes(badge);
+    const needCool=!!r&&["empty","unknown","ambiguous"].includes(r.cool.mode);
+    const needLines=korean()&&empty("krLines");
+    group("tagPanel",badPanel?"error":missing.length||needCool||needLines?"":"done",badPanel?"待修改":!missing.length&&needLines?"核对终伤":needCool?"核对冷却":(6-missing.length)+" / 6");
+    group("tagSkills",s.checked?"done":"",s.checked?"已核对":"待核对");
+    const needReg=r?.reg.mode==="range"||r?.reg.mode==="level"&&!!Number(raw.level)||
+      korean()&&(!Number(raw.level)||raw.job==="惩戒者"&&Number(raw.level)<=12&&empty("krAdditional"));
+    group("tagBuff",badge==="effect"?"error":!r||needReg?"":"done",badge==="effect"?"待修改":r?.reg.mode==="range"?"待确认":!r||needReg?"待核对":"已换算");
+    const extra=[];
+    if(n){
+      if(pendingTune(n))extra.push("调适档位");
+      if(!n.inferred&&empty("match"))extra.push("同系列联动");
+      if(n.useSpecial&&empty("specialFD"))extra.push("誓约附加技伤");
+      if(!states.standard&&!states.changed)extra.push("条件技伤组合");
+      if(states.value==="custom"&&(empty("layer1")||empty("layer3")))extra.push("条件技伤层数");
+    }
+    const required=n?[...n.defaults.map(k=>PanelNorm.fields[k][0]),...extra]:[];
+    const tuneIssue=PanelNorm.keys.includes(badge);
+    const rule=ruleWarning(n),weakAttack=unusualAttack(latest?.v);
+    const caution=weakAttack?"独立攻击力低于以往韩服样本的常见范围。请核对站街面板，读数无误时保留原值，本次结果仅供参考。":rule;
+    if(weakAttack&&!badPanel&&!needCool&&!needLines)group("tagPanel","","核对三攻");
+    group("tagTune",tuneIssue?"error":!n||required.length||rule?"":"done",tuneIssue?"待修改":!n||!n.used.length?"参考":required.length?"余 "+required.length+" 项":rule?"规则待核":"已换算");
+    const complete=!!(r&&!issue&&!missing.length&&s.checked&&!needReg&&!required.length&&!needCool&&!needLines);
+    const panelRatio=badPanel?0:((keys.length-missing.length)+(r&&!needCool?1:0)+Number(korean()&&!needLines))/(korean()?8:7);
+    const tuneRatio=n&&!tuneIssue?(required.length?Math.min(.86,n.used.length/(required.length+n.used.length)):1):0;
+    const doneRatio=(panelRatio+Number(!!s.checked)+Number(!!r&&!needReg)+tuneRatio)/4;
+    $("progress").firstElementChild.style.width=(complete?100:Math.min(99,Math.round(doneRatio*100)))+"%";
+    show("scoreLabel",!r?"面板参考分":complete?(weakAttack?"试算分 · 三攻待核":caution?"试算分 · 规则待核":r.low!==r.high?"区间试算":"换算参考分"):n.defaults.length?"粗估分 · 待核对":"试算分 · 待核对");
+    // At phone widths the checklist is below the form. Keep its next step
+    // next to the score, without moving focus or opening sections on edit.
+    const next=needLines?"01 终伤":needCool?"01 冷却":!s.checked?"02 等级":needReg?"03 登记":"04 技伤";
+    mobile.dataset.label=r&&!complete?(n.defaults.length?"粗估":"试算")+" · 核对 "+next:$("scoreLabel").textContent;
+    const heading=(head,text,done=false)=>{
+      show("nextHeading",head);show("nextNote",text);$("nextSteps").classList.toggle("ready",done);
+    };
+    if(issue)return heading("有一项需要修改",issue.message);
+    if(missing.length){
+      const label={stat:M.names[raw.type.slice(0,3)],attack:attackName(),element:"最高属强",inc:"攻击强化",amp:"攻击强化增幅",damage:korean()?"最终伤害增加":"技能伤害"};
+      return heading("先填六项城镇面板",missing.map(k=>label[k]).join("、")+"。");
+    }
+    if(!r)return;
+    const todo=[];
+    if(needLines)todo.push("面板外单列终伤");
+    if(r.cool.mode==="empty")todo.push(directCD?"真谛冷却档数":"减少冷却时间");
+    else if(["unknown","ambiguous"].includes(r.cool.mode))todo.push("真谛冷却档数");
+    if(!s.checked)todo.push("技能等级");
+    if(needReg)todo.push(!Number(raw.level)?"输出登记等级":r.reg.mode==="range"?"登记件数":r.reg.mode==="level"?"登记实际增幅":"登记额外等级");
+    const basics=["baseFD","setFD","oathFD","points"].filter(k=>n.defaults.includes(k));
+    const detail=basics.length?basics.map(k=>PanelNorm.fields[k][0]):required;
+    const hint=required.length?"第 04 组请核对"+detail.join("、")+"。":"";
+    const open=todo.length+required.length;
+    if(!n.used.length){
+      heading("尚未换算基础技伤，暂不宜比较角色",(todo.length?"请核对"+todo.join("、")+"。":"")+hint);
+      return;
+    }
+    if(complete&&caution)return heading(weakAttack?"已填完，请复核独立攻击力":"已填完，换算规则仍需核实",caution);
+    if(complete&&r.low!==r.high)return heading("已填完，仍有两种可能","同一组技能等级可对应两档倍率，参考范围为 "+fmt(r.low)+" 至 "+fmt(r.high)+" 分。不需要重复填写技能。");
+    heading(open?"试算中 · 还有参考值":"当前输入已换算",
+      (todo.length?"请核对"+todo.join("、")+"。":"")+hint+(!open?"已按当前数值计算。"+(korean()?"三攻和装扮仍含估计。":"国服结果仅供参考。"):""),!open);
+  }
   function tuneHelp(r,err){
-    const n=r?.norm,tuned=PanelNorm.keys.some(k=>f(k).value!=="");
+    let n=r?.norm;
+    const tuned=PanelNorm.keys.some(k=>f(k).value!=="");
+    if(!n){
+      try{
+        const inc=empty("inc")?null:M.number(f("inc").value,"攻击强化",1,500000,false,true);
+        const probe=PanelNorm.read((k,...args)=>empty(k)?null:M.number(f(k).value,...args),inc);
+        n=PanelNorm.resolve(probe,inc);
+      }catch{ /* Do not change invalid controls while editing. */ }
+    }
+    visibleInputs(n,err?.field);
     const invalid=PanelNorm.keys.includes(err?.field);
-    show("tuneStatus",n?.used.length?estimateLabel(n):tuned?"已填写":"选填");
+    show("tuneStatus",n?.used.length?estimateLabel(n):tuned?"已填写":"完整计算请核对");
     show("scaleTitle","技伤折算 · "+(n?.used.length?estimateLabel(n):"参考"));
     show("scaleValue",r?"× "+fmt(n.value,8):"—");
     $("links").hidden=!!n&&!n.useTotal;
+    show("linkShortcut",linkShortcut(n));
     $("jewelGroup").hidden=!!n&&!n.useSet;
     f("releaseFD").placeholder=n?.assumedOpening?"自动 · 13.7":"自动 · 0";
     $("specialGroup").hidden=!n?.useSpecial&&err?.field!=="specialFD";
     $("precisionGroup").hidden=$("precisionNote").hidden=!n?.stoneAvailable&&!["stonePct","earPct"].includes(err?.field);
     $("earGroup").hidden=!n?.earAvailable&&err?.field!=="earPct";
     $("clearTune").disabled=!tuned;
-    const msg=invalid?err.message:n?scaleText(n)+"。"+n.notes.join(""):"填写城镇面板后可核对换算。";
+    const msg=invalid?err.message:n?scaleText(n)+"。"+displayNotes(n).join(""):"填写城镇面板后可核对换算。";
     show("tuneNote",msg);$("tuneNote").classList.toggle("error",invalid);
     const hints=[];
-    if(n){
-      if(!n.used.length)hints.push("基础技伤按参考配置折算，跨配置对比可展开「核对技能伤害换算」。");
-      else if(n.defaults.length)hints.push("沿用参考值的项目有"+n.defaults.map(k=>PanelNorm.fields[k][0]).join("、")+"。");
+    if(n&&r){
+      if(n.used.length&&!n.defaults.length&&n.parts.stacks!==1)hints.push("面板外条件已换算 ×"+fmt(n.parts.stacks,5)+"。");
       if([71644.5,72184.5,72724.5,73264.5].includes(latest.v.inc)&&n.parts.stacks===1&&n.input.layer3==null)
         hints.push("仅靠攻强无法确定条件技伤。请核对每层 1% 或每层 3% 的词条。");
-      hints.push(...n.notes);
+      if(latest.v.inc===72724.5&&latest.v.reduction!=null&&!n.ear&&
+          !M.cooldown(latest.v.reduction,n).counts.length&&M.cooldown(latest.v.reduction,{ear:true}).counts.length)
+        hints.push("冷却读数与单独 4% 冷却相符，请核对魔法石、耳环是否均满精密，以及是否只有每层 3% 的词条。");
+      hints.push(...displayNotes(n).filter(t=>t.includes("尚未")||t.includes("无法")||t.includes("不同")||t.includes("不符")));
     }
     show("scaleHint",hints.join(""));
+    return combinationOptions(latest?.v,n);
   }
   function swap(button){
     const base=1+Number(button.dataset.swap)/100;
@@ -1150,14 +2217,17 @@ const PanelMath = (() => {
     }
     let info="抄右栏「减少冷却时间」一行，别填最终减少率或恢复速度。留空不折算。";
     if(t?.mode==="unique"){
-      info=t.count?"按常见冷却组合估计有 "+t.count+" 档可折算，乘 "+fmt(t.factor,8)+"。国服试算，清空可取消。":"匹配常见冷却组合，额外折算 0 档，分数不变。";
+      info=t.count?"按常见冷却组合估计有 "+t.count+" 档可折算，乘 "+fmt(t.factor,8)+"。清空可取消。":"匹配常见冷却组合，额外折算 0 档，分数不变。";
       if(t.byBase)info+="基础技伤 349.9% 档按另有 30% 冷却估计。";
       if(t.extra===.96)info+="已分离 4% 独立冷却。";
     }
     if(t?.mode==="ambiguous")info="可能对应 "+t.counts.join(" 或 ")+" 档，保留未折算分数。"+(r?"分别试算为 "+t.counts.map(n=>fmt(Math.round(r.raw*1.04**n))).join(" 或 ")+" 分。":"");
     if(t?.mode==="unknown")info="与常见组合不符，保留未折算分数。请确认填的是「减少冷却时间」。";
     if(t?.mode==="manual")info="按手填的 "+t.count+" 档真谛冷却换算，乘 "+fmt(t.factor,8)+"。";
-    $("coolChoice").hidden=!["ambiguous","unknown","manual"].includes(t?.mode);
+    $("coolFromCard").hidden=directCD;
+    $("enterCount").hidden=!empty("reduction");
+    $("enterReading").hidden=!directCD;
+    $("coolChoice").hidden=!directCD&&!["ambiguous","unknown","manual"].includes(t?.mode);
     if(r&&t.mode!=="manual")f("cdChoice").value="";
     for(const o of f("cdChoice").options)o.disabled=!!(o.value&&t?.counts.length&&!t.counts.includes(Number(o.value)));
     show("coolNote",info);
@@ -1188,6 +2258,46 @@ const PanelMath = (() => {
     });
     $("changes").hidden=!box.childElementCount;
   }
+  function readingGuide(raw,r,states){
+    const p=profile(),kr=korean(),n=r?.norm;
+    const info=[M.names[raw.type.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",kr?"最终伤害增加":"完整技能伤害"];
+    show("guideTitle",raw.job+" · 要准备哪些数据？");
+    show("guideCard",info.join("、")+"。冷却只填一项，可抄「减少冷却时间」或选择真谛冷却档数。"+
+      (kr?"另核对面板外两条单列终伤。":"面板中已含的加成无需拆分。")+
+      (simplified()?"强化未达到 +"+directThreshold()+" 或三攻加成不同时，先切换为填"+M.names[axis()]+"。":""));
+    const levels=[...new Set(rows.map(t=>t.n))];
+    const names=levels.length?levels.join("、")+"的最终等级。":"";
+    const suffix=kr?"普通被动额外等级合计（"+rankLabels[raw.job].join("、")+"）、"+p.last+"是否额外 +1。"+
+      (M.rareSkills[raw.job]?"另看「"+M.rareSkills[raw.job]+"」，这几级不计入普通合计。":"")+
+      (raw.job==="刃影"?"孤勇之志高于 11 级的部分会自动单独计算。":""):
+      "相同技能只抄一次。预选正确时直接点「等级已核对」。";
+    show("guideSkills",names+suffix);
+    show("guideBuff",raw.level==="0"?"当前为未登记。请先确认是否有有效的输出登记。":
+      "「"+p.buff+"」的最终等级和「"+p.reg.effect+"」"+(p.reg.factor===5?"每层":"")+"百分数。"+
+      (kr?"不知道百分数时，可改填强化登记件数。":!$("regChoiceRow").hidden?$("registrationQuestion").textContent+"。":"百分数能唯一确定倍率时，无需再填件数。"));
+    show("guideBases","武器基础技伤、套装基础技伤、誓约套装技伤和生效誓约点数。抄基础行，保留城镇总技伤原值。");
+    const more=[];
+    if(n&&raw.baseFD&&pendingTune(n))more.push("武器调适档位");
+    if(n&&raw.setFD&&raw.oathFD){
+      if(!n.inferred)more.push("同系列或跨系列");
+      if(n.useSpecial)more.push("誓约附加技伤");
+      if(n.useTotal){
+        more.push(n.useSet?"非武器 11 件与其中首饰 3 件合计（每件至少 +12 时点 +12 即可）":
+          n.same&&n.o===497.1?"非武器 11 件合计是否达到 121":"非武器 11 件强化或增幅合计（可按档点选）");
+      }
+    }else more.push("由基础技伤判断的联动");
+    if(!raw.inc||!n)more.push("面板外条件技伤");
+    else if(!states.standard)more.push("条件技伤组合"+(n.stoneAvailable?"及相应精密度":""));
+    $("guideIfTitle").hidden=$("guideIf").hidden=!more.length;
+    show("guideIf",more.join("、")+(more.length?"。只核对页面显示的项目。":""));
+  }
+  $("copyGuide").onclick=()=>{
+    const list=[(korean()?"韩服":"国服")+" · "+f("job").value+" · "+typeText[f("type").value]+"填写清单"];
+    for(const title of $("readingGuide").querySelectorAll("dt")){
+      if(!title.hidden)list.push("□ "+title.textContent+"　"+title.nextElementSibling.textContent);
+    }
+    copy($("copyGuide"),list.join("\n"));
+  };
   function update(){
     latest=null;
     refreshSkills();buffHelp();
@@ -1210,9 +2320,14 @@ const PanelMath = (() => {
         if(r.low!==r.high){
           status="同读数试算区间 "+fmt(r.low)+" – "+fmt(r.high);
           if(r.reg.mode==="range")notes.push("同一增幅有多种计分方式，登记取倍率中点。");
-          if(r.skill.shared===1)notes.push("共同提升 1 级有两种可能，主分数按等级加一档估计。");
+          if(!v.kr&&r.skill.shared===1)notes.push("共同提升 1 级有两种可能，主分数按等级加一档估计。");
         }
-        notes.push(p.buff+" "+v.level+" 级"+(v.effect===null?"，未计额外增幅。":"，增幅 "+pct(v.effect)+"。"));
+        if(r.reg.mode==="pieces")status="已按登记件数试算";
+        notes.push(p.buff+" "+v.level+" 级"+(r.reg.mode==="pieces"?"，强化登记 "+r.reg.n+" 件。":v.effect===null?"，未计额外增幅。":"，增幅 "+pct(v.effect)+"。"));
+        if(v.kr&&r.reg.corrected)notes.push("按可见加级修正至 "+r.reg.effective+" 级。");
+        if(v.kr&&!v.level)notes.push("未取得有效输出登记，误差可能很大。");
+        if(unusualAttack(v))notes.push("独立攻击力低于韩服常见范围，请复核游戏站街读数。仍按你填写的数值计算。");
+        if(v.kr)notes.push("面板外终伤按 "+v.lines.map(pct).join("、")+" 计入。");
         if(r.approx)notes.push("当前被动倍率不能精确还原站街三攻，已取近似整数。");
         if(r.stat.approx)notes.push("当前等级不能精确还原站街力智，已取近似整数，请核对"+r.stat.parts.map(a=>a.name).join("、")+"等级。");
         if(p.reg.estimated&&v.effect!==null)notes.push("登记效果按韩服参考值估计。");
@@ -1228,7 +2343,9 @@ const PanelMath = (() => {
       }
     }
     const r=latest?.r;
-    tuneHelp(r,issue);describe(latest?.v,r);
+    const states=tuneHelp(r,issue);describe(latest?.v,r);
+    progress(raw,missing,r,issue,states);
+    readingGuide(raw,r,states);
     coolHelp(r);
     show("status",status);$("status").classList.toggle("error",error);
     show("assume",note);
@@ -1236,18 +2353,35 @@ const PanelMath = (() => {
     show("attackValue",r?fmt(r.atk):"—");
     show("buffValue",r?"× "+fmt(r.reg.value):"—");
     show("skillValue",r?"× "+fmt(r.skill.multiplier*r.skill.late):"—");
-    $("progress").firstElementChild.style.width=100*(keys.length-missing.length)/keys.length+"%";
-    $("pin").disabled=$("copy").disabled=!r;
+    $("pin").disabled=$("copy").disabled=$("copyInputs").disabled=!r;
     if(!r)$("math").append(element("p","tip",status));
     compare(r);
     mobile.classList.toggle("error",error);mobile.classList.toggle("noValue",!r);
     const small=element("b","",r?fmt(r.score):status);
     if(r&&pinned)small.append(element("small",r.raw<pinned.raw?"negative":"positive"," "+sign((r.raw/pinned.raw-1)*100,2)+"%"));
-    mobile.replaceChildren(element("span","","面板参考分"),small);
+    mobile.replaceChildren(element("span","",mobile.dataset.label),small);
   }
   form.addEventListener("input",e=>{
     if(e.target.tagName!=="INPUT")return;
-    if(e.target.name==="reduction")f("cdChoice").value="";
+    if(e.target.closest("#sumTool")){sumPreview();return;}
+    const key=e.target.name;
+    if(["sum11","sum3","setFD","oathFD"].includes(key))clearSumTool();
+    if(key==="reduction")f("cdChoice").value="";
+    if(key==="passive")s.checked=false;
+    if(key==="baseFD"){
+      f("releaseFD").value=f("tuneLine").value="";
+      openWeapon=false;
+    }
+    if(key==="effect"){
+      f("regChoice").value="";
+      if(!empty("effect"))f("krPieces").value="";
+    }
+    if(key==="releaseFD"&&!empty("releaseFD")&&Number(f("releaseFD").value))f("tuneLine").value="";
+    if(key==="inc")clearConditionsIfChanged(currentInc());
+    if(["setFD","oathFD"].includes(key)){
+      f("match").value=f("specialFD").value="";
+      openSeries=false;
+    }
     update();
   });
   form.addEventListener("change",e=>{
@@ -1255,7 +2389,18 @@ const PanelMath = (() => {
     if(!k||e.target.tagName!=="SELECT")return;
     if(k==="job"){pinned=null;resetJob(f("job").value);}
     if(k==="type")resetJob(f("job").value,f("type").value,true);
-    if(k==="level")f("effect").value="";
+    if(k==="level"){
+      for(const name of ["effect","regChoice","krPieces","krAdditional"])f(name).value="";
+    }
+    if(k==="krDirect"){
+      f("attack").value=f("passive").value="";
+      s.checked=false;renderSkills();
+    }
+    if(k==="tuneLine")openWeapon=true;
+    if(k==="krNormal")prepareGradeTool();
+    if(k==="match")clearSumTool();
+    if(["krNormal","krLate","krSpecial","primary","secondary"].includes(k))s.checked=false;
+    if(k==="combination")setCombination(f(k).value);
     if(k==="primary"||k==="secondary"){
       const main=f("primary").value,second=f("secondary").value;
       s.focus=second&&main!==second?[main,second]:[main];
@@ -1264,16 +2409,52 @@ const PanelMath = (() => {
     update();
   });
   form.addEventListener("submit",e=>e.preventDefault());
+  f("region").onchange=()=>{
+    pinned=null;resetJob(f("job").value,f("type").value);update();
+  };
+  $("verifySkills").onclick=()=>{s.checked=!s.checked;update();};
+  $("editOpening").onclick=()=>{
+    openWeapon=$("openingFields").hidden;
+    if(!openWeapon)f("releaseFD").value=f("tuneLine").value="";
+    update();
+  };
+  $("editMatch").onclick=()=>{
+    clearSumTool();
+    openSeries=$("matchField").hidden;
+    if(!openSeries)f("match").value="";
+    update();
+  };
+  $("quickSum").onclick=e=>{
+    const x=Number(e.target.closest("button[data-rank]")?.dataset.rank);
+    if(!x)return;
+    clearSumTool();
+    f("sum11").value=String(11*x);
+    if(!$("jewelGroup").hidden)f("sum3").value=String(3*x);
+    update();
+  };
+  $("enterCount").onclick=()=>{
+    if(!empty("reduction"))return;
+    directCD=true;update();f("cdChoice").focus({preventScroll:true});
+  };
+  $("enterReading").onclick=()=>{
+    directCD=false;f("cdChoice").value="";update();f("reduction").focus({preventScroll:true});
+  };
   $("clearPanel").onclick=()=>{
     pinned=null;
     resetJob(f("job").value,f("type").value);
     update();
   };
   $("clearTune").onclick=()=>{
+    clearSumTool();
+    openWeapon=openSeries=false;
     for(const k of PanelNorm.keys)f(k).value="";
     update();
   };
-  $("resetSkills").onclick=()=>{s=initialSkills();f("passive").value="";renderSkills();update();};
+  $("resetSkills").onclick=()=>{
+    s=initialSkills();f("passive").value="";
+    f("krNormal").value="4";f("krLate").value="1";f("krSpecial").value="0";
+    renderSkills();update();
+  };
   $("pin").onclick=()=>{
     if(!latest)return;
     pinned={fields:values(),s:JSON.parse(JSON.stringify(s)),score:latest.r.score,raw:latest.r.raw,factors:factors(latest.r)};
@@ -1284,6 +2465,10 @@ const PanelMath = (() => {
     if(!pinned)return;
     resetJob(pinned.fields.job,pinned.fields.type);
     for(const [k,v] of Object.entries(pinned.fields))f(k).value=v;
+    openWeapon=!empty("releaseFD")||!empty("tuneLine");openSeries=!empty("match");
+    directCD=empty("reduction")&&!empty("cdChoice");
+    buffHelp();
+    f("regChoice").value=pinned.fields.regChoice;
     s=JSON.parse(JSON.stringify(pinned.s));renderSkills();update();
   };
   const url=location.protocol==="https:"||location.protocol==="http:"?location.origin+location.pathname:"";
@@ -1305,24 +2490,32 @@ const PanelMath = (() => {
     if(!latest)return;
     const {v,r}=latest;
     const desc=[
-      "国服输出面板试算 · "+v.job+" · "+typeText[v.type]+" · 参考装备分 "+fmt(r.score),
+      (v.kr?"韩服面板对照 · ":"国服输出面板试算 · ")+v.job+" · "+typeText[v.type]+" · "+$("scoreLabel").textContent+" "+fmt(r.score),
       $("status").textContent+"。"+$("assume").textContent,
-      M.names[v.type.slice(0,3)]+" "+v.stat+"，"+M.names[axis()]+" "+v.attack+"，最高属强 "+v.element+"，进图额外属强 "+v.extra,
-      "攻击强化 "+pct(v.inc)+"，增幅 "+pct(v.amp)+"，技能伤害 "+pct(v.damage),
-      v.reduction===null?"":"减少冷却时间 "+pct(v.reduction)+"，估计折算 ×"+fmt(r.cool.factor,8),
+      M.names[v.type.slice(0,3)]+" "+v.stat+"，"+attackName()+" "+v.attack+"，最高属强 "+v.element+"，进图额外属强 "+v.extra,
+      "攻击强化 "+pct(v.inc)+"，增幅 "+pct(v.amp)+(v.kr?"，最终伤害增加 ":"，技能伤害 ")+pct(v.damage),
+      v.reduction===null?(v.cdChoice==null?"":"真谛冷却 "+v.cdChoice+" 档，折算 ×"+fmt(r.cool.factor,8)):"减少冷却时间 "+pct(v.reduction)+"，估计折算 ×"+fmt(r.cool.factor,8),
       rows.map(({n})=>n+" "+s.levels[n]+" 级").join("，"),
+      v.kr?"普通额外 +"+v.regular+"，单独加级 "+r.skill.special+"，95 级被动 +"+v.late:"",
+      r.reg.mode==="chosen"?"强化登记 "+r.reg.cases[0].pieces+" 件，额外加成 "+pct(r.reg.cases[0].effective):"",
+      $("nextNote").textContent,
       r.stat.factor===1?"":"被动前主属性 "+statStep(v,r)+" = "+fmt(r.stat.value),
       "三攻倍率 ×"+fmt(r.factor)+"，技能等级 ×"+fmt(r.skill.multiplier*r.skill.late)+"，登记 ×"+fmt(r.reg.value),
       pinned?"与 "+fmt(pinned.score)+" 分对比　"+deltaText(r):"",
       "技伤换算 ×"+fmt(r.norm.value,9)+"（"+estimateLabel(r.norm)+"）",
       scaleText(r.norm),$("scaleHint").textContent,
-      "国服面板参考分，非官方分数。",url
+      (v.kr?"韩服对照估算":"国服面板参考分")+"，非官方分数。",url
     ].filter(Boolean);
     copy($("copy"),desc.join("\n"));
   };
+  list(f("krLines"),[["","待核对 · 暂按 9.6% 与 1.5%"],...M.lines.map(([x,y],i)=>[i,pct(x)+" 与 "+pct(y)])],"");
+  list(f("krNormal"),range(6,"无"),4);
+  list(f("krPieces"),[["","只按等级试算"],...Array.from({length:13},(_,i)=>[i,i+" 件"])],"");
+  list(f("krAdditional"),[["","按显示等级"],...Array.from({length:11},(_,i)=>[i,"额外 +"+i+" 级"])],"");
+  list(f("tuneLine"),[["","按基础百分数判断"],["0","不可调适"],...stagesByRank.map(([v,,t])=>[v,"调适 "+t+" 阶"])],"");
   list(f("job"),jobNames,"刃影");
   list(f("cdChoice"),[["","暂不折算"],...Array.from({length:5},(_,v)=>[v,v+" 档"])],"");
-  resetJob("刃影");update();
+  setupShortcuts();resetJob("刃影");update();
 })();
 </script>
 </body>
