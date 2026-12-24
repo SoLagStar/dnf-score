@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c1819">
-<meta name="description" content="DNF 国服 115 级输出职业面板分计算器。填写站街属性、技能等级和登记效果，本地试算并对比调整前后的分数。">
+<meta name="description" content="DNF 115 级输出职业面板分计算器。国服试算和韩服对照，手动填写站街属性、技能和登记，本地计算并比较分差。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>DNF 输出装备分计算器 · 国服面板试算</title>
+<title>DNF 输出装备分计算器 · 国服试算与韩服对照</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#0b1518;--layer:#101f22;--line:#294043;--line2:#395757;--ink:#ecf4ef;--muted:#a2bbb9;--gold:#edce91;--mint:#9bedd1;--green:#1b403c;--bad:#ffb79e;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
@@ -284,6 +284,32 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 .inlineBox summary{color:var(--mint);font-size:13px;width:fit-content}
 .inlineBox[open]{border-radius:11px;padding:12px 14px;background:#142b2b}
 .inlineBox summary:after{width:5px;height:5px}
+#emblemBox{border:1px solid var(--line2);border-radius:11px;padding:12px 14px;background:#112625;container-type:inline-size}
+#emblemBox summary{width:100%;font-size:15px;flex-wrap:wrap;gap:6px 10px}
+#emblemBox summary small.applied{color:var(--gold)}
+#emblemCounter{margin-top:11px}
+#emblemCounter summary{font-size:13px;width:fit-content}
+#emblemCounter[open]{padding:10px 0;border-block:1px solid var(--line2)}
+#emblemBox .tip{margin-top:9px}
+#emblemBox .sheetActions .tip{margin:0}
+#emblemBox .emblemFields{align-items:end}
+#emblemGrid{display:grid;gap:7px;margin-top:14px;border-top:1px solid var(--line2);padding-top:10px}
+.emblemLine{display:grid;grid-template-columns:minmax(70px,1fr) repeat(2,minmax(0,1.3fr)) 38px;align-items:center;gap:8px;font-size:14px}
+.emblemLine b,.emblemLine span:last-child{text-align:right}
+.emblemLine b{color:var(--mint);font-weight:600}
+.emblemHead{font-size:12px;color:var(--muted)}
+.emblemTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#0b1b1c;border-radius:10px;padding:13px 10px;margin-top:14px}
+.emblemTotals>div{text-align:center;color:var(--muted);font-size:13px}
+.emblemTotals>div+div{border-left:1px solid var(--line)}
+.emblemTotals b{display:block;font-size:19px;font-weight:650;color:var(--ink)}
+.emblemTotals b#emblemDelta{color:var(--mint)}
+@container(max-width:490px){
+  #emblemBox .emblemFields,#emblemCounter .grid{grid-template-columns:1fr;gap:10px}
+  .emblemLine{gap:5px;grid-template-columns:54px repeat(2,minmax(0,1fr)) 28px;font-size:13px}
+  .emblemLine select{padding:7px 1px 7px 5px}
+  .emblemTotals{gap:4px;padding:10px 3px}
+  .emblemTotals>div{font-size:12px}
+}
 .guideList{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 15px;margin:14px 0;font-size:14px;line-height:1.65}
 .guideList dt{margin:0;color:var(--gold);font-weight:600}
 .guideList dd{margin:0;color:#d4e8e1;overflow-wrap:anywhere}
@@ -454,9 +480,55 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     </div>
   </div>
   <p class="tip" id="panelHelp">填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。</p>
+  <details class="inlineBox" id="emblemBox" hidden>
+    <summary><span>普通徽章</span><small id="emblemState">选填 · 按参考值</small></summary>
+    <div class="grid emblemFields">
+      <label><span id="emblemLabel">徽章实际力量合计</span><span class="box"><input name="krEmblem" inputmode="numeric" maxlength="8" placeholder="留空使用估值" aria-describedby="emblemHelp emblemHint"></span></label>
+      <label>孔位和品级<select id="emblemPreset">
+        <option value="full">18 孔均为灿烂</option>
+        <option value="weapon">武器装扮两孔空，其余灿烂</option>
+        <option value="skin">皮肤两枚华丽，其余灿烂</option>
+        <option value="empty">18 孔全空</option>
+        <option value="custom">逐孔调整</option>
+      </select></label>
+    </div>
+    <input type="hidden" name="krSockets">
+    <p class="tip" id="emblemHelp"></p>
+    <details id="emblemCounter">
+      <summary>官网只写名称？按枚数合计</summary>
+      <p id="emblemCountHelp" class="tip"></p>
+      <div class="grid">
+        <label>灿烂红色 · 每枚 25<span class="box"><input inputmode="numeric" data-emblem-points="25" placeholder="枚数" maxlength="2"></span></label>
+        <label>华丽红色 · 每枚 17<span class="box"><input inputmode="numeric" data-emblem-points="17" placeholder="枚数" maxlength="2"></span></label>
+        <label>灿烂双色、黄或绿 · 每枚 15<span class="box"><input inputmode="numeric" data-emblem-points="15" placeholder="枚数" maxlength="2"></span></label>
+        <label>闪耀红色、华丽双色或黄 · 每枚 10<span class="box"><input inputmode="numeric" data-emblem-points="10" placeholder="枚数" maxlength="2"></span></label>
+      </div>
+      <div class="sheetActions">
+        <button type="button" class="subtle" id="applyEmblemCount" disabled>填入合计</button>
+        <span class="tip" id="emblemCountSum" role="status"></span>
+      </div>
+      <p class="tip">参考韩服样本。红色 붉은빛，双色 듀얼，黄色 옐로우，绿色 그린。未列出的类型以实际值为准，直接填上方合计。枚数只用来加总，仍需核对孔位。</p>
+    </details>
+    <div id="emblemEditor" hidden>
+      <div id="emblemGrid">
+        <div class="emblemLine emblemHead" aria-hidden="true"><span>部位</span><span>第一孔</span><span>第二孔</span><span>折算</span></div>
+      </div>
+      <p class="tip">空孔和未穿戴都选空。빛나는 为闪耀，화려한 为华丽，찬란한 为灿烂。品级相同的徽章，即使没有提供主属性，也按对应孔位折算。</p>
+    </div>
+    <div class="emblemTotals" aria-live="polite">
+      <div>扣除已含<b id="emblemMinus">—</b></div>
+      <div>按孔位计入<b id="emblemPlus">—</b></div>
+      <div>净修正<b id="emblemDelta">—</b></div>
+    </div>
+    <p id="emblemHint" class="tip" role="status"></p>
+    <div class="sheetActions">
+      <button id="emblemClear" type="button" class="subtle">恢复参考值</button>
+      <span class="tip">只替换原有的徽章估值。装扮选项仍取参考值。</span>
+    </div>
+  </details>
   <div class="coolRow" id="krLineRow" hidden>
     <label>面板外单列终伤<select name="krLines"></select></label>
-    <p class="tip">只用于韩服官网。核对面板外两条单列的「최종 데미지 증가」。没有该项或已计入总数就选 0%，两条都已计入时选 0% 与 0%。</p>
+    <p class="tip">在「장착장비 → 칭호」和「크리쳐」查看单列的「최종 데미지 증가」。没有该项或已计入总数的选 0%，两条都已计入时选 0% 与 0%。</p>
   </div>
   <div class="coolRow" id="coolFromCard">
     <label>减少冷却时间<span class="box percent"><input name="reduction" inputmode="decimal" maxlength="12" placeholder="如 34.2" aria-describedby="coolNote"></span></label>
@@ -677,7 +749,8 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 <div><span>整数分完全相同</span><b>28 人</b><small>已计入达标人数</small></div>
 <div><span>绝对误差 P90</span><b>0.1929%</b><small>中位数 0.0493%</small></div>
 <div><span>最大绝对误差</span><b>2.1046%</b><small>可算 511 / 511 人</small></div></div>
-<p class="tip" id="currentRule"><b>当前填写指引为 V45.1。</b>盲验后补充龙骑士、女柔道和男气功的加级归类。下方分段和转职数据保留 V45 的原始结果，修改后的回放另列。</p>
+<p class="tip" id="currentRule"><b>当前手填版 V45.2。</b>韩服可选填普通徽章。留空沿用 V45.1 的估算。这里保留 V45 冻结时的盲验数据，尚未对徽章选填版重新盲验。</p>
+<p class="tip" id="emblemReview"><b>同批回放 · 普通徽章</b>　给这 511 人补入徽章主属性合计、孔位和品级后，整数同分由 28 人增至 165 人，分差中位数由 262 分降至 1 分，P90 由 0.1688% 降至 0.0905%。最大误差仍为 0.8434%。这组结果用于比较填写方式。</p>
 <div id="proofJob" data-counts="{&quot;元素师&quot;:[8,8,1,0.3579,0.3579],&quot;元素爆破师&quot;:[10,10,1,0.0781,0.0798],&quot;冰结师&quot;:[9,9,2,0.4591,0.4591],&quot;决战者&quot;:[1,1,0],&quot;刃影&quot;:[10,10,0,0.1276,0.1877],&quot;剑影&quot;:[10,10,0,0.0495,0.3735],&quot;剑魂&quot;:[10,10,0,0.1189,0.1686],&quot;召唤师&quot;:[10,10,1,0.0775,0.0873],&quot;合金战士&quot;:[9,9,0,0.4412,0.4412],&quot;圣骑士(男·审判)&quot;:[1,1,1],&quot;奇美拉&quot;:[10,10,0,0.0497,0.0498],&quot;契魔者&quot;:[10,10,0,0.3586,0.4254],&quot;妖护使&quot;:[7,7,0,0.1058,0.1058],&quot;帕拉丁&quot;:[10,10,0,0.0906,0.381],&quot;弹药专家(女)&quot;:[10,10,0,0.2137,0.2231],&quot;弹药专家(男)&quot;:[10,10,1,0.0907,0.1038],&quot;影舞者&quot;:[10,10,0,0.1111,0.36],&quot;征战者&quot;:[1,1,0],&quot;忍者&quot;:[9,9,0,0.3583,0.3583],&quot;惩戒者&quot;:[1,1,0],&quot;战斗法师&quot;:[8,8,0,0.0825,0.0825],&quot;战线佣兵&quot;:[1,1,0],&quot;散打(女)&quot;:[10,10,1,0.0494,0.0505],&quot;散打(男)&quot;:[7,7,0,0.3912,0.3912],&quot;旅人&quot;:[7,7,1,0.3918,0.3918],&quot;暗刃&quot;:[1,1,0],&quot;暗星&quot;:[6,6,0,0.0492,0.0492],&quot;暗枪士&quot;:[1,1,0],&quot;暗殿骑士&quot;:[10,10,0,0.0492,0.0496],&quot;机械师(女)&quot;:[8,8,0,0.1152,0.1152],&quot;机械师(男)&quot;:[10,10,2,0.0993,0.1189],&quot;枪炮师(女)&quot;:[10,10,0,0.0741,0.1113],&quot;枪炮师(男)&quot;:[9,9,0,0.0906,0.0906],&quot;柔道家(女)&quot;:[10,9,0,0.1111,2.1046],&quot;柔道家(男)&quot;:[7,7,1,0.0824,0.0824],&quot;次元行者&quot;:[6,6,0,0.1244,0.1244],&quot;正义审判者&quot;:[7,7,1,0.4212,0.4212],&quot;气功师(女)&quot;:[10,10,0,0.0995,0.4848],&quot;气功师(男)&quot;:[9,8,3,1.0097,1.0097],&quot;流浪武士&quot;:[9,9,1,0.0904,0.0904],&quot;混沌魔灵&quot;:[9,9,1,0.1055,0.1055],&quot;源能专家&quot;:[1,1,0],&quot;漫游枪手(女)&quot;:[10,10,0,0.0944,0.2178],&quot;漫游枪手(男)&quot;:[9,9,0,0.0497,0.0497],&quot;特工&quot;:[1,1,0],&quot;狂战士&quot;:[9,9,1,0.2495,0.2495],&quot;狩猎者&quot;:[1,1,0],&quot;猎人&quot;:[7,7,1,0.1319,0.1319],&quot;破浪者&quot;:[5,5,1,0.0496,0.0496],&quot;精灵骑士&quot;:[8,8,0,0.3633,0.3633],&quot;缔造者&quot;:[7,7,0,0.1662,0.1662],&quot;蓝拳使者(女)&quot;:[9,9,0,0.4085,0.4085],&quot;蓝拳使者(男)&quot;:[10,10,0,0.0661,0.1937],&quot;血法师&quot;:[6,6,1,0.0967,0.0967],&quot;街霸(女)&quot;:[8,8,1,0.1968,0.1968],&quot;街霸(男)&quot;:[9,9,0,0.8434,0.8434],&quot;逐风者&quot;:[10,10,0,0.3589,0.3599],&quot;阿修罗&quot;:[9,9,1,0.0975,0.0975],&quot;除恶者&quot;:[8,8,2,0.4086,0.4086],&quot;驭剑士&quot;:[10,10,0,0.0865,0.3912],&quot;驱魔师(女)&quot;:[9,9,1,0.1573,0.1573],&quot;驱魔师(男)&quot;:[8,8,0,0.4209,0.4209],&quot;鬼泣&quot;:[10,10,1,0.0499,0.0906],&quot;魔道学者&quot;:[9,9,0,0.0496,0.0496],&quot;黑夜术士&quot;:[8,8,0,0.1678,0.1678],&quot;黑暗武士&quot;:[9,9,0,0.1929,0.1929],&quot;龙骑士&quot;:[10,9,0,0.1646,1.6139]}"><strong id="proofJobName"></strong><span id="proofJobValue"></span><small id="proofJobNote"></small></div>
 <div class="proofBars"><h3>同一批角色，不同填写方式的达标率</h3>
 <div class="proofLine"><span>六项面板，其余按参考值</span><div class="proofRail" aria-hidden="true"><i style="width:0.78278%"></i></div><span>4 / 511 人 <b>0.78%</b></span></div>
@@ -728,7 +801,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 <tr><td data-col="省略的项目">条件技伤与精密度</td><td data-col="省略后">均不折算</td><td data-col="误差 &lt;1%">326 / 511</td><td data-col="占全部">63.80%</td><td data-col="转为未达标">182 人</td><td data-col="转为达标">0 人</td></tr>
 </tbody></table><p class="tip">每项只需按页面提示核对一次。某些省略值碰巧抵消其他误差，也会让个别人达标。韩服单列终伤仅在该区服单独核对，国服直接填写完整技能伤害。</p></details>
 </section>
-<footer>DNF SCORE　/　115 级输出职业　·　手填版</footer>
+<footer>DNF SCORE　/　115 级输出职业　·　手填版 V45.2</footer>
 </main>
 <script>
 "use strict";
@@ -927,6 +1000,29 @@ const PanelMath = (() => {
     if(i&&["惩戒者","除恶者","混沌魔灵","街霸(女)","狩猎者"].includes(job))return adj+76;
     return i&&job==="黑夜术士"?adj+95:adj;
   }
+  // V32 counts ordinary sockets only. Slots 0–4 take the red-equivalent
+  // value; 5–8 take the secondary value. Waist and shoes have no target.
+  const krSocketNames=["头部","帽子","皮肤","光环","武器装扮","脸部","胸部","上衣","下装"];
+  const krFull="3".repeat(krSocketNames.length*2);
+  function krEmblem(actual,layout=krFull){
+    if(typeof layout!=="string"||!/^[0-3]{18}$/.test(layout)){
+      const e=Error("请重新核对普通徽章的孔位和品级");e.field="krEmblem";throw e;
+    }
+    const parts=krSocketNames.map((_,i)=>{
+      const points=i<5?[0,10,17,25]:[0,0,10,15];
+      return points[layout[2*i]]+points[layout[2*i+1]];
+    });
+    const target=parts.reduce((a,b)=>a+b,0);
+    return {actual,layout,parts,target,delta:target-actual};
+  }
+  function krDress(v){
+    const supportStyle=v.job==="圣骑士(男·审判)"&&v.special>=7&&v.regular<=2;
+    const outfit=supportStyle?110:v.type.startsWith("int")?0:55;
+    const estimate=supportStyle?370:60;
+    // The two sources used to be bundled into 115 / 60 / 480. Replace only
+    // the emblem part. Zero actual points is quite different from unknown.
+    return {outfit,estimate,dress:outfit+(v.emblem?.delta??estimate)};
+  }
   // A shared source granting one late passive is independent of ordinary ranks.
   // An independently credited +1 must never also be in the ordinary count.
   function krSkill(regular,special,late,lower){
@@ -995,6 +1091,13 @@ const PanelMath = (() => {
       passive:substitute?null:optional("passive","三攻总增幅",0,1000,false,true)
     };
     if(kr){
+      const actual=optional("krEmblem","普通徽章主属性合计",0,9999,true);
+      if(actual!==null){
+        if(actual>values.stat){
+          const e=Error("普通徽章主属性合计不能超过城镇主属性");e.field="krEmblem";throw e;
+        }
+        values.emblem=krEmblem(actual,fields.krSockets??krFull);
+      }
       const card=optional("krLines","面板外终伤",0,lines.length-1,true)??0;
       values.lines=lines[card];
       values.regular=optional("krNormal","普通额外等级",0,6,true)??4;
@@ -1131,7 +1234,7 @@ const PanelMath = (() => {
       mastery:g[6].includes(v.type.slice(0,3))?360:0,direct};
     const natural=Math.floor((growth.base+growth.steps*growth.early+100*growth.late)/10)+growth.awaken;
     const uniform=v.kr?krMastery(v.job,i):0;
-    const dress=v.kr?(v.job==="圣骑士(男·审判)"&&v.special>=7&&v.regular<=2?480:i?60:115):0;
+    const {dress,outfit,estimate}=v.kr?krDress(v):{dress:0,outfit:0,estimate:0};
     const normalized=v.kr?uniform+dress:direct?0:455-growth.mastery-48;
     const stat=restoreStat(p,v.type,s,v.stat);
     const net=stat.value+normalized-natural;
@@ -1161,18 +1264,18 @@ const PanelMath = (() => {
     const raw=beforeReg*reg.value,score=round(raw);
     if(!Number.isSafeInteger(score)||score<=0||atk<=0||net<=0||stat.value<=natural)
       throw Error("请核对站街主属性、攻击力和百分数单位");
-    return {score,raw,stat,net,atk,approx,factor,method,parts,skill,reg,cool,panel,natural,normalized,uniform,dress,unit,norm,growth,
+    return {score,raw,stat,net,atk,approx,factor,method,parts,skill,reg,cool,panel,natural,normalized,uniform,dress,outfit,estimate,unit,norm,growth,
       low:round(baseScore*skill.low*reg.low),high:round(baseScore*skill.high*reg.high)};
   }
   return {UNIT,SCALE,names,number,readFrom,cooldown,thresholds,registration,skillCredit,passiveRate,restoreStat,compute,
-    krAttack,krCap,lines,krSkill,krRegistration,rareSkills};
+    krAttack,krCap,lines,krSkill,krRegistration,rareSkills,krEmblem,krFull,krSocketNames,krDress};
 })();
 (()=>{
   const M=PanelMath, $=id=>document.getElementById(id);
   const form=$("inputs"), f=k=>form.elements.namedItem(k);
   const keys=["stat","attack","element","inc","amp","damage"];
   const names=["region","job","type",...keys,"reduction","level","effect","regChoice","extra","passive","cdChoice",
-    "krLines","krDirect","krNormal","krLate","krSpecial","krPieces","krAdditional",...PanelNorm.keys];
+    "krLines","krDirect","krNormal","krLate","krSpecial","krPieces","krAdditional","krEmblem","krSockets",...PanelNorm.keys];
   const values=()=>Object.fromEntries(names.map(k=>[k,f(k).value]));
   const mobile=document.querySelector(".mobileScore");
   const fmt=(n,d=6)=>n.toLocaleString("zh-CN",{maximumFractionDigits:d});
@@ -1211,6 +1314,101 @@ const PanelMath = (() => {
     select.value=String(value);
   }
   const range=(max,none="未生效")=>Array.from({length:max+1},(_,i)=>[i,i?i+" 级":none]);
+  const emblemPresets={
+    full:M.krFull,weapon:"333333330033333333",skin:"333322333333333333",empty:"0".repeat(18)
+  };
+  const emblemControls=[],emblemSums=[];
+  const countFields=Array.from($("emblemCounter").querySelectorAll("[data-emblem-points]"));
+  function previewCount(){
+    $("applyEmblemCount").disabled=true;
+    $("emblemCountSum").classList.remove("error");
+    try{
+      const amounts=countFields.map(x=>x.value.trim()?M.number(x.value,"枚数",0,22,true):0);
+      const count=amounts.reduce((a,b)=>a+b,0);
+      if(count>22)throw Error("普通徽章不能超过 22 枚，请核对数量。");
+      if(!countFields.some(x=>x.value.trim())){show("emblemCountSum","只数提供当前主属性的普通徽章。");return;}
+      const sum=amounts.reduce((a,b,i)=>a+b*Number(countFields[i].dataset.emblemPoints),0);
+      show("emblemCountSum",count+" 枚，合计 "+sum+" 点。");
+      $("applyEmblemCount").disabled=false;
+      return sum;
+    }catch(err){show("emblemCountSum",err.message);$("emblemCountSum").classList.add("error");}
+  }
+  function clearCount(){
+    for(const field of countFields)field.value="";
+    $("emblemCounter").open=false;previewCount();
+  }
+  function buildEmblems(){
+    M.krSocketNames.forEach((name,i)=>{
+      const line=element("div","emblemLine");
+      line.append(element("span","",name));
+      for(let n=1;n<=2;n++){
+        const choice=element("select");
+        choice.setAttribute("aria-label",name+"第"+n+"孔");
+        list(choice,[[0,"空孔"],[1,"闪耀"],[2,"华丽"],[3,"灿烂"]],3);
+        choice.onchange=()=>{
+          f("krSockets").value=emblemControls.map(x=>x.value).join("");
+          update();
+        };
+        emblemControls.push(choice);line.append(choice);
+      }
+      const sum=element("b");emblemSums.push(sum);line.append(sum);$("emblemGrid").append(line);
+    });
+    $("emblemPreset").onchange=()=>{
+      const id=$("emblemPreset").value;
+      if(id!=="custom")f("krSockets").value=emblemPresets[id];
+      update();
+    };
+    $("emblemClear").onclick=()=>{resetEmblems();update();};
+    $("applyEmblemCount").onclick=()=>{
+      const value=previewCount();if(value==null)return;
+      f("krEmblem").value=String(value);clearCount();update();
+    };
+  }
+  function resetEmblems(){
+    f("krEmblem").value="";f("krSockets").value=M.krFull;
+    $("emblemPreset").value="full";
+    clearCount();
+  }
+  function restoreEmblems(){
+    const code=f("krSockets").value;
+    $("emblemPreset").value=Object.keys(emblemPresets).find(k=>emblemPresets[k]===code)||"custom";
+    $("emblemBox").open=korean()&&!empty("krEmblem");
+  }
+  function emblemPreview(raw,r){
+    if(!korean())return;
+    const attr=M.names[raw.type.slice(0,3)],kr=attr==="力量"?"힘":"지능";
+    show("emblemLabel","徽章实际"+attr+"合计");
+    show("emblemHelp","在官网「아바타」合计普通徽章提供的"+attr+"（"+kr+"），含四维，不含白金徽章。城镇"+attr+"填原值。腰带和鞋不占这 18 个折算孔。");
+    show("emblemCountHelp","只数方括号内有「"+kr+"」的普通徽章。찬란한 为灿烂，화려한 为华丽，빛나는 为闪耀。纯攻速、暴击等不计入实际"+attr+"。");
+    const layout=raw.krSockets;
+    const custom=$("emblemPreset").value==="custom";
+    $("emblemEditor").hidden=!custom;
+    if(custom)emblemControls.forEach((s,i)=>{if(s.value!==layout[i])s.value=layout[i];});
+    let actual=null,error="";
+    if(raw.krEmblem.trim()){
+      try{
+        actual=M.number(raw.krEmblem,"徽章合计",0,9999,true);
+        const town=Number(raw.stat.normalize("NFKC").replaceAll(",","").trim());
+        if(town>0&&actual>town)error="徽章合计不能超过城镇"+attr+"。";
+      }catch(e){error=e.message;}
+    }
+    const entry=M.krEmblem(actual??0,layout);
+    if(custom)entry.parts.forEach((p,i)=>emblemSums[i].textContent=p);
+    const used=actual!==null&&!error;
+    show("emblemMinus",used?sign(-actual||0):"—");
+    show("emblemPlus",used?sign(entry.target):"—");
+    show("emblemDelta",used?sign(entry.delta):"—");
+    show("emblemState",error?"待核对":used?attr+"修正 "+sign(entry.delta):"选填 · 按参考值");
+    $("emblemState").classList.toggle("applied",used);
+    let msg="合计留空时沿用原估值，孔位选择暂不生效。未提供"+attr+"请填 0，未镶嵌请另选全空。";
+    if(used){
+      const before=r?.stat.value??(!Object.keys(profile().statRates||{}).length&&raw.stat.trim()?Number(raw.stat.normalize("NFKC").replaceAll(",","").trim()):null);
+      msg=Number.isFinite(before)&&before>0?(r&&r.stat.factor!==1?"还原被动后":"")+"仅算徽章的"+attr+"　"+fmt(before)+" − "+fmt(actual)+" + "+entry.target+" = "+fmt(before+entry.delta)+"。":"徽章净修正已计入，城镇"+attr+"保留原值。";
+      if(actual>entry.target)msg+=" 实际值高于孔位折算值，请核对品级和空孔。";
+    }
+    $("emblemHint").classList.toggle("error",!!error);
+    show("emblemHint",error||msg);
+  }
   const typeText={strI:"力量 · 固伤",intI:"智力 · 固伤",strP:"力量 · 物理",intM:"智力 · 魔法"};
   const jobNames=Object.keys(Jobs).sort((a,b)=>a.localeCompare(b,"zh-CN"));
   let s,pinned=null,latest=null,rows=[],variantPicker;
@@ -1332,7 +1530,7 @@ const PanelMath = (() => {
     prepareGradeTool();
     $("passiveField").hidden=simplified()||(!attackRows.length&&!p.always&&empty("passive"));
     show("advancedNote",$("passiveField").hidden?"只填进图后额外增加的属强。+130 为参考值。":"进图额外属强默认 +130。总增幅只覆盖三攻还原，已核对等级可留空。");
-    show("levelHelp",korean()?"按实际加级核对。韩服对照按生效的等级数折算，参考值可改。":"按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。");
+    show("levelHelp",korean()?"官网「스킬」显示学习等级，不含装备加级。最终等级要计入生效加级，额外等级栏只填增加的部分。":"按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。");
     show("atkLabel",attackName());
     show("pasteHelp",[M.names[f("type").value.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",korean()?"最终伤害增加":"技能伤害"].join(" → ")+"。可在末尾加第七项「减少冷却时间」。保留千位逗号和百分号即可。");
     if(korean()){
@@ -1483,9 +1681,10 @@ const PanelMath = (() => {
       f("krDirect").options[1].textContent="强化 ≤ +"+(min-1)+" 或三攻有差异 · 填"+M.names[axis()];
     }
     $("krLineRow").hidden=!kr;
+    $("emblemBox").hidden=!kr;$("emblemBox").open=false;resetEmblems();
     show("damageLabel",kr?"最终伤害增加":"技能伤害");
     show("panelHelp",kr?"只抄官网的「최종 데미지 증가」完整读数。面板外单列的两项在下方补一次。":"填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。");
-    show("introNote",kr?"按韩服城镇面板填写。只填六项可看粗估，比较官分时请核对单列终伤、冷却、技能、登记与第 04 组。":"填六项城镇属性可先看粗估。要比较装备分，请继续核对冷却、技能、登记与第 04 组基础技伤。");
+    show("introNote",kr?"按韩服城镇面板填写。比较官分时请核对普通徽章、单列终伤、冷却、技能、登记与第 04 组。":"填六项城镇属性可先看粗估。要比较装备分，请继续核对冷却、技能、登记与第 04 组基础技伤。");
     show("scope",kr?"适用韩服 115 级主流输出配装。技能加级与三攻为估算，异常登记不适合比较。全部数据只在本页计算。":"适用于 115 级输出职业与单一太初套。国服为试算，尚无国服官分验证。数据仅在当前页面计算。");
     f("krDirect").value="0";
     show("mainLabel",M.names[f("type").value.slice(0,3)]);
@@ -1559,7 +1758,12 @@ const PanelMath = (() => {
     line(fmt(r.stat.value)+" − "+fmt(r.natural)+"（职业基础）"+(r.normalized?" "+sign(r.normalized)+"（统一修正）":"")+" = "+fmt(r.net));
     line(fmt(v.attack)+" ÷ "+fmt(r.factor)+"，向上取整为 "+fmt(r.atk)+"。"+r.method+"。");
     line("职业成长与唤醒　"+growthText(r.growth)+" = "+fmt(r.natural));
-    if(v.kr)line("职业精通差 "+sign(r.uniform)+"，装扮与徽章估计 "+sign(r.dress)+"，合计 "+sign(r.normalized)+"。");
+    if(v.kr){
+      line("职业精通差 "+sign(r.uniform)+"，装扮选项估计 "+sign(r.outfit)+"，"+(v.emblem?
+        "普通徽章 "+fmt(v.emblem.target)+" − "+fmt(v.emblem.actual)+" = "+sign(v.emblem.delta):
+        "徽章估计 "+sign(r.estimate))+"，合计 "+sign(r.normalized)+"。");
+      if(v.emblem)line("普通徽章折算　"+v.emblem.parts.map((x,i)=>M.krSocketNames[i]+" "+x).join(" + ")+" = "+v.emblem.target+"。");
+    }
     if(!r.growth.direct)line("统一精通 455 − 参考精通 "+r.growth.mastery+" − 勋章 48 = "+fmt(r.normalized));
     const mainStep=x=>n.lower?"("+x+" + 467,050 + 向下取整(3.08 × "+x+" + 2,886)) ÷ 250":"(4.08 × "+x+" + 470,450) ÷ 250";
     const steps=[mainStep(fmt(r.net)),(n.lower?"31,215":"31,310")+" + "+fmt(r.atk),
@@ -1598,7 +1802,8 @@ const PanelMath = (() => {
     add("计分单位","× "+factorsText(r.unit,10));
     line(unitText(n));
     const regStep=v.kr?"1 − 0.02 × ("+r.reg.cap+" − "+r.reg.effective+") + "+r.reg.n+" × 0.0025":regSteps.length===2?"("+regSteps.join(" + ")+") ÷ 2":regSteps[0]||"1 − 0.02 × ("+p.cap+" − "+v.level+")";
-    const net="("+statStep(v,r)+" − ("+growthText(r.growth)+")"+(v.kr?" + "+r.uniform+" + "+r.dress:masteryText(r.growth))+")";
+    const correction=v.emblem?" + "+r.outfit+" − "+v.emblem.actual+" + ("+v.emblem.parts.join(" + ")+")":" + "+r.dress;
+    const net="("+statStep(v,r)+" − ("+growthText(r.growth)+")"+(v.kr?" + "+r.uniform+correction:masteryText(r.growth))+")";
     const atk="向上取整("+fmt(v.attack)+" ÷ "+(r.parts.length?"("+r.parts.map(a=>fmt(1+a[1]/100,10)).join(" × ")+")":"1")+")";
     const main=mainStep(net).replace("470,450","3,400 + 800 + 168,350 + 297,900").replace("467,050","800 + 168,350 + 297,900");
     const all=[main,(n.lower?"31,215":"31,215 + 95")+" + "+atk,...steps.slice(2),
@@ -1640,7 +1845,7 @@ const PanelMath = (() => {
       "沿用韩服逐件模型拟合的分值单位。同档比较时，这个常数会在前后比值中抵消。"
     ];
     if(korean()){
-      expl[0]="韩服站街属性按职业成长、精通和装扮参考值还原。部分徽章数值无法只从面板判断。";
+      expl[0]=v?.emblem?"先还原被动前的主属性，再扣除普通徽章实际值并按孔位重计。装扮选项仍为估计。":"韩服站街属性按职业成长、精通和装扮参考值还原。第 01 组可单独核对普通徽章。";
       expl[1]=simplified()?"选用独立攻击力时不再除以职业精通倍率。如果三攻加成不一致，请改为按物理或魔法攻击力还原。":expl[1];
       expl[5]="使用韩服官网最终伤害增加，另乘未包含在该数字里的两条单列终伤。";
       expl[6]="普通额外等级、独立加级和 95 级被动分开计入。三者不能重复填写。";
@@ -1669,7 +1874,14 @@ const PanelMath = (() => {
       for(const a of r.stat.parts)line(a.name+" "+a.level+" 级","力智 +"+pct(a.rate));
       if(r.stat.factor!==1)line("还原被动前力智",statStep(v,r)+" = "+fmt(r.stat.value));
       line("职业成长与唤醒",growthText(r.growth)+" = "+fmt(r.natural));
-      if(v.kr)line("精通与装扮估算",sign(r.uniform)+" "+sign(r.dress));
+      if(v.kr){
+        line("职业精通差与装扮选项估算",sign(r.uniform)+" "+sign(r.outfit));
+        if(v.emblem){
+          line("扣除面板内普通徽章",sign(-v.emblem.actual||0));
+          line("按实际孔位折算",v.emblem.parts.join(" + ")+" = "+v.emblem.target);
+          line("普通徽章净修正",sign(v.emblem.delta));
+        }else line("普通徽章估算",sign(r.estimate));
+      }
       if(!r.growth.direct)line("精通与勋章","455 − "+r.growth.mastery+" − 48 = "+sign(r.normalized));
       line("扣除职业基础",fmt(r.stat.value)+" − "+fmt(r.natural)+(r.normalized?" "+sign(r.normalized):""));
       line("净主属性",fmt(r.net));
@@ -1741,6 +1953,10 @@ const PanelMath = (() => {
     }
     if(v.kr){
       push("单列终伤",pendingLines?"待核对":v.lines.join("/"));
+      if(v.emblem){
+        push("普通徽章主属性",v.emblem.actual);
+        push("普通徽章孔位",v.emblem.layout.match(/../g).join("/"));
+      }
       for(const [k,value]of [["krNormal",v.regular],["krLate",v.late],["krSpecial",M.rareSkills[v.job]?v.special:null],
           ["krPieces",v.pieces],["krAdditional",v.additional]])if(value!=null)push(sheetLabels[k],value);
     }else push("核心技能",state.focus.join("|"));
@@ -1775,6 +1991,12 @@ const PanelMath = (() => {
       raw.krLines=data.get("单列终伤")==="待核对"?"":M.lines.findIndex(q=>q.join("/")===data.get("单列终伤"));
       if(raw.krLines<0)fail();
       raw.krDirect=M.krAttack(job,type)!==ax&&data.get("攻击类型")===M.names[ax]?1:0;
+      if(data.has("普通徽章主属性")||data.has("普通徽章孔位")){
+        const code=data.get("普通徽章孔位")||"";
+        if(!data.has("普通徽章主属性")||!/^[0-3]{2}(?:\/[0-3]{2}){8}$/.test(code))fail();
+        raw.krSockets=code.replaceAll("/","");
+        raw.krEmblem=String(integer(data.get("普通徽章主属性"),9999));
+      }
     }
     for(const [k,label]of Object.entries(sheetLabels)){
       if(!data.has(label))continue;
@@ -1823,6 +2045,7 @@ const PanelMath = (() => {
     f("region").value=raw.region;
     resetJob(raw.job,raw.type);
     for(const [k,v] of Object.entries(raw))if(k!=="regChoice")f(k).value=String(v);
+    restoreEmblems();
     openWeapon=!empty("releaseFD")||!empty("tuneLine");openSeries=!empty("match");
     directCD=empty("reduction")&&!empty("cdChoice");
     s={...state,mastery:state.mastery||s.mastery,levels:{...s.levels,...state.levels}};
@@ -1889,7 +2112,7 @@ const PanelMath = (() => {
         $("pasteValues").value="";
         note.classList.remove("error");
         note.textContent=(withCool?"已填入六项和冷却读数。":"已填入六项。"+(!empty("cdChoice")||!empty("reduction")?"保留原冷却，请核对。":""))+
-          (reset?"攻击强化已变，请重新核对条件技伤。":"")+"技能、登记和换算请按当前角色核对。";
+          (reset?"攻击强化已变，请重新核对条件技伤。":"")+(korean()&&!empty("krEmblem")?"已保留徽章，换人请重新核对。":"")+"技能、登记和换算请按当前角色核对。";
         update();
       }catch(err){note.textContent=err.message+"。原输入已保留。";}
     };
@@ -2099,7 +2322,7 @@ const PanelMath = (() => {
       const node=$(id);node.dataset.state=state;node.lastElementChild.textContent=hint;
     };
     const badge=issue?.field;
-    const badPanel=keys.includes(badge)||["reduction","cdChoice","krLines"].includes(badge);
+    const badPanel=keys.includes(badge)||["reduction","cdChoice","krLines","krEmblem"].includes(badge);
     const needCool=!!r&&["empty","unknown","ambiguous"].includes(r.cool.mode);
     const needLines=korean()&&empty("krLines");
     group("tagPanel",badPanel?"error":missing.length||needCool||needLines?"":"done",badPanel?"待修改":!missing.length&&needLines?"核对终伤":needCool?"核对冷却":(6-missing.length)+" / 6");
@@ -2157,7 +2380,7 @@ const PanelMath = (() => {
     if(complete&&caution)return heading(weakAttack?"已填完，请复核独立攻击力":"已填完，换算规则仍需核实",caution);
     if(complete&&r.low!==r.high)return heading("已填完，仍有两种可能","同一组技能等级可对应两档倍率，参考范围为 "+fmt(r.low)+" 至 "+fmt(r.high)+" 分。不需要重复填写技能。");
     heading(open?"试算中 · 还有参考值":"当前输入已换算",
-      (todo.length?"请核对"+todo.join("、")+"。":"")+hint+(!open?"已按当前数值计算。"+(korean()?"三攻和装扮仍含估计。":"国服结果仅供参考。"):""),!open);
+      (todo.length?"请核对"+todo.join("、")+"。":"")+hint+(!open?"已按当前数值计算。"+(korean()?(latest?.v.emblem?"徽章已换算，三攻和装扮仍含估计。":"普通徽章沿用估值，可在第 01 组补填。三攻和装扮仍含估计。"):"国服结果仅供参考。"):""),!open);
   }
   function tuneHelp(r,err){
     let n=r?.norm;
@@ -2263,7 +2486,7 @@ const PanelMath = (() => {
     const info=[M.names[raw.type.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",kr?"最终伤害增加":"完整技能伤害"];
     show("guideTitle",raw.job+" · 要准备哪些数据？");
     show("guideCard",info.join("、")+"。冷却只填一项，可抄「减少冷却时间」或选择真谛冷却档数。"+
-      (kr?"另核对面板外两条单列终伤。":"面板中已含的加成无需拆分。")+
+      (kr?"官网「능력치」依次取"+(raw.type.startsWith("str")?"힘":"지능")+"、"+(simplified()||axis()==="I"?"독립공격":axis()==="P"?"물리공격":"마법공격")+"、最高的 속성 강화、공격력 증가、공격력 증폭、최종 데미지 증가 和 쿨타임 감소。另核对面板外两条单列终伤。在「아바타」可核对普通徽章主属性、孔位和品级。":"面板中已含的加成无需拆分。")+
       (simplified()?"强化未达到 +"+directThreshold()+" 或三攻加成不同时，先切换为填"+M.names[axis()]+"。":""));
     const levels=[...new Set(rows.map(t=>t.n))];
     const names=levels.length?levels.join("、")+"的最终等级。":"";
@@ -2328,6 +2551,7 @@ const PanelMath = (() => {
         if(v.kr&&!v.level)notes.push("未取得有效输出登记，误差可能很大。");
         if(unusualAttack(v))notes.push("独立攻击力低于韩服常见范围，请复核游戏站街读数。仍按你填写的数值计算。");
         if(v.kr)notes.push("面板外终伤按 "+v.lines.map(pct).join("、")+" 计入。");
+        if(v.kr)notes.push(v.emblem?"普通徽章净修正 "+sign(v.emblem.delta)+"。":"普通徽章暂估 "+sign(r.estimate)+"。");
         if(r.approx)notes.push("当前被动倍率不能精确还原站街三攻，已取近似整数。");
         if(r.stat.approx)notes.push("当前等级不能精确还原站街力智，已取近似整数，请核对"+r.stat.parts.map(a=>a.name).join("、")+"等级。");
         if(p.reg.estimated&&v.effect!==null)notes.push("登记效果按韩服参考值估计。");
@@ -2343,6 +2567,7 @@ const PanelMath = (() => {
       }
     }
     const r=latest?.r;
+    emblemPreview(raw,r);
     const states=tuneHelp(r,issue);describe(latest?.v,r);
     progress(raw,missing,r,issue,states);
     readingGuide(raw,r,states);
@@ -2364,7 +2589,9 @@ const PanelMath = (() => {
   form.addEventListener("input",e=>{
     if(e.target.tagName!=="INPUT")return;
     if(e.target.closest("#sumTool")){sumPreview();return;}
+    if(e.target.closest("#emblemCounter")){previewCount();return;}
     const key=e.target.name;
+    if(key==="krEmblem")clearCount();
     if(["sum11","sum3","setFD","oathFD"].includes(key))clearSumTool();
     if(key==="reduction")f("cdChoice").value="";
     if(key==="passive")s.checked=false;
@@ -2465,6 +2692,7 @@ const PanelMath = (() => {
     if(!pinned)return;
     resetJob(pinned.fields.job,pinned.fields.type);
     for(const [k,v] of Object.entries(pinned.fields))f(k).value=v;
+    restoreEmblems();
     openWeapon=!empty("releaseFD")||!empty("tuneLine");openSeries=!empty("match");
     directCD=empty("reduction")&&!empty("cdChoice");
     buffHelp();
@@ -2485,7 +2713,7 @@ const PanelMath = (() => {
     }
   }
   $("closeCopy").onclick=()=>{$("manualCopy").hidden=true;$("copyArea").value="";};
-  $("share").onclick=()=>copy($("share"),url);
+  $("share").onclick=()=>copy($("share"),url+(korean()?"?region=kr":""));
   $("copy").onclick=()=>{
     if(!latest)return;
     const {v,r}=latest;
@@ -2493,6 +2721,7 @@ const PanelMath = (() => {
       (v.kr?"韩服面板对照 · ":"国服输出面板试算 · ")+v.job+" · "+typeText[v.type]+" · "+$("scoreLabel").textContent+" "+fmt(r.score),
       $("status").textContent+"。"+$("assume").textContent,
       M.names[v.type.slice(0,3)]+" "+v.stat+"，"+attackName()+" "+v.attack+"，最高属强 "+v.element+"，进图额外属强 "+v.extra,
+      v.emblem?"普通徽章实际 "+v.emblem.actual+"，按孔位计入 "+v.emblem.target+"，净修正 "+sign(v.emblem.delta):"",
       "攻击强化 "+pct(v.inc)+"，增幅 "+pct(v.amp)+(v.kr?"，最终伤害增加 ":"，技能伤害 ")+pct(v.damage),
       v.reduction===null?(v.cdChoice==null?"":"真谛冷却 "+v.cdChoice+" 档，折算 ×"+fmt(r.cool.factor,8)):"减少冷却时间 "+pct(v.reduction)+"，估计折算 ×"+fmt(r.cool.factor,8),
       rows.map(({n})=>n+" "+s.levels[n]+" 级").join("，"),
@@ -2515,7 +2744,8 @@ const PanelMath = (() => {
   list(f("tuneLine"),[["","按基础百分数判断"],["0","不可调适"],...stagesByRank.map(([v,,t])=>[v,"调适 "+t+" 阶"])],"");
   list(f("job"),jobNames,"刃影");
   list(f("cdChoice"),[["","暂不折算"],...Array.from({length:5},(_,v)=>[v,v+" 档"])],"");
-  setupShortcuts();resetJob("刃影");update();
+  if(new URLSearchParams(location.search).get("region")==="kr")f("region").value="kr";
+  buildEmblems();setupShortcuts();resetJob("刃影");update();
 })();
 </script>
 </body>
