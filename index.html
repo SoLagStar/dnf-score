@@ -843,10 +843,10 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     </div>
   </details>
   <details id="pasteBox" class="inlineBox">
-    <summary>粘贴面板数字或上次填写单</summary>
+    <summary>粘贴面板或填写单 · 可分两栏</summary>
     <p class="tip" id="pasteHelp"></p>
     <div class="pasteLine">
-      <label>按顺序粘贴<textarea rows="2" id="pasteValues" aria-describedby="pasteHelp" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="用空格、制表符或换行分隔"></textarea></label>
+      <label>粘贴文字或数字<textarea rows="2" id="pasteValues" aria-describedby="pasteHelp" autocomplete="off" spellcheck="false" maxlength="4096" placeholder="用空格、制表符或换行分隔"></textarea></label>
       <button type="button" id="pasteApply">填入面板</button>
     </div>
     <div class="sheetActions"><button type="button" class="subtle" id="copyInputs" disabled>复制当前填写单</button><span class="tip">自行保存，下次粘贴即可恢复。仅含计算所需的选项和数值。</span></div>
@@ -866,7 +866,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
       <label><span id="damageLabel">技能伤害</span><span class="box percent"><input name="damage" inputmode="decimal" placeholder="完整百分数" maxlength="30" required></span></label>
     </div>
   </div>
-  <p class="tip" id="panelHelp">填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。</p>
+  <p class="tip" id="panelHelp" role="status">填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。</p>
   <details class="inlineBox" id="emblemBox" hidden>
     <summary><span>普通徽章</span><small id="emblemState">选填 · 按参考值</small></summary>
     <div class="grid emblemFields">
@@ -1247,7 +1247,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
             <input id="sp-b" data-sp="b" inputmode="numeric" maxlength="20" placeholder="力量或智力，取一项" autocomplete="off"></div>
           <div class="sp-row"><label for="sp-a">主 BUFF 三攻<small id="sp-aHint"></small></label>
             <input id="sp-a" data-sp="a" inputmode="numeric" maxlength="20" placeholder="物攻、魔攻或独立，取一项" autocomplete="off"></div>
-          <div class="sp-row"><label for="sp-linked">三觉力智<small>关联一觉，填三觉生效时的数值</small></label>
+          <div class="sp-row"><label for="sp-linked">三觉力智<small id="sp-linkedHint">三觉关联一觉</small></label>
             <input id="sp-linked" data-sp="linked" inputmode="numeric" maxlength="20" placeholder="三觉增加的力量或智力" autocomplete="off"></div>
           <p class="sp-callout" id="sp-directHint"></p>
           <p id="sp-checkOrder" class="sp-alert" hidden><span></span> <button class="sp-link" type="button" id="sp-swap">交换前两项</button></p>
@@ -1929,11 +1929,12 @@ const PanelPaste=(()=>{
     if(!found.has(label))throw Error("当前输入框是「"+label+"」，请粘贴同一项属性");
     return found.get(label);
   }
-  function dealer(text,labels,kr,field=-1){
+  function dealer(text,labels,kr,field=-1,columns=false){
     if(text.length>4096)throw Error("内容过长，请只粘贴面板属性");
     let s=tidy(text);
     if(!labelled(s))return field<0?ordered(s,6,true):null;
-    s=s.replace(/(?:^|\s)(?:攻击属性|装备攻击信息|공격\s*정보)\s*[:=]?\s*/g," ")
+    s=s.replace(/(?:^|\s)(?:角色信息|攻击属性|装备攻击信息|공격\s*정보)\s*[:=]?\s*/g," ")
+      .replace(/(?:^|\s)(?:生命|魔法)\s*[:=]?\s*[\d,]+\s*\/\s*[\d,]+(?=\s|$)/g," ")
       .replace(/([火冰光暗])\s*\(\s*([\d,]+)\s*\)/g,"$1属性强化 $2");
     const aliases={
       "力量":["力量"],"智力":["智力"],
@@ -1960,6 +1961,11 @@ const PanelPaste=(()=>{
         if(label.endsWith("공격"))aliases[key].push(label+"력");
       }
     }
+    // Permit only known HUD labels beside the required values. A partial
+    // second column must never be silently applied to an old first column.
+    const leftHUD=["体力","精神","物理防御率","魔法防御率","物理暴击","魔法暴击","攻击速度","施放速度","移动速度"];
+    const rightHUD=["出血伤害","中毒伤害","灼伤伤害","感电伤害","出血伤害转换","中毒伤害转换","灼伤伤害转换","感电伤害转换","特效伤害","命中率"];
+    if(!kr)for(const key of [...leftHUD,...rightHUD])aliases[key]=[key];
     const found=named(s,aliases);
     const four=elements.filter(x=>found.has(x));
     if(four.length){
@@ -1976,6 +1982,12 @@ const PanelPaste=(()=>{
     // substitute them for the requested reduction.
     if(field>=0)return one(found,labels[field]);
     const cols=labels.slice(0,found.has(labels[6])?7:6);
+    if(columns&&found.size>=3){
+      const left=["力量","智力","物理攻击力","魔法攻击力","独立攻击力","最高属强",...leftHUD];
+      const right=[...labels.slice(3),"最终冷却","冷却恢复",...elements.map(k=>k+"伤"),...rightHUD];
+      const hasLeft=left.some(k=>found.has(k)),hasRight=right.some(k=>found.has(k));
+      if(hasLeft!==hasRight)return {side:hasLeft?"left":"right",parts:take(found,hasLeft?cols.slice(0,3):cols.slice(3))};
+    }
     return take(found,cols);
   }
   function ordinary(text){
@@ -2002,7 +2014,66 @@ const PanelPaste=(()=>{
     const found=named(source,aliases),labels=Object.keys(aliases);
     return field<0?take(found,labels):one(found,labels[field]);
   }
-  return {dealer,support,ordinary,labelled};
+  // Only import the teammate effect block of a named skill. Remaining time,
+  // applicable stats and other HUD readings must not enter the three totals.
+  function effects(text,profile){
+    if(!/队\s*[员友]|适用效果/.test(text))return null;
+    if(text.length>2048)throw Error("技能文字过长，请只粘贴主 BUFF 和三觉");
+    const compact=s=>s.normalize("NFKC").replace(/[\s!·:•。]/g,"");
+    const titles=new Map([[compact(profile.buff),"main"],[compact(profile.third),"link"],[compact(profile.awake),"first"]]);
+    const result={},seen=new Set(),doll=profile.buff==="禁术吟咏";
+    let current="",inside=false,tagged=false,rows=new Map();
+    const finish=()=>{
+      if(!current)return;
+      if(!inside)throw Error("请保留「队员适用效果」一行");
+      const stat=rows.get("力量")??rows.get("智力");
+      if(!stat)throw Error("队员效果缺少力量或智力");
+      if(current==="link")result.linked=stat;
+      else{
+        const atk=rows.get("物理攻击力")??rows.get("魔法攻击力")??rows.get("独立攻击力");
+        if(!atk)throw Error("主 BUFF 缺少队员三攻");
+        result.b=stat;result.a=atk;
+      }
+    };
+    for(let row of text.normalize("NFKC").split(/[\n\r]+/)){
+      row=row.replace(/\s/g,"");
+      if(!row)continue;
+      const title=compact(row.replace(/(?:Lv\.?\d{1,2}|\d{1,2}级)$/i,""));
+      const part=titles.get(title);
+      if(part){
+        if(part==="first")throw Error("这是「"+profile.awake+"」，请改用三觉「"+profile.third+"」");
+        if(seen.has(part))throw Error("同一技能出现了两次，请只保留一次施放的数值");
+        finish();seen.add(part);current=part;inside=false;rows=new Map();continue;
+      }
+      if(!current)throw Error("请核对转职，保留「"+profile.buff+"」或「"+profile.third+"」的技能名");
+      if(/^[\[【]?队[员友]适用效果(?:\(小魔女的偏爱\))?[\]】]?:?$/.test(row)){
+        if(inside)throw Error("队员效果重复，请分开核对技能名");
+        if(row.includes("偏爱")&&(!doll||current!=="main"))throw Error("偏爱只适用于小魔女主 BUFF");
+        inside=true;continue;
+      }
+      if(!inside&&/^(?:(?:剩余时间:?\d+(?:\.\d+)?秒)|(?:适用的?(?:智力|体力|精神)(?:\([\d,]+\)|:[\d,]+))|(?:(?:攻击速度|移动速度|施放速度|释放速度|命中率):?\+?\d+(?:\.\d+)?%)|(?:Lv\.?\d{1,2}|\d{1,2}级))$/i.test(row))continue;
+      const m=/^(力量|智力|物理攻击力|魔法攻击力|独立攻击力):?\+?([\d,]+)(?:\(([\d,]+)\))?$/.exec(row);
+      if(!inside||!m)throw Error("请只保留技能名和队员适用效果，核对是否混入其他技能或文字");
+      const [,label,value,bonus]=m;
+      if(rows.has(label))throw Error("「"+label+"」出现多次，请核对技能文字");
+      if(!/^(?:\d+|\d{1,3}(,\d{3})+)$/.test(value))throw Error("请核对技能数值的千位分隔");
+      const attack=label.endsWith("攻击力");
+      if(attack&&current==="link")throw Error("三觉效果里不应包含三攻");
+      if(bonus){
+        if(!doll||current!=="main")throw Error("只有小魔女主 BUFF 可以带偏爱数值");
+        ordinary(value+"("+bonus+")");tagged=true;
+      }
+      for(const [other,n] of rows){
+        if(other.endsWith("攻击力")===attack&&n!==unformat(value))
+          throw Error(attack?"物攻、魔攻和独立读数不一致":"力量和智力读数不一致");
+      }
+      rows.set(label,unformat(value));
+    }
+    finish();
+    if(!current)throw Error("请保留技能名和队员适用效果");
+    return {result,tagged};
+  }
+  return {dealer,support,ordinary,labelled,effects};
 })();
 // Read-only audit of a completed result. Do not reconstruct inputs from
 // formatted DOM values. Precision rows are produced only when requested.
@@ -2323,7 +2394,7 @@ function panelTrace(id) {
     show("advancedNote",$("passiveField").hidden?"只填进图后额外增加的属强。+130 为参考值。":"进图额外属强默认 +130。总增幅只覆盖三攻还原，已核对等级可留空。");
     show("levelHelp",korean()?"官网「스킬」显示学习等级，不含装备加级。最终等级要计入生效加级，额外等级栏只填增加的部分。":"按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。");
     show("atkLabel",attackName());
-    show("pasteHelp",panelLabels().slice(0,6).join(" → ")+"。可在末尾加第七项「减少冷却时间」。整组带属性名可乱序。单项可直接粘贴到对应输入框，四属齐全取最高。");
+    show("pasteHelp",panelLabels().slice(0,6).join(" → ")+"。可加第七项「减少冷却时间」。带属性名时可分左右两栏粘贴，每栏三项，四属齐全取最高。");
     if(korean()){
       const label=M.rareSkills[f("job").value];
       show("lateLabel",p.last+" · 95 级被动");
@@ -2558,7 +2629,6 @@ function panelTrace(id) {
     $("krLineRow").hidden=!kr;
     $("emblemBox").hidden=!kr;$("emblemBox").open=false;resetEmblems();
     show("damageLabel",kr?"最终伤害增加":"技能伤害");
-    show("panelHelp",kr?"只抄官网的「최종 데미지 증가」完整读数。面板外单列的两项在下方补一次。":"填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。");
     show("introNote",kr?"按韩服城镇面板填写。比较官分时请核对普通徽章、单列终伤、冷却、技能、登记与第 04 组。":"填六项城镇属性可先看粗估。要比较装备分，请继续核对冷却、技能、登记与第 04 组基础技伤。");
     show("scope",kr?"适用韩服 115 级主流输出配装。技能加级与三攻为估算，异常登记不适合比较。全部数据只在本页计算。":"适用于 115 级输出职业与单一太初套。国服为试算，尚无国服官分验证。数据仅在当前页面计算。");
     f("krDirect").value="0";
@@ -2967,7 +3037,7 @@ function panelTrace(id) {
     return [M.names[f("type").value.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",korean()?"最终伤害增加":"技能伤害","减少冷却时间"];
   }
   function pastedNumbers(text){
-    return PanelPaste.dealer(text,panelLabels(),korean());
+    return PanelPaste.dealer(text,panelLabels(),korean(),-1,true);
   }
   // The same input elements are mounted in either view. Their values,
   // keyboard handlers and validation therefore cannot diverge.
@@ -3053,27 +3123,45 @@ function panelTrace(id) {
       }
       const note=$("pasteStatus");
       note.classList.add("error");
-      let parts;
-      try{parts=pastedNumbers(incoming);}
+      let parsed;
+      try{parsed=pastedNumbers(incoming);}
       catch(err){note.textContent=err.message+"。原输入已保留。";return;}
-      const withCool=parts.length===keys.length+1;
-      if(!withCool&&parts.length!==keys.length){
+      const {side,parts}=Array.isArray(parsed)?{parts:parsed}:parsed;
+      const base=side==="left"?keys.slice(0,3):side==="right"?keys.slice(3):keys;
+      const withCool=parts.length===base.length+1;
+      if(!withCool&&parts.length!==base.length){
         note.textContent="识别到 "+parts.length+" 项。请按顺序填六项，末尾可加减少冷却时间。用空格或换行分开。";
         return;
       }
       try{
-        const inputs=withCool?[...keys,"reduction"]:keys;
+        const inputs=withCool?[...base,"reduction"]:base;
         const test=Object.fromEntries(inputs.map((k,i)=>[k,parts[i]]));
         for(const [k,t]of Object.entries(test))if(t.length>f(k).maxLength)throw Error("数字长度超出范围");
-        const fresh=M.readFrom({...test,region:f("region").value,job:f("job").value,type:f("type").value,level:cap(),krDirect:f("krDirect").value});
-        const reset=clearConditionsIfChanged(fresh.inc);
+        const probe={...test,region:f("region").value,job:f("job").value,type:f("type").value,level:cap(),krDirect:f("krDirect").value};
+        let inc=null;
+        if(side){
+          for(const k of base){
+            const value=M.baseNumber(k,probe,simplified());
+            if(k==="inc")inc=value;
+          }
+          if(withCool)M.number(probe.reduction,"减少冷却时间",0,100,false,true);
+        }else inc=M.readFrom(probe).inc;
+        const reset=clearConditionsIfChanged(inc);
         if(withCool){directCD=false;f("cdChoice").value="";}
         for(const [k,t]of Object.entries(test))f(k).value=t;
         $("pasteValues").value="";
         note.classList.remove("error");
-        note.textContent=(withCool?"已填入六项和冷却读数。":"已填入六项。"+(!empty("cdChoice")||!empty("reduction")?"保留原冷却，请核对。":""))+
+        if(side){
+          const next=side==="left"?"右":"左";
+          const rest=side==="left"?keys.slice(3):keys.slice(0,3);
+          note.textContent="已填"+(next==="左"?"右":"左")+"栏"+(withCool?"和冷却":"")+"。"+
+            (rest.some(empty)?"请补齐"+next+"栏。":next+"栏沿用已填值，请核对。")+
+            (side==="right"&&!withCool&&(!empty("cdChoice")||!empty("reduction"))?"保留原冷却。":"")+
+            (reset?"攻强已变，请核对条件技伤。":"");
+        }else note.textContent=(withCool?"已填入六项和冷却读数。":"已填入六项。"+(!empty("cdChoice")||!empty("reduction")?"保留原冷却，请核对。":""))+
           (reset?"攻击强化已变，请重新核对条件技伤。":"")+(korean()&&!empty("krEmblem")?"已保留徽章，换人请重新核对。":"")+"技能、登记和换算请按当前角色核对。";
         update();
+        if(side)show("panelHelp",note.textContent);
       }catch(err){note.textContent=err.message+"。原输入已保留。";}
     };
     $("pasteValues").addEventListener("input",()=>show("pasteStatus",""));
@@ -3536,6 +3624,7 @@ function panelTrace(id) {
     if(note){note.hidden=false;note.textContent=err.message;}
   }
   function update(){
+    show("panelHelp",korean()?"只抄官网的「최종 데미지 증가」完整读数。面板外单列的两项在下方补一次。":"填右栏完整技能伤害，可直接粘贴逗号和 %。面板已含的加成只计一次。");
     latest=null;
     refreshSkills();buffHelp();
     const raw=values(), p=profile(), missing=keys.filter(k=>!raw[k].trim());
@@ -3824,11 +3913,11 @@ function panelTrace(id) {
 const BuffPanelMath = (() => {
   "use strict";
   const jobs = Object.freeze({
-    "男圣骑": {title:"男圣骑 · 奶爸", stat:"体力", buff:"荣誉祝福", awake:"天启之光", k:1.021, m:1.12},
-    "女圣骑": {title:"女圣骑 · 奶妈", stat:"智力", buff:"勇气祝福", awake:"圣光天启", k:1.017, m:1.12},
-    "小魔女": {title:"小魔女 · 奶萝", stat:"智力", buff:"禁术吟咏", awake:"开幕！人偶剧场", k:.9775, m:1.155},
-    "缪斯":   {title:"缪斯 · 奶弓", stat:"精神", buff:"可爱节拍", awake:"梦想的舞台", k:1.0192, m:1.10},
-    "协战师": {title:"协战师", stat:"精神", buff:"军械强化", awake:"强袭策略·区域肃清", k:1.025, m:1.12}
+    "男圣骑": {title:"男圣骑 · 奶爸", stat:"体力", buff:"荣誉祝福", third:"生命礼赞：神威", awake:"天启之光", k:1.021, m:1.12},
+    "女圣骑": {title:"女圣骑 · 奶妈", stat:"智力", buff:"勇气祝福", third:"祈愿·天使赞歌", awake:"圣光天启", k:1.017, m:1.12},
+    "小魔女": {title:"小魔女 · 奶萝", stat:"智力", buff:"禁术吟咏", third:"终幕！人偶剧场", awake:"开幕！人偶剧场", k:.9775, m:1.155},
+    "缪斯":   {title:"缪斯 · 奶弓", stat:"精神", buff:"可爱节拍", third:"终曲：霓虹蝶梦", awake:"梦想的舞台", k:1.0192, m:1.10},
+    "协战师": {title:"协战师", stat:"精神", buff:"军械强化", third:"空袭策略：神兵天降", awake:"强袭策略·区域肃清", k:1.025, m:1.12}
   });
   const f = Math.fround;
   const fields = {
@@ -4044,7 +4133,7 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     set("entryTitle",isTown()?"站街面板":"进图技能数值");
     set("intro",isTown()?"先填三项站街属性，再核对技能等级、登记和进图加成。":"选转职，抄下进图后的三个增益数值，即时估算辅助分。");
     set("pasteOrder",(isTown()?"依次粘贴站街主属性、增益量、增幅。":"依次粘贴主 BUFF 力智、主 BUFF 三攻、三觉力智。")+
-      "带属性名可乱序，也可粘贴完整填写单。单项直接粘贴到对应输入框。");
+      "带属性名可乱序，也可粘贴填写单。");
     mainKeys().forEach((k,i)=>$(k).enterKeyHint=i===2?"done":"next");
     syncJob();
   }
@@ -4058,11 +4147,14 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     set("bHint",p.buff+" · 队员增益");
     set("aHint",p.buff+" · 队员增益");
     set("skillName",p.buff);
-    set("thirdName",isDoll()?"终幕！人偶剧场":"三次觉醒 · 关联一觉");
+    set("paste",isTown()?"粘贴数字或填写单":"粘贴数字、技能文字或填写单");
+    if(!isTown())set("pasteOrder","按力智、三攻、三觉力智粘贴三个数，或粘贴「"+p.buff+"」「"+p.third+"」的文字。请保留技能名和队员适用效果，可分两次。");
+    set("thirdName",p.third);
+    set("linkedHint",p.third+" · 关联一觉");
     set("buffName",p.buff);set("awakeName",p.awake);
     set("statLabel","站街"+axis());set("applicableLabel","适用"+axis());
     set("directHint",isDoll()?"奶萝填括号外的普通数值。偏爱由公式计入，三觉只填「终幕」的力智。":"填队员获得的技能加成。每行只抄一个数，三觉力智无需再加一觉。");
-    set("position","进图施放「"+p.buff+"」和三觉，依次查看两个增益图标里的队员适用效果。"+(isDoll()?"奶萝看括号前的数值。":"有多项相同增益时，任选一项。"));
+    set("position","进图施放「"+p.buff+"」和三觉「"+p.third+"」，依次查看两个增益图标里的队员适用效果。"+(isDoll()?"奶萝看括号前的数值。":"有多项相同增益时，任选一项。"));
     set("ampHint",kr()?"站街增益量增幅，照抄百分数":$("ampSource").value==="base"?"填写未计玉的百分数":"填写已含玉的总百分数");
     set("levelInfo","空白参考 "+presets[spRegion.value].join(" / ")+" 级");
     levels.forEach((k,i)=>$(k).placeholder=String(presets[spRegion.value][i]));
@@ -4389,15 +4481,32 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
   function applyBatch(text){
     try{
       const clean=text.trim();
-      if(clean.length>2048) throw Error("粘贴内容过长。");
+      if(clean.length>2048)throw Error("粘贴内容过长。");
+      let message="已恢复填写单。";
       if(clean.startsWith(sheetPrefix))fillState(parseSheet(clean));
       else {
-        const data=parseThree(clean);mainKeys().forEach((k,i)=>{$(k).value=data[i];exampleKeys.delete(k);});
+        const tip=isTown()?null:PanelPaste.effects(clean,bio());
+        if(tip){
+          const values=Object.entries(tip.result).map(([key,v])=>[key,String(M.numeric(key,String(v)))]);
+          // A single tooltip must not turn leftover example numbers into a real result.
+          for(const key of castKeys)if(exampleKeys.delete(key))$(key).value="";
+          for(const [key,v] of values)$(key).value=v;
+          const {b,linked}=tip.result;
+          message="已填入"+(b&&linked?"主 BUFF 和三觉":b?"主 BUFF 力智和三攻":"三觉力智")+"。";
+          if(tip.tagged)message+="已取括号外的普通数值。";
+          if(!b||!linked){
+            const missing=castKeys.find(k=>!filled(k)),other=b?bio().third:bio().buff;
+            message+=missing?"还可粘贴「"+other+"」的队员效果。":"「"+other+"」沿用已填值，请核对。";
+          }
+        }else{
+          const data=parseThree(clean);mainKeys().forEach((k,i)=>{$(k).value=data[i];exampleKeys.delete(k);});
+          message="已填入三项数值。";
+        }
         changed();
       }
       by("spPasteBox").hidden=true;$("paste").setAttribute("aria-expanded","false");
-      $("batch").value="";set("feedback",clean.startsWith(sheetPrefix)?"已恢复填写单。":"已填入三项数值。");
-    }catch(e){set("feedback",e.message);}
+      $("batch").value="";set("feedback",message);
+    }catch(e){set("feedback",e.message+" 原输入已保留。");}
   }
   async function copy(b,text){
     try{
@@ -4460,6 +4569,9 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
       const t=e.clipboardData?.getData("text/plain").trim();
       if(!t)return;
       if(t.length>2048){e.preventDefault();set("feedback","粘贴内容过长。");return;}
+      if(!isTown()&&/队\s*[员友]|适用效果/.test(t)&&!t.startsWith(sheetPrefix)){
+        e.preventDefault();applyBatch(t);return;
+      }
       const before=t.normalize("NFKC");
       let clean=before;
       if(isDoll()&&!isTown()&&!before.startsWith(sheetPrefix)){
