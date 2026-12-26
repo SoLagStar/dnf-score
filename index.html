@@ -457,6 +457,33 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   #dealerView[data-entry=simple] .panelSide .box{margin-top:4px}
   #dealerView[data-entry=simple] .panelSide input{height:44px}
 }
+#inputs label .inputIssue{display:block;margin-top:5px;color:var(--bad);font-weight:500;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#inputs input[aria-invalid=true]:focus-visible{outline-color:var(--bad)}
+#inputs input,#quickTune{scroll-margin-top:80px}
+#dealerView[data-entry=full] #quickTune{display:none}
+#quickTune{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+#quickTune summary{display:flex;align-items:center;gap:9px}
+#quickTune summary small{font:500 12px/1.5 system-ui;color:var(--muted)}
+#quickFields{gap:12px;margin:12px 0}
+#quickPresets .presets{margin-bottom:0}
+#quickImpact{color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums}
+#quickImpact.error,#quickTune summary #quickCount.error{color:var(--bad)}
+#quickProof{margin-top:8px;font-size:13px}
+#quickProof summary{color:var(--mint);font-weight:500;font-size:13px}
+#quickProof dl{margin:7px 0}
+#quickProof dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+#quickProof dd{margin:0;flex-shrink:0;color:var(--gold);font-weight:700}
+@media(max-width:780px){
+  #quickFields{gap:9px}
+  #quickFields input{padding-left:8px}
+  #quickFields .pointsBox button{padding:4px 6px}
+}
+@media(max-width:370px){#quickFields{grid-template-columns:minmax(0,1fr)}}
+.proofRail i.proof-w0-78278{width:0.78278%}
+.proofRail i.proof-w0-97847{width:0.97847%}
+.proofRail i.proof-w57-33855{width:57.33855%}
+.proofRail i.proof-w98-63014{width:98.63014%}
+.proofRail i.proof-w99-41292{width:99.41292%}
 /* Independent of the equipment editor. Shared by the offline and site panels. */
 .calc-switch,.sp-modes{display:inline-flex;align-items:center;gap:3px;padding:4px;background:#09191c;border:1px solid #304948;border-radius:13px;flex-shrink:0}
 .calc-switch button,.sp-modes button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;color:#a4c1ba;padding:6px 19px;border:1px solid transparent;border-radius:9px;font-size:14px;line-height:1.4;background:none;white-space:nowrap;font-weight:580}
@@ -671,6 +698,9 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   #supportView .sp-row label{font-size:14px}
   #supportView .sp-row label small{font-size:11px}
 }
+#supportView #sp-inputIssue{display:block;grid-column:1/-1;margin-top:4px;color:var(--s-red);font-size:12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}
+#supportView input[aria-invalid=true]:focus-visible{outline-color:var(--s-red)}
+#supportView input{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -822,6 +852,13 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <label>真谛冷却档数<select name="cdChoice" aria-describedby="countHelp"><option value="">暂不折算</option></select></label>
     <div><p class="tip" id="countHelp">只数真谛中「减少 8% 冷却时间」的选择次数，每档折算 4%。不要计入其他冷却。</p><button id="enterReading" type="button" class="subtle" aria-controls="coolFromCard">改填面板冷却</button></div>
   </div>
+  <details class="inlineBox" id="quickTune">
+    <summary><span>补基础技伤和誓约点数</span><small id="quickCount">可选</small></summary>
+    <p class="tip">总技伤已含这些倍率。这里替换成统一档位，保留打造差异。只填基础百分数，不加庇护、结晶或记忆。</p>
+    <div class="grid" id="quickFields"></div>
+    <div id="quickPresets"></div>
+    <p id="quickImpact" class="tip" role="status"></p>
+  </details>
   <div class="fast-bottom">
     <button type="button" class="subtle" id="openFullEntry">核对技能、登记与技伤换算 ›</button>
     <button type="button" class="subtle" id="quickSheet" disabled>复制填写单</button>
@@ -979,6 +1016,14 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <div id="fastSummary">
       <strong id="fastState">已填 0 / 6 项</strong>
       <p class="tip" id="fastHint"></p>
+      <details id="quickProof" hidden>
+        <summary>六项速算与完整核对有多大差别？</summary>
+        <p class="tip">韩服 V45 同一批 511 人中，误差小于 1% 的人数随填写内容而变。</p>
+        <dl><div><dt>仅六项面板</dt><dd>4 人</dd></div><div><dt>再核对冷却、单列终伤、技能及登记</dt><dd>5 人</dd></div>
+        <div><dt>再补三项基础技伤与誓约点数</dt><dd>293 人</dd></div>
+        <div><dt>完整核对，含联动、条件和登记补级</dt><dd>508 人</dd></div></dl>
+        <p class="tip">以上各行逐步补充。国服暂无官方分数可验证，六项结果适合先看大致分数。</p>
+      </details>
     </div>
     <div class="checklist" id="nextSteps"><strong id="nextHeading"></strong><p class="tip" id="nextNote"></p></div>
     <div id="delta" hidden></div>
@@ -1047,11 +1092,11 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 <p class="tip" id="emblemReview"><b>同批回放 · 普通徽章</b>　给这 511 人补入徽章主属性合计、孔位和品级后，整数同分由 28 人增至 165 人，分差中位数由 262 分降至 1 分，P90 由 0.1688% 降至 0.0905%。最大误差仍为 0.8434%。这组结果用于比较填写方式。</p>
 <div id="proofJob" data-counts="{&quot;元素师&quot;:[8,8,1,0.3579,0.3579],&quot;元素爆破师&quot;:[10,10,1,0.0781,0.0798],&quot;冰结师&quot;:[9,9,2,0.4591,0.4591],&quot;决战者&quot;:[1,1,0],&quot;刃影&quot;:[10,10,0,0.1276,0.1877],&quot;剑影&quot;:[10,10,0,0.0495,0.3735],&quot;剑魂&quot;:[10,10,0,0.1189,0.1686],&quot;召唤师&quot;:[10,10,1,0.0775,0.0873],&quot;合金战士&quot;:[9,9,0,0.4412,0.4412],&quot;圣骑士(男·审判)&quot;:[1,1,1],&quot;奇美拉&quot;:[10,10,0,0.0497,0.0498],&quot;契魔者&quot;:[10,10,0,0.3586,0.4254],&quot;妖护使&quot;:[7,7,0,0.1058,0.1058],&quot;帕拉丁&quot;:[10,10,0,0.0906,0.381],&quot;弹药专家(女)&quot;:[10,10,0,0.2137,0.2231],&quot;弹药专家(男)&quot;:[10,10,1,0.0907,0.1038],&quot;影舞者&quot;:[10,10,0,0.1111,0.36],&quot;征战者&quot;:[1,1,0],&quot;忍者&quot;:[9,9,0,0.3583,0.3583],&quot;惩戒者&quot;:[1,1,0],&quot;战斗法师&quot;:[8,8,0,0.0825,0.0825],&quot;战线佣兵&quot;:[1,1,0],&quot;散打(女)&quot;:[10,10,1,0.0494,0.0505],&quot;散打(男)&quot;:[7,7,0,0.3912,0.3912],&quot;旅人&quot;:[7,7,1,0.3918,0.3918],&quot;暗刃&quot;:[1,1,0],&quot;暗星&quot;:[6,6,0,0.0492,0.0492],&quot;暗枪士&quot;:[1,1,0],&quot;暗殿骑士&quot;:[10,10,0,0.0492,0.0496],&quot;机械师(女)&quot;:[8,8,0,0.1152,0.1152],&quot;机械师(男)&quot;:[10,10,2,0.0993,0.1189],&quot;枪炮师(女)&quot;:[10,10,0,0.0741,0.1113],&quot;枪炮师(男)&quot;:[9,9,0,0.0906,0.0906],&quot;柔道家(女)&quot;:[10,9,0,0.1111,2.1046],&quot;柔道家(男)&quot;:[7,7,1,0.0824,0.0824],&quot;次元行者&quot;:[6,6,0,0.1244,0.1244],&quot;正义审判者&quot;:[7,7,1,0.4212,0.4212],&quot;气功师(女)&quot;:[10,10,0,0.0995,0.4848],&quot;气功师(男)&quot;:[9,8,3,1.0097,1.0097],&quot;流浪武士&quot;:[9,9,1,0.0904,0.0904],&quot;混沌魔灵&quot;:[9,9,1,0.1055,0.1055],&quot;源能专家&quot;:[1,1,0],&quot;漫游枪手(女)&quot;:[10,10,0,0.0944,0.2178],&quot;漫游枪手(男)&quot;:[9,9,0,0.0497,0.0497],&quot;特工&quot;:[1,1,0],&quot;狂战士&quot;:[9,9,1,0.2495,0.2495],&quot;狩猎者&quot;:[1,1,0],&quot;猎人&quot;:[7,7,1,0.1319,0.1319],&quot;破浪者&quot;:[5,5,1,0.0496,0.0496],&quot;精灵骑士&quot;:[8,8,0,0.3633,0.3633],&quot;缔造者&quot;:[7,7,0,0.1662,0.1662],&quot;蓝拳使者(女)&quot;:[9,9,0,0.4085,0.4085],&quot;蓝拳使者(男)&quot;:[10,10,0,0.0661,0.1937],&quot;血法师&quot;:[6,6,1,0.0967,0.0967],&quot;街霸(女)&quot;:[8,8,1,0.1968,0.1968],&quot;街霸(男)&quot;:[9,9,0,0.8434,0.8434],&quot;逐风者&quot;:[10,10,0,0.3589,0.3599],&quot;阿修罗&quot;:[9,9,1,0.0975,0.0975],&quot;除恶者&quot;:[8,8,2,0.4086,0.4086],&quot;驭剑士&quot;:[10,10,0,0.0865,0.3912],&quot;驱魔师(女)&quot;:[9,9,1,0.1573,0.1573],&quot;驱魔师(男)&quot;:[8,8,0,0.4209,0.4209],&quot;鬼泣&quot;:[10,10,1,0.0499,0.0906],&quot;魔道学者&quot;:[9,9,0,0.0496,0.0496],&quot;黑夜术士&quot;:[8,8,0,0.1678,0.1678],&quot;黑暗武士&quot;:[9,9,0,0.1929,0.1929],&quot;龙骑士&quot;:[10,9,0,0.1646,1.6139]}"><strong id="proofJobName"></strong><span id="proofJobValue"></span><small id="proofJobNote"></small></div>
 <div class="proofBars"><h3>同一批角色，不同填写方式的达标率</h3>
-<div class="proofLine"><span>六项面板，其余按参考值</span><div class="proofRail" aria-hidden="true"><i style="width:0.78278%"></i></div><span>4 / 511 人 <b>0.78%</b></span></div>
-<div class="proofLine"><span>补冷却、单列终伤、技能和登记</span><div class="proofRail" aria-hidden="true"><i style="width:0.97847%"></i></div><span>5 / 511 人 <b>0.98%</b></span></div>
-<div class="proofLine"><span>再补三条基础技伤与誓约点数</span><div class="proofRail" aria-hidden="true"><i style="width:57.33855%"></i></div><span>293 / 511 人 <b>57.34%</b></span></div>
-<div class="proofLine"><span>补联动与条件词条，登记按显示等级</span><div class="proofRail" aria-hidden="true"><i style="width:98.63014%"></i></div><span>504 / 511 人 <b>98.63%</b></span></div>
-<div class="proofLine"><span>完整核对，含必要的登记补级</span><div class="proofRail" aria-hidden="true"><i style="width:99.41292%"></i></div><span>508 / 511 人 <b>99.41%</b></span></div>
+<div class="proofLine"><span>六项面板，其余按参考值</span><div class="proofRail" aria-hidden="true"><i class="proof-w0-78278"></i></div><span>4 / 511 人 <b>0.78%</b></span></div>
+<div class="proofLine"><span>补冷却、单列终伤、技能和登记</span><div class="proofRail" aria-hidden="true"><i class="proof-w0-97847"></i></div><span>5 / 511 人 <b>0.98%</b></span></div>
+<div class="proofLine"><span>再补三条基础技伤与誓约点数</span><div class="proofRail" aria-hidden="true"><i class="proof-w57-33855"></i></div><span>293 / 511 人 <b>57.34%</b></span></div>
+<div class="proofLine"><span>补联动与条件词条，登记按显示等级</span><div class="proofRail" aria-hidden="true"><i class="proof-w98-63014"></i></div><span>504 / 511 人 <b>98.63%</b></span></div>
+<div class="proofLine"><span>完整核对，含必要的登记补级</span><div class="proofRail" aria-hidden="true"><i class="proof-w99-41292"></i></div><span>508 / 511 人 <b>99.41%</b></span></div>
 </div>
 <p class="tip">强化与增幅合计这一步，400 人无需填写，100 人可直接点选档位，11 人需要实际合计，可用混搭工具按两组等级自动相加。</p>
 <details class="proofDetails"><summary>查看分段、模型对照和统计方法</summary>
@@ -1503,6 +1548,19 @@ const PanelMath = (() => {
       throw Error(label+"应为 "+lo+"–"+hi+(integer?" 之间的整数":" 之间的数值"));
     return n;
   }
+  const baseSpecs={
+    stat:["主属性",1,99999,true],attack:["攻击力",1,99999,true],
+    element:["最高属强",0,3000,true],inc:["攻击强化",1,500000,false,true],
+    amp:["攻击强化增幅",0,1000,false,true],damage:["技能伤害",1,1e13,false,true]
+  };
+  function baseNumber(k,fields,substitute=false) {
+    const [label,lo,hi,int,pct]=baseSpecs[k];
+    const name=k==="stat"?names[fields.type.slice(0,3)]:
+      k==="attack"?names[substitute?"I":fields.type.at(-1)]:
+      k==="damage"&&fields.region==="kr"?"最终伤害增加":label;
+    try{return number(fields[k],name,lo,hi,int,pct);}
+    catch(error){error.field=k;throw error;}
+  }
   function readFrom(fields) {
     const p=Jobs[fields.job];
     if (!p || !p.types.includes(fields.type)) throw Error("请核对职业和输出类型");
@@ -1516,12 +1574,7 @@ const PanelMath = (() => {
     const values={
       kr,substitute,
       job:fields.job,type:fields.type,
-      stat:val("stat",names[fields.type.slice(0,3)],1,99999,true),
-      attack:val("attack",names[substitute?"I":fields.type.at(-1)],1,99999,true),
-      element:val("element","最高属强",0,3000,true),
-      inc:val("inc","攻击强化",1,500000,false,true),
-      amp:val("amp","攻击强化增幅",0,1000,false,true),
-      damage:val("damage","技能伤害",1,1e13,false,true),
+      ...Object.fromEntries(Object.keys(baseSpecs).map(k=>[k,baseNumber(k,fields,substitute)])),
       reduction:optional("reduction","减少冷却时间",0,100,false,true),
       cdChoice:optional("cdChoice","真谛冷却档数",0,4,true),
       extra:optional("extra","进图额外属强",0,2000,true)??130,
@@ -1617,6 +1670,33 @@ const PanelMath = (() => {
       choices:values,
       cases:multi?[values[0],values.at(-1)]:[values[0]]};
   }
+  // Only the public view is reflected in the link. Player values stay in memory.
+  function viewQuery(entry,region) {
+    const query=new URLSearchParams();
+    if(region==="kr")query.set("region","kr");
+    if(region==="kr"?entry==="simple":entry==="full")query.set("input",entry);
+    if(entry==="gear"&&region!=="kr")query.set("input","gear");
+    return query.size?"?"+query.toString():"";
+  }
+  function initialSkills(job,type,region='cn'){
+    const p=Jobs[job], rows=Object.entries(p.atk).filter(([,r])=>r.options.some(o=>o[type.at(-1)]));
+    const levels=Object.fromEntries(Object.entries(p.skills).map(([n,[v]])=>[n,v]));
+    const branches=rows.filter(([,r])=>r.branch);
+    const mastery=branches.find(([,r])=>r.default)?.[0]||branches[0]?.[0]||"";
+    for(const [n,r] of rows)levels[n]=r.default||(r.branch?(p.always?26:23):0);
+    const ref=p.skills[p.focus][0];
+    // These are editable reference levels. Keep known attack-skill defaults
+    // for jobs with separate direct and late skill increases.
+    const split=levels[p.focus]===ref+2||job==="驱魔师(男)";
+    levels[p.focus]=Math.min(p.skills[p.focus][1],ref+(split?2:3));
+    if(split)levels[p.high]++;
+    if(region==="kr"){
+      for(const [skill,v] of Object.entries({"孤勇之志":11,"鲜血之忆":26,"幻想之境":11,"次元融合":19})){
+        if(Object.hasOwn(levels,skill))levels[skill]=v;
+      }
+    }
+    return {levels,focus:[p.focus],mastery,variant:0};
+  }
   function skillCredit(p,s) {
     // CN reference levels are estimates. They cannot identify the provenance of +1.
     const high=p.high,last=p.last;
@@ -1701,13 +1781,133 @@ const PanelMath = (() => {
     const baseScore=unit*product(panel)*norm.value*cool.factor;
     const beforeReg=baseScore*skill.multiplier*skill.late;
     const raw=beforeReg*reg.value,score=round(raw);
-    if(!Number.isSafeInteger(score)||score<=0||atk<=0||net<=0||stat.value<=natural)
+    if(net<=0||stat.value<=natural) {
+      const error=Error("请填写站街"+names[v.type.slice(0,3)]+"总值，需高于职业基础值 "+natural);
+      error.field="stat";throw error;
+    }
+    if(!Number.isSafeInteger(score)||score<=0||atk<=0)
       throw Error("请核对站街主属性、攻击力和百分数单位");
     return {score,raw,stat,net,atk,approx,factor,method,parts,skill,reg,cool,panel,natural,normalized,uniform,dress,outfit,estimate,unit,norm,growth,
       low:round(baseScore*skill.low*reg.low),high:round(baseScore*skill.high*reg.high)};
   }
-  return {UNIT,SCALE,names,number,readFrom,cooldown,thresholds,registration,skillCredit,passiveRate,restoreStat,compute,
+  return {UNIT,SCALE,names,number,initialSkills,viewQuery,baseNumber,readFrom,cooldown,thresholds,registration,skillCredit,passiveRate,restoreStat,compute,
     krAttack,krCap,lines,krSkill,krRegistration,rareSkills,krEmblem,krFull,krSocketNames,krDress};
+})();
+// Shared strict text importer. Consume the entire block before changing any
+// control. Labels match the active mode. Numbers alone retain their order.
+const PanelPaste=(()=>{
+  const labelled=text=>/[A-Za-z\u3400-\u9fff가-힣]/.test(text);
+  const tidy=text=>text.normalize("NFKC").trim().replace(/\s+%/g,"%");
+  const separators=/[\s;、|,/]+/y;
+  const part=/([A-Za-z\u3400-\u9fff가-힣][ A-Za-z\u3400-\u9fff가-힣\t]*)\s*[:=]?\s*\+?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?|\.\d+%?)/y;
+  function named(text,aliases){
+    const keys=new Map();
+    for(const [key,list] of Object.entries(aliases)){
+      for(const name of list)keys.set(name.toUpperCase().replace(/\s/g,""),key);
+    }
+    const found=new Map();
+    let start=0;
+    while(start<text.length){
+      separators.lastIndex=start;
+      if(separators.test(text))start=separators.lastIndex;
+      if(start===text.length)break;
+      part.lastIndex=start;
+      const match=part.exec(text);
+      if(!match)throw Error("请只粘贴属性名称和数值，核对分隔符与千位逗号");
+      const label=match[1].replace(/\s/g,"").toUpperCase();
+      const key=keys.get(label);
+      if(!key)throw Error("无法识别「"+label.slice(0,15)+"」，请核对区服和属性名");
+      if(found.has(key))throw Error("重复填写了「"+label.slice(0,15)+"」，请只保留一项");
+      found.set(key,match[2]);
+      start=part.lastIndex;
+    }
+    return found;
+  }
+  const take=(found,labels)=>labels.map(label=>{
+    if(!found.has(label))throw Error("还缺「"+label+"」，请核对转职与属性名");
+    return found.get(label);
+  });
+  function ordered(s,n,extra=false){
+    const parts=s.split(/[\s;、|]+/).filter(Boolean);
+    const fits=x=>x.length===n||extra&&x.length===n+1;
+    if(fits(parts))return parts.map(v=>v.replace(/,$/,""));
+    const csv=s.split(/\s*,\s*/);
+    return fits(csv)?csv:parts;
+  }
+  const elements=["火","冰","光","暗"];
+  const krElements=["화","수","명","암"];
+  const unformat=x=>Number(x.replaceAll(",",""));
+  function dealer(text,labels,kr){
+    if(text.length>4096)throw Error("内容过长，请只粘贴面板属性");
+    let s=tidy(text);
+    if(!labelled(s))return ordered(s,6,true);
+    s=s.replace(/(?:^|\s)(?:攻击属性|装备攻击信息|공격\s*정보)\s*[:=]?\s*/g," ")
+      .replace(/([火冰光暗])\s*\(\s*([\d,]+)\s*\)/g,"$1属性强化 $2");
+    const aliases={
+      "力量":["力量"],"智力":["智力"],
+      "物理攻击力":["物理攻击力","物理攻击","物攻"],
+      "魔法攻击力":["魔法攻击力","魔法攻击","魔攻"],
+      "独立攻击力":["独立攻击力","独立攻击","独立"],
+      "最高属强":["最高属强","最高属性强化","属强"],
+      "攻击强化":["攻击强化"],"攻击强化增幅":["攻击强化增幅"],
+      [labels[5]]:[labels[5]],"减少冷却时间":["减少冷却时间","冷却时间减少"],
+      "最终冷却":["最终冷却时间减少率"],"冷却恢复":["冷却时间恢复速度"]
+    };
+    aliases[labels[0]].push("站街"+labels[0],"主属性","站街主属性");
+    for(const [i,name] of elements.entries()){
+      aliases[name]=[name+"属性强化",name+"属强",name+"强"];
+      aliases[name+"伤"]=[name+"属性伤害"];
+      if(kr)aliases[name].push(krElements[i]+"속성강화");
+    }
+    if(kr){
+      const korean={"力量":"힘","智力":"지능","物理攻击力":"물리공격","魔法攻击力":"마법공격",
+        "独立攻击力":"독립공격","攻击强化":"공격력증가","攻击强化增幅":"공격력증폭",
+        "最终伤害增加":"최종데미지증가","减少冷却时间":"쿨타임감소","最终冷却":"최종쿨타임감소율"};
+      for(const [key,label] of Object.entries(korean)){
+        aliases[key].push(label);
+        if(label.endsWith("공격"))aliases[key].push(label+"력");
+      }
+    }
+    const found=named(s,aliases);
+    const four=elements.filter(x=>found.has(x));
+    if(four.length){
+      if(four.length!==4)throw Error("四属不全，请补齐火、冰、光、暗或只填最高属强");
+      const values=four.map(k=>unformat(found.get(k)));
+      if(!values.every(v=>Number.isInteger(v)&&v>=0&&v<=3000))throw Error("四属强化请填 0–3000 的整数");
+      const high=Math.max(...values);
+      if(found.has("最高属强")&&unformat(found.get("最高属强"))!==high)
+        throw Error("最高属强与四属读数不一致");
+      found.set("最高属强",String(high));
+    }
+    // Final cooldown and cooldown recovery can include other effects. Never
+    // substitute them for the requested reduction.
+    const cols=labels.slice(0,found.has(labels[6])?7:6);
+    return take(found,cols);
+  }
+  function ordinary(text){
+    return text.replace(/([\d,]+)\s*\(\s*([\d,]+)\s*\)/g,(_,base,preferred)=>{
+      const reading=/^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
+      if(!reading.test(base)||!reading.test(preferred)||
+        Math.abs(unformat(base)*1.15-unformat(preferred))>1.01)
+        throw Error("括号内数值与偏爱加成不符，请只粘贴括号外的普通队员数值");
+      return base;
+    });
+  }
+  function support(text,town,doll,axis){
+    const s=tidy(text);
+    const source=doll&&!town?ordinary(s):s;
+    if(!labelled(source))return ordered(source,3);
+    const aliases=town?{
+      "站街主属性":["主属性","站街主属性","站街"+axis,axis],
+      "增益量":["增益量","站街增益量"],"增益量增幅":["增幅","增益量增幅","站街增益量增幅"]
+    }:{
+      "主BUFF力智":["主BUFF力智","BUFF力智","主BUFF力量","主BUFF智力","力智"],
+      "主BUFF三攻":["主BUFF三攻","BUFF三攻","三攻","主BUFF攻击力"],
+      "三觉力智":["三觉力智","三觉力量","三觉智力","三觉","三觉增加力智"]
+    };
+    return take(named(source,aliases),Object.keys(aliases));
+  }
+  return {dealer,support,ordinary,labelled};
 })();
 (()=>{
   const M=PanelMath, $=id=>document.getElementById(id);
@@ -1718,13 +1918,16 @@ const PanelMath = (() => {
   const values=()=>Object.fromEntries(names.map(k=>[k,f(k).value]));
   const mobile=document.querySelector(".mobileScore");
   const entryArgs=new URLSearchParams(location.search);
-  let simple=entryArgs.get("input")!=="full"&&entryArgs.get("region")!=="kr";
+  let simple=entryArgs.get("input")==="simple"||(entryArgs.get("input")!=="full"&&entryArgs.get("region")!=="kr");
+  const routeChanged=()=>$("dealerView").dispatchEvent(new Event("entrychange"));
+  const currentLink=()=>url?url+M.viewQuery($("dealerView").dataset.entry,f("region").value):"";
   function entryMode(fast,refresh=true){
     simple=fast;
+    syncQuickFields();
     $("dealerView").dataset.entry=fast?"simple":"full";
     $("fastEntry").setAttribute("aria-pressed",String(fast));
     $("fullEntry").setAttribute("aria-pressed",String(!fast));
-    if(refresh)update();
+    if(refresh){update();routeChanged();}
   }
   $("fastEntry").onclick=()=>entryMode(true);
   $("fullEntry").onclick=$("openFullEntry").onclick=()=>entryMode(false);
@@ -1865,27 +2068,10 @@ const PanelMath = (() => {
   }
   const typeText={strI:"力量 · 固伤",intI:"智力 · 固伤",strP:"力量 · 物理",intM:"智力 · 魔法"};
   const jobNames=Object.keys(Jobs).sort((a,b)=>a.localeCompare(b,"zh-CN"));
-  let s,pinned=null,latest=null,rows=[],variantPicker;
+  let s,pinned=null,latest=null,rows=[],variantPicker,undoClear=null;
   function vectors(r){return r.options.map(o=>o[axis()]).filter(Boolean);}
   function attacks(){return Object.entries(profile().atk).filter(([,r])=>vectors(r).length);}
-  function initialSkills(){
-    const p=profile(), levels=Object.fromEntries(Object.entries(p.skills).map(([n,[v]])=>[n,v]));
-    const branches=attacks().filter(([,r])=>r.branch);
-    const mastery=branches.find(([,r])=>r.default)?.[0]||branches[0]?.[0]||"";
-    for(const [n,r] of attacks())levels[n]=r.default||(r.branch?(p.always?26:23):0);
-    const ref=p.skills[p.focus][0];
-    // These are editable reference levels. Keep known attack-skill defaults
-    // for jobs with separate direct and late skill increases.
-    const split=levels[p.focus]===ref+2||f("job").value==="驱魔师(男)";
-    levels[p.focus]=Math.min(p.skills[p.focus][1],ref+(split?2:3));
-    if(split)levels[p.high]++;
-    if(f("region")?.value==="kr"){
-      for(const [skill,v] of Object.entries({"孤勇之志":11,"鲜血之忆":26,"幻想之境":11,"次元融合":19})){
-        if(Object.hasOwn(levels,skill))levels[skill]=v;
-      }
-    }
-    return {levels,focus:[p.focus],mastery,variant:0};
-  }
+  function initialSkills(){return M.initialSkills(f("job").value,f("type").value,f("region").value);}
   function addRow(parent,title,label,control=false){
     const row=element("label","skillRow"+(control?" controlRow":""));
     const caption=element("span","caption",title);
@@ -1986,7 +2172,7 @@ const PanelMath = (() => {
     show("advancedNote",$("passiveField").hidden?"只填进图后额外增加的属强。+130 为参考值。":"进图额外属强默认 +130。总增幅只覆盖三攻还原，已核对等级可留空。");
     show("levelHelp",korean()?"官网「스킬」显示学习等级，不含装备加级。最终等级要计入生效加级，额外等级栏只填增加的部分。":"按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。");
     show("atkLabel",attackName());
-    show("pasteHelp",panelLabels().slice(0,6).join(" → ")+"。可在末尾加第七项「减少冷却时间」。带名称的数值可打乱顺序，保留千位逗号和百分号即可。");
+    show("pasteHelp",panelLabels().slice(0,6).join(" → ")+"。可在末尾加第七项「减少冷却时间」。带属性名可以乱序，四属齐全时自动取最高。");
     if(korean()){
       const label=M.rareSkills[f("job").value];
       show("lateLabel",p.last+" · 95 级被动");
@@ -2498,6 +2684,7 @@ const PanelMath = (() => {
     if(!sameJob)pinned=null;
     f("region").value=raw.region;
     resetJob(raw.job,raw.type);
+    routeChanged();
     for(const [k,v] of Object.entries(raw))if(k!=="regChoice")f(k).value=String(v);
     restoreEmblems();
     openWeapon=!empty("releaseFD")||!empty("tuneLine");openSeries=!empty("match");
@@ -2528,24 +2715,43 @@ const PanelMath = (() => {
     return [M.names[f("type").value.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",korean()?"最终伤害增加":"技能伤害","减少冷却时间"];
   }
   function pastedNumbers(text){
-    const s=text.normalize("NFKC").trim().replace(/\s+%/g,"%");
-    // Only accept named attributes for the selected class. Do not silently
-    // reorder a partial panel, guess a stat or mix two characters.
-    if(/[\u3400-\u9fff]/.test(s)){
-      const labels=panelLabels(), vals=[];
-      const remain=s.replace(/([\u3400-\u9fff]+)\s*[:=]?\s*(\+?[\d,.]+%?)/g,(pair,name,value)=>{
-        const index=labels.indexOf(name);
-        if(index<0||vals[index]!=null)return pair;
-        vals[index]=value.replace(/^\+/,"");
-        return "";
-      });
-      if(/[^\s;、|]/.test(remain)||keys.some((_,i)=>!vals[i]))throw Error("请核对六个属性名，避免漏项或重复粘贴");
-      return vals;
+    return PanelPaste.dealer(text,panelLabels(),korean());
+  }
+  // The same input elements are mounted in either view. Their values,
+  // keyboard handlers and validation therefore cannot diverge.
+  const quickKeys=["baseFD","setFD","oathFD","points"];
+  const quickNodes=[...quickKeys.map(k=>f(k).closest("label")),$("pairPresets")].map(node=>{
+    const slot=document.createComment("return "+(node.id||node.querySelector("input").name));
+    node.before(slot);
+    return {node,slot};
+  });
+  function syncQuickFields(){
+    const active=simple&&$("quickTune").open;
+    for(const {node,slot} of quickNodes){
+      const target=node.id==="pairPresets"?$("quickPresets"):$("quickFields");
+      if(active&&node.parentElement!==target)target.append(node);
+      if(!active&&node.parentElement===target)slot.after(node);
     }
-    const parts=s.split(/[\s;、|]+/).filter(Boolean);
-    if(parts.length===6||parts.length===7)return parts.map(v=>v.replace(/,$/,""));
-    const csv=s.split(/\s*,\s*/);
-    return csv.length===6||csv.length===7?csv:parts;
+  }
+  $("quickTune").addEventListener("toggle",()=>{syncQuickFields();quickHelp();});
+  function quickHelp(){
+    const count=quickKeys.filter(k=>!empty(k)).length;
+    const bad=quickKeys.find(k=>f(k).getAttribute("aria-invalid")==="true");
+    show("quickCount",bad?"请核对":count?"已填 "+count+" / 4":"可选");
+    $("quickCount").classList.toggle("error",!!bad);
+    const box=$("quickImpact");
+    box.classList.remove("error");
+    box.textContent="";
+    if(!$("quickTune").open||!simple)return;
+    if(bad){box.classList.add("error");box.textContent=$("status").textContent;return;}
+    if(!latest||!count)return;
+    const {v,r}=latest;
+    try{
+      const ref=M.compute({...v,conversion:{}},s);
+      const diff=r.score-ref.score;
+      box.textContent="对比技伤换算全部按参考值，当前 "+(diff===0?"分数不变":sign(diff,0)+" 分（"+sign((r.raw/ref.raw-1)*100,3)+"%）")+"。";
+      box.textContent+="这是同一面板下的估算差额。实际换装时请同步更新总技伤。";
+    }catch{box.textContent="可在完整核对中检查其他关联条件。";}
   }
   function setupShortcuts(){
     for(const [s,o] of [[532.7,471.7],[418.9,502.9],[594.1,500],[437.2,332.9]]){
@@ -2596,9 +2802,9 @@ const PanelMath = (() => {
       }catch(err){note.textContent=err.message+"。原输入已保留。";}
     };
     $("pasteValues").addEventListener("input",()=>show("pasteStatus",""));
-    f("stat").addEventListener("paste",e=>{
+    for(const key of keys)f(key).addEventListener("paste",e=>{
       const str=e.clipboardData?.getData("text/plain")?.trim();
-      if(!str||!(str.startsWith("DNF")||str.split(/[\s、;；|]+/).length>=5||str.split(/[,，]/).length>=6))return;
+      if(!str||!(str.startsWith("DNF")||PanelPaste.labelled(str)&&/\d/.test(str)||str.split(/[\s、;；|]+/).length>=5||str.split(/[,，]/).length>=6))return;
       e.preventDefault();
       if(str.length>4096){$("pasteBox").open=true;show("pasteStatus","内容过长，请只粘贴六项属性或填写单。");return;}
       $("pasteValues").value=str;
@@ -2611,6 +2817,7 @@ const PanelMath = (() => {
       f(k).addEventListener("keydown",e=>{
         if(e.key!=="Enter"||e.isComposing)return;
         e.preventDefault();
+        if(f(k).hasAttribute("aria-invalid")){f(k).select();return;}
         if(index<keys.length-1){const n=f(keys[index+1]);n.focus();n.select();}else f(k).blur();
       });
     }
@@ -3018,17 +3225,43 @@ const PanelMath = (() => {
     }
     copy($("copyGuide"),list.join("\n"));
   };
+  const fieldHelp={};
+  for(const k of keys){
+    const note=element("small","inputIssue");
+    note.id="issue-"+k;
+    note.hidden=true;
+    f(k).closest("label").append(note);
+    f(k).setAttribute("aria-describedby",note.id);
+    fieldHelp[k]=note;
+  }
+  function invalidField(key,err){
+    if(!key||!f(key))return;
+    f(key).setAttribute("aria-invalid","true");
+    const note=fieldHelp[key];
+    if(note){note.hidden=false;note.textContent=err.message;}
+  }
   function update(){
     latest=null;
     refreshSkills();buffHelp();
     const raw=values(), p=profile(), missing=keys.filter(k=>!raw[k].trim());
     for(const box of form.querySelectorAll(".percent"))box.classList.toggle("withUnit",/[%％]\s*$/.test(box.firstElementChild.value));
     for(const invalid of form.querySelectorAll("[aria-invalid]"))invalid.removeAttribute("aria-invalid");
+    if(undoClear&&undoClear.blank!==JSON.stringify([raw,s]))undoClear=null;
+    show("clearPanel",undoClear?"撤销清空":"清空本次填写");
     $("buffNote").classList.remove("error");
     show("resultJob",raw.job);
     $("math").replaceChildren();show("fullExpression","");$("manualCopy").hidden=true;$("copyArea").value="";
     let status="",note="",error=false,issue=null;
-    if(missing.length){
+    for(const k of keys){
+      const help=fieldHelp[k];
+      if(!help.hidden){help.hidden=true;help.textContent="";}
+      if(!raw[k].trim())continue;
+      try{M.baseNumber(k,raw,simplified());}
+      catch(e){invalidField(k,e);issue??=e;}
+    }
+    if(issue){
+      error=true;status=issue.message;
+    }else if(missing.length){
       status="还需填写 "+missing.length+" 项城镇面板";
       note=p.buff+" "+raw.level+" 级。请按技能栏核对参考等级。";
     }else{
@@ -3059,7 +3292,7 @@ const PanelMath = (() => {
         latest={v,r};
       }catch(err){
         error=true;issue=err;status=err.message;
-        if(err.field)f(err.field).setAttribute("aria-invalid","true");
+        invalidField(err.field,err);
         if(err.field==="effect")$("buffNote").classList.add("error");
       }
     }
@@ -3078,19 +3311,24 @@ const PanelMath = (() => {
     $("pin").disabled=$("copy").disabled=$("copyInputs").disabled=!r;
     $("quickSheet").disabled=!r;
     if(simple){
-      const count=keys.length-missing.length;
+      const count=keys.filter(k=>raw[k].trim()&&!f(k).hasAttribute("aria-invalid")).length;
       $("progress").firstElementChild.style.width=(100*count/keys.length)+"%";
       const next=missing[0],labels={stat:M.names[raw.type.slice(0,3)],attack:attackName(),element:"最高属强",inc:"攻击强化",amp:"攻击强化增幅",damage:korean()?"最终伤害增加":"技能伤害"};
       const pending=next?"下一项填写"+labels[next]+"。也可在第一个框粘贴六项数值。":"请选择「完整核对」检查提示中的参数。";
-      const state=!r?(next?"已填 "+count+" / 6 项":"请核对数值"):r.norm.defaults.length?"当前为粗估分":"沿用已填换算参数";
+      const state=!r?(error?"请核对数值":next?"已填 "+count+" / 6 项":"请核对数值"):r.norm.defaults.length?"当前为粗估分":"沿用已填换算参数";
       show("fastState",state);
-      show("fastHint",!r?pending:r.norm.defaults.length?"部分装备效果已按参考值折算。比较两套配装前，请先完整核对。":"已保留完整核对中的输入。改动配装后请一起更新。");
+      const needBase=quickKeys.filter(k=>empty(k)).length;
+      const hint=needBase?"先补武器、套装和誓约的基础技伤与生效点数，再核对联动、技能和登记。":
+        r?.norm.defaults.length?"已填四项基础信息。比较配装前，请继续核对联动、条件词条和登记。":"已保留换算参数。改动配装后请一起更新。";
+      show("fastHint",!r?(error?status:pending):hint);
+      $("quickProof").hidden=!r;
+      quickHelp();
       mobile.dataset.label=r?$("scoreLabel").textContent:"城镇面板";
     }
     if(!r)$("math").append(element("p","tip",status));
     compare(r);
     mobile.classList.toggle("error",error);mobile.classList.toggle("noValue",!r);
-    const small=element("b","",r?fmt(r.score):status);
+    const small=element("b","",r?fmt(r.score):simple&&!error?"还需 "+missing.length+" 项":status);
     if(r&&pinned)small.append(element("small",r.raw<pinned.raw?"negative":"positive"," "+sign((r.raw/pinned.raw-1)*100,2)+"%"));
     mobile.replaceChildren(element("span","",mobile.dataset.label),small);
   }
@@ -3175,10 +3413,32 @@ const PanelMath = (() => {
   $("enterReading").onclick=()=>{
     directCD=false;f("cdChoice").value="";update();f("reduction").focus({preventScroll:true});
   };
+  function restoreInputs(snapshot){
+    resetJob(snapshot.fields.job,snapshot.fields.type);
+    for(const [k,v] of Object.entries(snapshot.fields))f(k).value=v;
+    restoreEmblems();
+    openWeapon=snapshot.openWeapon??(!empty("releaseFD")||!empty("tuneLine"));
+    openSeries=snapshot.openSeries??!empty("match");
+    directCD=snapshot.directCD??(empty("reduction")&&!empty("cdChoice"));
+    buffHelp();
+    f("regChoice").value=snapshot.fields.regChoice;
+    s=JSON.parse(JSON.stringify(snapshot.s));renderSkills();update();
+  }
   $("clearPanel").onclick=()=>{
+    if(undoClear){
+      const state=undoClear;undoClear=null;pinned=state.pinned;
+      restoreInputs(state);return;
+    }
+    const saved={fields:values(),s:JSON.parse(JSON.stringify(s)),pinned,openWeapon,openSeries,directCD};
     pinned=null;
+    $("pasteValues").value="";show("pasteStatus","");
     resetJob(f("job").value,f("type").value);
     update();
+    const blank=JSON.stringify([values(),s]);
+    if(saved.pinned||blank!==JSON.stringify([saved.fields,saved.s])){
+      undoClear={...saved,blank};
+      show("clearPanel","撤销清空");
+    }
   };
   $("clearTune").onclick=()=>{
     clearSumTool();
@@ -3199,14 +3459,7 @@ const PanelMath = (() => {
   $("unpin").onclick=()=>{pinned=null;update();};
   $("restore").onclick=()=>{
     if(!pinned)return;
-    resetJob(pinned.fields.job,pinned.fields.type);
-    for(const [k,v] of Object.entries(pinned.fields))f(k).value=v;
-    restoreEmblems();
-    openWeapon=!empty("releaseFD")||!empty("tuneLine");openSeries=!empty("match");
-    directCD=empty("reduction")&&!empty("cdChoice");
-    buffHelp();
-    f("regChoice").value=pinned.fields.regChoice;
-    s=JSON.parse(JSON.stringify(pinned.s));renderSkills();update();
+    restoreInputs(pinned);
   };
   const url=location.protocol==="https:"||location.protocol==="http:"?location.origin+location.pathname:"";
   $("share").hidden=!url;
@@ -3222,7 +3475,7 @@ const PanelMath = (() => {
     }
   }
   $("closeCopy").onclick=()=>{$("manualCopy").hidden=true;$("copyArea").value="";};
-  $("share").onclick=()=>copy($("share"),url+(korean()?"?region=kr":""));
+  $("share").onclick=()=>copy($("share"),currentLink());
   $("copy").onclick=()=>{
     if(!latest)return;
     const {v,r}=latest;
@@ -3242,7 +3495,7 @@ const PanelMath = (() => {
       pinned?"与 "+fmt(pinned.score)+" 分对比　"+deltaText(r):"",
       "技伤换算 ×"+fmt(r.norm.value,9)+"（"+estimateLabel(r.norm)+"）",
       scaleText(r.norm),$("scaleHint").textContent,
-      (v.kr?"韩服对照估算":"国服面板参考分")+"，非官方分数。",url
+      (v.kr?"韩服对照估算":"国服面板参考分")+"，非官方分数。",currentLink()
     ].filter(Boolean);
     copy($("copy"),desc.join("\n"));
   };
@@ -3439,6 +3692,7 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
   const usingExample=()=>selectedKeys().some(k=>exampleKeys.has(k));
   const collect=()=>({region:spRegion.value,mode,example:usingExample(),exampleKeys:[...exampleKeys],fields:Object.fromEntries(storedKeys().map(k=>[k,$(k).value]))});
   function routeURL() {
+    if(!active&&dealerRegion)return PanelMath.viewQuery(by("dealerView").dataset.entry,dealerRegion.value);
     const search=new URLSearchParams();
     if(active) search.set("mode","support");
     if(active&&isTown()) search.set("input","town");
@@ -3466,6 +3720,7 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     if(!visitedSupport&&dealerRegion?.value==="kr"){spRegion.value="kr";syncJob();}
     showMode(true);
   });
+  by("dealerView").addEventListener("entrychange",()=>{if(!active)publishRoute();});
   if(dealerRegion)dealerRegion.addEventListener("change",()=>{if(!active)publishRoute();});
   function setMode(next){
     mode=next;
@@ -3478,7 +3733,7 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     savedClear=null;
     set("entryTitle",isTown()?"站街面板":"进图技能数值");
     set("intro",isTown()?"先填三项站街属性，再核对技能等级、登记和进图加成。":"选转职，抄下进图后的三个增益数值，即时估算辅助分。");
-    set("pasteOrder",isTown()?"按站街主属性、增益量、增幅的顺序填三项，或粘贴完整填写单。":"按主 BUFF 力智、主 BUFF 三攻、三觉力智的顺序填三项，或粘贴完整填写单。");
+    set("pasteOrder",isTown()?"依次粘贴站街主属性、增益量、增幅。带属性名可乱序，也可以粘贴完整填写单。":"依次粘贴主 BUFF 力智、主 BUFF 三攻、三觉力智。带属性名可乱序，也可以粘贴完整填写单。");
     mainKeys().forEach((k,i)=>$(k).enterKeyHint=i===2?"done":"next");
     syncJob();
   }
@@ -3514,12 +3769,22 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     }
     showProof();
   }
+  const fieldIssue=el("small","","sp-inputIssue");
+  fieldIssue.id="sp-inputIssue";
+  function flagField(k,msg){
+    const input=$(k);
+    input.setAttribute("aria-invalid","true");
+    input.setAttribute("aria-errormessage",fieldIssue.id);
+    const row=input.closest("label,.sp-row")||input.parentElement;
+    fieldIssue.textContent=msg;
+    row.append(fieldIssue);
+  }
   function values(){
     const fields={job:job(),kr:kr(),ampSource:$("ampSource").value,
       shiftMode:$("shiftMode").value==="value"&&filled("applicable")?"value":"delta"};
     for(const k of selectedKeys()){
       try{fields[k]=M.numeric(k,raw(k));}
-      catch(error){$(k).setAttribute("aria-invalid","true");throw error;}
+      catch(error){flagField(k,error.message);throw error;}
     }
     if(isTown()) levels.forEach((k,i)=>{fields[k]??=presets[spRegion.value][i];});
     return fields;
@@ -3548,7 +3813,10 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     $("amp").parentElement.classList.toggle("hasPercent",/[%％]$/.test(raw("amp")));
     let fail="",input,r=null;
     const todo=mainKeys().filter(k=>!filled(k));
-    for(const c of all("[data-sp][aria-invalid]")) c.removeAttribute("aria-invalid");
+    fieldIssue.remove();
+    for(const c of all("[data-sp][aria-invalid]")){
+      c.removeAttribute("aria-invalid");c.removeAttribute("aria-errormessage");
+    }
     try{input=values();if(!todo.length)r=isTown()?M.town(input):M.direct(input);}
     catch(e){fail=e.message;}
     latest=r;
@@ -3777,15 +4045,9 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     for(const k of inactive){d[k]=$(k).value;if(exampleKeys.has(k))s.exampleKeys.push(k);}
     return s;
   }
-  function ordinary(text){
-    if(!isDoll()||isTown())return text;
-    return text.replace(/([\d,]+)\s*\(\s*[\d,]+\s*\)/g,"$1");
-  }
   function parseThree(text){
-    const raw=ordinary(text.normalize("NFKC")).trim().replace(/[;；、|]+/g," ").replace(/\s+%/g,"%");
-    const chunks=raw.split(/[\s]+/g);
-    const vals=chunks.length===3?chunks.map(x=>x.replace(/,$/,"")):raw.split(/\s*,\s*/);
-    if(vals.length!==3)throw Error("请按顺序粘贴三个数，用空格或换行分隔。");
+    const vals=PanelPaste.support(text,isTown(),isDoll(),axis());
+    if(vals.length!==3)throw Error("请粘贴三项数值，用空格或换行分开。");
     return vals.map((v,i)=>String(M.numeric(mainKeys()[i],v)));
   }
   function applyBatch(text){
@@ -3854,18 +4116,25 @@ if(typeof module!=="undefined")module.exports=BuffPanelMath;
     input.addEventListener("keydown",e=>{
       if(e.key!=="Enter"||e.isComposing)return;
       e.preventDefault();
+      if(input.hasAttribute("aria-invalid")){input.select();return;}
       const i=mainKeys().indexOf(input.dataset.sp);
       if(i>=0&&i<2)first(mainKeys()[i+1]);else input.blur();
     });
     input.addEventListener("paste",e=>{
       const t=e.clipboardData?.getData("text/plain").trim();
       if(!t)return;
-      const before=t.normalize("NFKC"),clean=ordinary(before);
+      if(t.length>2048){e.preventDefault();set("feedback","粘贴内容过长。");return;}
+      const before=t.normalize("NFKC");
+      let clean=before;
+      if(isDoll()&&!isTown()&&!before.startsWith(sheetPrefix)){
+        try{clean=PanelPaste.ordinary(before);}
+        catch(e2){e.preventDefault();set("feedback",e2.message);return;}
+      }
       if(clean!==before&&["b","a"].includes(input.dataset.sp)&&/^[\d,]+$/.test(clean)){
         e.preventDefault();input.value=clean;input.dispatchEvent(new Event("input",{bubbles:true}));return;
       }
-      if(!(input.dataset.sp===mainKeys()[0]||t.startsWith(sheetPrefix)))return;
-      if(t.startsWith(sheetPrefix)||clean.split(/\s+/).length>=3||/[;；、|]/.test(t)||
+      if(!mainKeys().includes(input.dataset.sp)&&!t.startsWith(sheetPrefix))return;
+      if(t.startsWith(sheetPrefix)||PanelPaste.labelled(clean)&&/\d/.test(clean)||clean.split(/\s+/).length>=3||/[;；、|]/.test(t)||
          (clean.split(",").length===3&&!/^\d{1,3}(,\d{3}){2}$/.test(clean))){
         e.preventDefault();applyBatch(t);
       }
