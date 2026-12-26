@@ -549,6 +549,29 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   .traceSheet dl>div,#supportView .traceSheet dl>div{display:block}
   .traceSheet dd,#supportView .traceSheet dd{text-align:left;margin-top:3px}
 }
+
+/* Reuse the same input elements in quick and full check modes. */
+#dealerView[data-entry=full] #quickTiers{display:none}
+#quickTiers{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:80px}
+#quickTiers>summary{display:flex;gap:9px;align-items:center}
+#quickTiers>summary small{font:500 12px/1.5 system-ui;color:var(--muted)}
+#quickTiers>summary small.error,#quickPointGuide.error{color:var(--bad)}
+#quickTierBody>#links{border:0;padding:0;margin:10px 0 0}
+#quickTierBody>#links>h3{display:none}
+#quickWeapon,#quickSeries{margin-top:12px}
+#quickSeries:has(>#matchField[hidden]):has(>#specialGroup[hidden]){grid-template-columns:1fr}
+#quickPointGuide,#quickTiers .tip{font-size:12.5px;line-height:1.6}
+#quickFactorBody>#registrationFields{border:0;margin-top:8px;padding-top:4px}
+#quickFactorBody>#coolFromCard,#quickFactorBody>#coolChoice{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+
+#quickTune .autoRead{display:flex;grid-column:1/-1;flex-wrap:wrap;gap:2px 10px;align-items:center}
+#quickTune .autoRead button{margin-left:auto;min-height:36px;padding:6px 0}
+#quickTune .autoRead b{font-size:13px}
+#quickWeapon+#quickSeries{margin-top:0}
+#quickWeapon[hidden]+#quickSeries{margin-top:8px}
+#quickTune #quickSeries.grid{row-gap:5px}
+.pointsBox input::placeholder{font-size:12px}
+@media(pointer:coarse){#quickTune .autoRead button{min-height:42px}}
 .proofRail i.proof-w0-78278{width:0.78278%}
 .proofRail i.proof-w0-97847{width:0.97847%}
 .proofRail i.proof-w57-33855{width:57.33855%}
@@ -926,16 +949,23 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <div><p class="tip" id="countHelp">只数真谛中「减少 8% 冷却时间」的选择次数，每档折算 4%。不要计入其他冷却。</p><button id="enterReading" type="button" class="subtle" aria-controls="coolFromCard">改填面板冷却</button></div>
   </div>
   <details class="inlineBox" id="quickTune">
-    <summary><span>补基础技伤和誓约点数</span><small id="quickCount">可选</small></summary>
-    <p class="tip">优先核对套装、誓约和武器。只填基础百分数，不计庇护、结晶或记忆。换算时先扣除面板已含的对应倍率。</p>
+    <summary><span>核对三项基础技伤</span><small id="quickCount">可选</small></summary>
+    <p class="tip">只抄套装、誓约、武器的基础百分数。不要加庇护、结晶或记忆。</p>
     <div class="grid" id="quickFields"></div>
     <div id="quickPresets"></div>
+    <p class="tip" id="quickPointGuide"></p>
+    <div id="quickWeapon" hidden></div>
+    <div class="grid" id="quickSeries" hidden></div>
     <p id="quickImpact" class="tip" role="status"></p>
   </details>
   <details class="inlineBox" id="quickFactors" hidden>
     <summary><span id="factorTitle">核对冷却、条件和登记</span><small id="factorStatus">可选</small></summary>
     <div id="quickFactorBody"></div>
     <p class="tip" id="quickOther"></p>
+  </details>
+  <details class="inlineBox" id="quickTiers" hidden>
+    <summary><span>核对增幅联动</span><small id="tierStatus"></small></summary>
+    <div id="quickTierBody"></div>
   </details>
   <div class="fast-bottom">
     <button type="button" class="subtle" id="openFullEntry">核对技能、登记与技伤换算 ›</button>
@@ -1025,12 +1055,12 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
       <div class="grid">
         <label>套装基础技伤<span class="box percent"><input name="setFD" inputmode="decimal" maxlength="12" placeholder="参考 532.7"></span></label>
         <label>誓约套装技伤<span class="box percent"><input name="oathFD" inputmode="decimal" maxlength="12" placeholder="参考 471.7"></span></label>
-        <label>生效誓约点数<span class="box pointsBox"><input name="points" inputmode="numeric" maxlength="8" placeholder="参考 2,830"><button type="button" id="pointsMax" aria-label="填入 2830 点">2,830</button></span></label>
+        <label>生效誓约点数<span class="box pointsBox"><input name="points" inputmode="numeric" maxlength="8" placeholder="按需"><button type="button" id="pointsMax" aria-label="填入 2830 点">2,830</button></span></label>
         <div class="autoRead" id="pairInfo"><span>系列联动</span><b id="pairValue">按两条百分数判断</b><button type="button" class="subtle" id="editMatch" aria-expanded="false" aria-controls="matchField">手动核对</button></div>
         <label id="matchField" hidden>同系列联动<select name="match"><option value="">按百分数估计</option><option value="1">同系列</option><option value="0">跨系列</option></select></label>
         <label id="specialGroup" hidden>誓约附加技伤<span class="box percent"><input name="specialFD" inputmode="decimal" maxlength="12" placeholder="按词条百分数填写"></span></label>
       </div>
-      <p class="tip">填两条套装效果的基础百分数。不要把誓约本体、庇护、结晶或记忆加进去。庇护按点数推算，记忆已经包含在总技伤中。</p>
+      <p class="tip">填两条套装效果的基础百分数，单独核对生效点数。不要把誓约本体、庇护、结晶或记忆加进去。</p>
     </div>
     <div class="tuneGroup" id="links">
       <h3>强化与增幅联动</h3>
@@ -1101,6 +1131,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
         <div><dt>再补三项基础技伤与誓约点数</dt><dd>293 人</dd></div>
         <div><dt>完整核对，含联动、条件和登记补级</dt><dd>508 人</dd></div></dl>
         <p class="tip">以上是历史 V45 逐步补充的结果。当前版回放同一批人，如果六项后只补三项基础技伤和誓约点数，则有 50 人误差小于 1%。国服缺少官分对照。</p>
+        <p class="tip">同批回放中，完整核对后只省武器基础技伤，达标 38 人。只省登记，达标 49 人。普通徽章可留空，补全后整数同分由 28 人增至 165 人。</p>
       </details>
     </div>
     <div class="checklist" id="nextSteps"><strong id="nextHeading"></strong><p class="tip" id="nextNote"></p></div>
@@ -3050,17 +3081,40 @@ function panelTrace(id) {
   const quickNodes=[
     ...quickKeys.map(k=>reserve(f(k).closest("label"),"quickFields")),
     reserve($("pairPresets"),"quickPresets"),
-    ...["coolFromCard","coolChoice","quickStacks","stackBox","krLineRow","registrationFields"].map(k=>reserve($(k),"quickFactorBody"))
+    ...["openingInfo","openingFields"].map(k=>reserve($(k),"quickWeapon")),
+    ...["pairInfo","matchField","specialGroup"].map(k=>reserve($(k),"quickSeries")),
+    reserve($("links"),"quickTierBody"),
+    ...["registrationFields","coolFromCard","coolChoice","quickStacks","stackBox","krLineRow"].map(k=>reserve($(k),"quickFactorBody"))
   ];
   function syncQuickFields(){
     for(const {node,slot,container} of quickNodes){
       const target=$(container);
-      const active=simple&&$(container==="quickFactorBody"?"quickFactors":"quickTune").open;
+      const panel=container==="quickFactorBody"?"quickFactors":container==="quickTierBody"?"quickTiers":"quickTune";
+      const active=simple&&$(panel).open;
       if(active&&node.parentElement!==target)target.append(node);
       if(!active&&node.parentElement===target)slot.after(node);
     }
   }
-  for(const id of ["quickTune","quickFactors"])$(id).addEventListener("toggle",()=>{syncQuickFields();quickHelp();});
+  for(const id of ["quickTune","quickFactors","quickTiers"])$(id).addEventListener("toggle",()=>{syncQuickFields();quickHelp();});
+  function quickChoices(n,invalid) {
+    const hasPair=!empty("setFD")&&!empty("oathFD");
+    const openInfo=!empty("baseFD")||!empty("releaseFD")||!empty("tuneLine");
+    $("quickWeapon").hidden=!openInfo;
+    $("quickSeries").hidden=!(hasPair||!empty("match")||!empty("specialFD"));
+    const panel=$("quickTiers");
+    const needsTotal=!!n?.useTotal && hasPair;
+    const trouble=invalid==="sum3"||invalid==="sum11";
+    panel.hidden=!needsTotal&&!trouble;
+    const enough=!empty("sum11")&&(!n?.useSet||!empty("sum3"));
+    show("tierStatus",trouble?"请核对":enough?"已填":n?.useSet?"11 件和首饰":"只看 11 件");
+    $("tierStatus").classList.toggle("error",trouble);
+    const lowerHint=n?.notes.some(t=>t.includes("点数和基础百分数"));
+    const note=lowerHint?"誓约技伤与档位不符，可能属于低档，请核对套装技伤和点数。":
+      !empty("points")?"已填生效点数。庇护由点数换算，无需另填。":
+      "未满 2,550 点请填实值。已达 2,550 点可先留空，按 2,830 点估算。核对整数分时请填实值。";
+    show("quickPointGuide",invalid==="points"?"请核对生效誓约点数。":note);
+    $("quickPointGuide").classList.toggle("error",invalid==="points"||!!lowerHint);
+  }
   function factorHelp(){
     const box=$("quickFactors");
     const cool=!empty("reduction")||!empty("cdChoice");
@@ -3069,20 +3123,20 @@ function panelTrace(id) {
     const separate=korean()&&!empty("krLines");
     const details=!$("quickStacks").hidden;
     const flags=[cool,...(details?[condition]:[]),registered,...(korean()?[separate]:[])];
-    show("factorTitle",details?"核对冷却、条件和登记":korean()?"核对冷却、单列终伤和登记":"核对冷却和登记");
+    show("factorTitle",details?"核对登记、冷却和条件":korean()?"核对登记、冷却和单列终伤":"核对登记和冷却");
     const filled=flags.filter(Boolean).length;
     const wrong=["reduction","layer1","layer3","stonePct","earPct","effect","krPieces","krAdditional","krLines"]
       .some(k=>f(k).getAttribute("aria-invalid")==="true");
     box.hidden=!box.open&&!latest&&!filled&&!wrong;
     $("factorStatus").classList.toggle("error",wrong);
     show("factorStatus",wrong?"请核对":filled?"已填 "+filled+" / "+flags.length:"可选");
-    if(box.open)show("quickOther",korean()?"普通加级、95 级被动、增幅联动和徽章在「完整核对」。":"技能等级和增幅联动在「完整核对」。切换后保留已填内容。");
+    if(box.open)show("quickOther",korean()?"普通加级、95 级被动和徽章在「完整核对」。":"被动等级有变化时，请到「完整核对」调整。切换后保留已填内容。");
   }
   function quickHelp(){
     factorHelp();
-    const count=quickKeys.filter(k=>!empty(k)).length;
+    const count=quickKeys.slice(0,3).filter(k=>!empty(k)).length;
     const bad=quickKeys.find(k=>f(k).getAttribute("aria-invalid")==="true");
-    show("quickCount",bad?"请核对":count?"已填 "+count+" / 4":"可选");
+    show("quickCount",bad?"请核对":count?"已填 "+count+" / 3":"可选");
     $("quickCount").classList.toggle("error",!!bad);
     const box=$("quickImpact");
     box.classList.remove("error");
@@ -3094,8 +3148,8 @@ function panelTrace(id) {
     try{
       const ref=M.compute({...v,conversion:{}},s);
       const diff=r.score-ref.score;
-      box.textContent="对比技伤换算全部按参考值，当前 "+(diff===0?"分数不变":sign(diff,0)+" 分（"+sign((r.raw/ref.raw-1)*100,3)+"%）")+"。";
-      box.textContent+="这是同一面板下的估算差额。实际换装时请同步更新总技伤。";
+      box.textContent=diff===0?"与参考设置相比，分数不变。":
+        "同一面板修正 "+sign(diff,0)+" 分（"+sign((r.raw/ref.raw-1)*100,3)+"%）。换装对比要同步更新总技伤。";
     }catch{box.textContent="可在完整核对中检查其他关联条件。";}
   }
   function setupShortcuts(){
@@ -3401,6 +3455,7 @@ function panelTrace(id) {
     }
     $("pointsMax").setAttribute("aria-pressed",String(n?.p===2830&&!empty("points")));
     showSumBands(n);
+    quickChoices(n,invalid);
   }
   const unusualAttack=v=>!!v?.kr&&(v.substitute||v.type.endsWith("I"))&&v.attack<2500;
   function progress(raw,missing,r,issue,states){
@@ -3701,9 +3756,13 @@ function panelTrace(id) {
       const pending=next?"下一项填写"+labels[next]+"。也可在第一个框粘贴六项数值。":"请选择「完整核对」检查提示中的参数。";
       const state=!r?(error?"请核对数值":next?"已填 "+count+" / 6 项":"请核对数值"):r.norm.defaults.length?"当前为粗估分":"沿用已填换算参数";
       show("fastState",state);
-      const needBase=quickKeys.filter(k=>empty(k)).length;
-      const hint=needBase?"六项粗估的历史韩服误差中位数为 32.98%。请优先核对套装、誓约、武器基础技伤。":
-        r?.norm.defaults.length?"已填四项基础信息。比较配装前，请继续核对联动、条件词条和登记。":"换算参数已保留。请再核对冷却、条件和登记。";
+      const needBase=quickKeys.slice(0,3).some(k=>empty(k));
+      const hint=needBase?"六项粗估的历史韩服误差中位数为 32.98%。请先核对武器、套装、誓约基础技伤和登记。":
+        r?.norm.notes.some(t=>t.includes("点数和基础百分数"))?"誓约点数与已知档位不符，请先核对实际点数。":
+        r?.norm.useSpecial&&empty("specialFD")?"该组合有多档联动，请核对誓约附加技伤。":
+        empty("effect")&&empty("krPieces")&&raw.level!=="0"?"请先核对登记技能的实际增幅。面板总技伤不包含这项信息。":
+        r?.norm.defaults.some(k=>k==="sum11"||k==="sum3")?"当前增幅联动沿用参考合计，可直接点选对应档位。":
+        "请核对冷却、面板外词条及技能等级。";
       show("fastHint",!r?(error?status:pending):hint);
       $("quickProof").hidden=!r;
       quickHelp();
