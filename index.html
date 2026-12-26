@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c1819">
-<meta name="description" content="DNF 115 级输出职业面板分计算器。国服试算和韩服对照，手动填写站街属性、技能和登记，本地计算并比较分差。">
+<meta name="description" content="DNF 115 级输出装备分和辅助分计算器。输出填六项站街属性，辅助填三项进图增益。支持国服试算、韩服对照、本地比较。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>DNF 输出装备分计算器 · 国服试算与韩服对照</title>
+<title>DNF 输出装备分与辅助分计算器 · 国服试算与韩服对照</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#0b1518;--layer:#101f22;--line:#294043;--line2:#395757;--ink:#ecf4ef;--muted:#a2bbb9;--gold:#edce91;--mint:#9bedd1;--green:#1b403c;--bad:#ffb79e;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
@@ -401,6 +401,276 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   .proofDetails td:before{display:block;color:var(--muted);font-size:11px;content:attr(data-col)}
   .proofDetails:not(#fieldProof) tr:nth-last-child(2){background:#16312e}
 }
+
+
+/* Six readings first. The long form uses the very same controls and model. */
+.entry-heading,.fast-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.entry-heading h1{font-size:clamp(28px,3.2vw,37px);line-height:1.36}
+#dealerView[data-entry="simple"] :is(#introNote,.ribbon,#readingGuide,#emblemBox,#krLineRow,#coolFromCard,#coolChoice,#nextSteps,#scaleHint,#compareTip),
+#dealerView[data-entry="simple"] #inputs>:not(#outputStart),
+#dealerView[data-entry="full"] :is(.fast-bottom,#fastSummary,#quickIntro){display:none}
+#dealerView[data-entry="simple"] #outputStart>.heading h2 i{display:none}
+#dealerView[data-entry="simple"] #outputStart>.heading h2:before{display:block;width:3px;height:17px;border-radius:4px;content:"";background:var(--gold)}
+#dealerView[data-entry="simple"] :is(.panelColumns,.fast-bottom){margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#dealerView[data-entry="simple"] #pasteBox.inlineBox{margin-top:12px}
+#dealerView[data-entry="simple"] .fast-bottom{padding-top:8px;flex-wrap:wrap;gap:3px}
+.fast-bottom .subtle{padding-left:0}
+#fastSummary{margin:15px 0;border:1px solid #33534e;background:#091a1e63;border-radius:10px;padding:11px 13px}
+#fastSummary strong{font-size:14px;color:var(--gold);font-weight:580}
+#fastSummary .tip{margin:3px 0 0}
+#dealerView[data-entry="simple"] #assume{margin-top:10px;font-size:12px}
+#dealerView[data-entry="simple"] .compare{margin-top:14px}
+#dealerView[data-entry="simple"] .resultsInfo>div{padding:4px 0}
+#dealerProof{margin-top:16px}
+#dealerProof #proof{padding:18px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;margin-top:16px}
+@media(max-width:780px){
+  .entry-heading{display:grid;grid-template-columns:minmax(0,1fr)}
+  .entry-heading .sp-modes button{flex:1}
+  #dealerView .intro{margin:8px 0 13px}
+  #dealerView[data-entry="simple"] .panelColumns{margin-top:12px;padding-top:12px}
+  #dealerView[data-entry="simple"] .panelSide{gap:10px}
+  #dealerView[data-entry="simple"] .panelSide>label{align-self:end}
+  #dealerView[data-entry="simple"] .panelSide input{padding:9px;height:42px}
+  #dealerView[data-entry="simple"] .percent:not(.withUnit)>input{padding-right:23px}
+  #dealerView[data-entry="simple"] .panelSide input::placeholder{font-size:12px}
+  #dealerView[data-entry="simple"] #panelHelp{font-size:12px}
+}
+@media(max-width:395px){
+  .fast-bottom .subtle{font-size:12px}
+  #dealerView[data-entry="simple"] .percent:not(.withUnit)>input{padding-left:6px}
+  #dealerView[data-entry="simple"] .panelColumns{gap:8px}
+  #dealerView[data-entry="simple"] .panelSide>label{font-size:13px}
+  #dealerView[data-entry="simple"] #fastEntry,#dealerView[data-entry="simple"] #fullEntry{padding-inline:6px}
+}
+
+@media(max-width:780px){
+  #dealerView[data-entry=simple] .intro{margin:2px 0 9px}
+  #dealerView[data-entry=simple] .entry-heading{display:block}
+  #dealerView[data-entry=simple] .sp-modes{width:100%}
+  #dealerView[data-entry=simple] .mobileScore{padding:7px 13px;min-height:43px;margin:0 0 9px}
+  #dealerView[data-entry=simple] #outputStart{padding-block:12px 14px}
+  #dealerView[data-entry=simple] #outputStart .heading{margin-bottom:5px}
+  #dealerView[data-entry=simple] .profession select{height:43px;padding:7px}
+  #dealerView[data-entry=simple] #pasteBox{margin-top:4px}
+  #dealerView[data-entry=simple] .panelColumns{padding-top:9px;margin-top:8px}
+  #dealerView[data-entry=simple] .panelSide{gap:7px}
+  #dealerView[data-entry=simple] .panelSide .box{margin-top:4px}
+  #dealerView[data-entry=simple] .panelSide input{height:44px}
+}
+/* Independent of the equipment editor. Shared by the offline and site panels. */
+.calc-switch,.sp-modes{display:inline-flex;align-items:center;gap:3px;padding:4px;background:#09191c;border:1px solid #304948;border-radius:13px;flex-shrink:0}
+.calc-switch button,.sp-modes button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;color:#a4c1ba;padding:6px 19px;border:1px solid transparent;border-radius:9px;font-size:14px;line-height:1.4;background:none;white-space:nowrap;font-weight:580}
+.calc-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.calc-switch button[aria-pressed=true],.sp-modes button[aria-pressed=true],#supportView button[data-extra][aria-pressed=true]{background:#1d453d;border-color:#397462;color:#aeefd8;box-shadow:inset 0 1px 0 #aff6e00d}
+.calc-switch button:hover,.sp-modes button:hover{background:#15312f;color:#c8ede0}
+#supportActions{display:flex;align-items:center;gap:10px}
+#supportActions button{white-space:nowrap}
+#supportActions select{width:auto;height:36px;line-height:18px;font-size:14px;min-width:102px;padding:5px 8px}
+#supportView{--s-edge:#294342;--s-mid:#aac2bc;--s-soft:#92aaa6;--s-paper:#112123;--s-deep:#0a191c;--s-red:#ffb99e;--s-gold:#ebcb91;--s-green:#9beace;--s-light:#e9f4ef;--s-text:#c5d9d2;min-width:0;font-variant-numeric:tabular-nums;line-height:1.55;overflow-wrap:anywhere;color:var(--s-light)}
+#supportView :is(h1,h2,h3,p,dl,dt,dd){margin:0}
+#supportView small,#supportView p{letter-spacing:normal;color:var(--s-mid);font-size:13px;font-weight:440;line-height:1.65}
+#supportView .sp-intro{margin:27px 0 23px;display:flex;justify-content:space-between;align-items:center;gap:13px}
+#supportView .sp-intro h1{font-size:clamp(28px,3.2vw,37px);letter-spacing:.01em;font-weight:710;line-height:1.36}
+#supportView .sp-intro p{font-size:15px;margin-top:6px;color:var(--s-text)}
+#supportView .sp-columns{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(350px,1fr);gap:22px;align-items:start}
+#spEditor,.sp-right{min-width:0}
+#supportView .sp-card{background:var(--s-paper);padding:23px 25px;min-width:0;border-radius:18px;border:1px solid var(--s-edge)}
+#supportView .sp-heading,.sp-tools,.sp-footerActions,.sp-resultTop,.sp-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#supportView .sp-heading{margin-bottom:14px;gap:5px 12px}
+#supportView h2{letter-spacing:.01em;font-size:19px;font-weight:640;line-height:1.5}
+#supportView .sp-heading h2:before{content:"";width:3px;height:17px;background:var(--s-gold);border-radius:4px;display:block}
+#supportView h3{font-size:14px;font-weight:600;color:var(--s-gold);letter-spacing:.01em}
+#supportView .sp-link{display:inline-block;background:none;border:0;color:var(--s-green);font-size:13px;font-weight:540;padding:6px 0;min-height:33px;line-height:1.5}
+#supportView .sp-link:enabled:hover{color:#d4ffed;text-decoration:underline;text-underline-offset:4px}
+#supportView button:disabled{cursor:default;opacity:.46}
+#supportView input,#supportView select,#supportView textarea{font:inherit;display:block;max-width:100%;min-width:0;width:100%;color:var(--s-light);line-height:1.35;border-radius:10px;height:46px;padding:10px 12px;background:var(--s-deep);border:1px solid #385755;margin:0}
+#supportView input{font-size:17px;font-weight:550}
+#supportView select{font-size:15px;cursor:pointer;text-overflow:ellipsis;padding-right:19px}
+#supportView input::placeholder,#supportView textarea::placeholder{color:#829f9c;font-size:13px;font-weight:435;opacity:1}
+#supportView input:hover,#supportView select:hover,#supportView textarea:hover{border-color:#588880}
+#supportView input:focus,#supportView select:focus,#supportView textarea:focus{border-color:var(--s-green);outline:2px solid #9bedcf29;outline-offset:2px}
+#supportView input[aria-invalid=true]{border-color:#dc8c76}
+#supportView textarea{height:auto;resize:vertical;margin:8px 0}
+#supportView label{display:block;line-height:1.48;font-size:14px;color:var(--s-text);font-weight:510;min-width:0}
+#supportView .sp-row{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(211px,1fr);gap:9px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--s-edge)}
+#supportView .sp-row label{font-size:15px;color:#dfebe7;font-weight:550}
+#supportView .sp-row small,#supportView .sp-levels small{display:block;color:var(--s-soft);margin-top:2px}
+.sp-jobChoice{display:flex;align-items:center;gap:8px;min-width:0}
+#supportView #sp-axis{width:38%;min-width:74px}
+#supportView .sp-callout,#supportView .sp-alert{padding:11px 14px;margin:4px 0 0;border-radius:9px;background:#17322f;color:#b0ddcd}
+#supportView .sp-alert{background:#4f352f69;color:var(--s-red)}
+#supportView .sp-note,.sp-right>#sp-copyFallback{margin-top:10px}
+#supportView .sp-note:empty,#supportView #sp-jadeNote:empty{display:none}
+#supportView .sp-help,#supportView .sp-proof details{padding:0;border:0;border-radius:0;background:none;margin:0}
+#supportView .sp-help{padding:13px 0 0;margin-top:15px;border-top:1px solid var(--s-edge)}
+#supportView .sp-help summary,#supportView .sp-proof summary{list-style:none;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.6;color:var(--s-text);font-weight:570;min-height:28px;cursor:pointer}
+#supportView summary::-webkit-details-marker{display:none}
+#supportView summary:after{content:"";width:7px;height:7px;flex-shrink:0;border:solid var(--s-green);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 4px 0 auto;transition:transform .18s}
+#supportView details[open]>summary:after{transform:rotate(225deg);margin-top:3px}
+#supportView .sp-help p,#supportView .sp-proof p{margin-top:10px}
+#supportView .sp-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#supportView .sp-guide>div{padding:14px;background:#171810;border:1px solid #494331;border-radius:10px}
+#supportView .sp-guide strong{color:#f4d695;font-size:14px}
+#supportView .sp-guide p{display:flex;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;margin:5px 0;color:#e2dfc9;line-height:1.5}
+#supportView .sp-guide b{font-weight:610;color:#a9edb9}
+#supportView .sp-guide small{font-size:12px;color:#bdbdaf}
+#supportView .sp-cap{margin-top:4px;padding-top:16px;border-top:1px solid var(--s-edge)}
+#supportView .sp-cap small{font-size:12px}
+#supportView .sp-levels,#supportView .sp-duo,#supportView .sp-extras{display:grid;gap:12px;margin-top:11px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#supportView .sp-levels{margin-bottom:17px}
+#supportView .sp-levels input,#supportView .sp-duo input,#supportView .sp-duo select{margin-top:5px}
+#supportView .sp-levels input::placeholder{font-size:16px}
+#supportView .sp-levels small{font-size:12px}
+#supportView .sp-duo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:13px}
+#supportView .sp-extras{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(98px,1.4fr);gap:9px}
+#supportView .sp-extras button{background:var(--s-deep);padding:7px 3px;color:var(--s-text);border:1px solid #385755;font-size:14px}
+#supportView .sp-unit{display:block;position:relative}
+#supportView .sp-unit input{padding-right:32px}
+#supportView .sp-unit:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8baaa5;pointer-events:none}
+#supportView .sp-unit.hasPercent:after{display:none}
+#supportView .sp-footerActions{padding:10px 0 0;margin-top:12px;border-top:1px solid var(--s-edge);gap:4px 12px}
+#supportView #spPasteBox{margin-top:10px}
+#supportView #spPasteBox button,#sp-copyFallback button{padding:7px 15px}
+#supportView .sp-right{position:sticky;top:16px;display:grid;gap:10px}
+#supportView .sp-result{position:relative;isolation:isolate;overflow:hidden;border-color:#456e65;background:linear-gradient(145deg,#20443d,#122e2d 46%,#112423 93%)}
+.sp-emblem{position:absolute;width:158px;height:195px;top:-21px;right:0;color:#94ead1;opacity:.13;z-index:-1;pointer-events:none}
+#supportView .sp-resultTop h2{font-size:15px;color:var(--s-gold);letter-spacing:.04em;font-weight:590}
+#supportView .sp-resultTop span{font-size:13px;color:#d1e8de}
+#supportView output{display:block;color:var(--s-green);font-size:clamp(40px,4.4vw,54px);letter-spacing:-.025em;line-height:1.32;font-weight:710;margin:10px 0 3px}
+#supportView .sp-pending{opacity:.7}
+#sp-status{font-size:14px;color:#c0d9d0;min-height:22px}
+.sp-progress{display:flex;gap:6px;margin:17px 0}
+.sp-progress i{display:block;height:3px;border-radius:6px;background:#345451;flex:1;transition:background-color .16s}
+.sp-progress .sp-filled{background:var(--s-green)}
+#supportView dl>div{font-size:14px;line-height:1.6;display:flex;align-items:baseline;justify-content:space-between;gap:7px;padding:5px 0;color:var(--s-text)}
+#supportView dl dd{color:var(--s-light);font-weight:615;text-align:right}
+#supportView dl small{display:block;font-size:12px;color:#92b4ac;text-align:right;margin-top:4px}
+#supportView .sp-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+#supportView .sp-buttons button{border-radius:10px;font-weight:620;font-size:14px;background:#112424;color:var(--s-green);min-height:43px;padding:10px 4px}
+#supportView #sp-pin{background:var(--s-green);color:#0b2c26;border-color:transparent}
+#supportView .sp-scope{font-size:12px;padding:1px 5px;color:var(--s-soft)}
+#sp-delta{border-radius:10px;margin-bottom:9px;padding:11px 13px;background:#0a1b1ab0;color:var(--s-mid);font-size:13px}
+#sp-delta strong{display:block;font-size:16px;color:var(--s-green);margin-top:4px}
+#supportView .sp-error{color:var(--s-red)}
+#supportView .sp-formula{margin-top:22px;background:linear-gradient(145deg,#122624,#0e1e20 70%)}
+#sp-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 26px}
+#sp-parts button{position:relative;display:grid;align-content:center;gap:4px;min-width:0;background:#0c1d1f;border-color:#2b4947;text-align:left;color:var(--s-mid);padding:14px 16px;font-size:13px}
+#sp-parts button b{font-size:clamp(16px,1.6vw,20px);color:var(--s-light);font-weight:600;line-height:1.35}
+#sp-parts button[aria-pressed=true]{background:#1c403a;border-color:#5ca68e}
+#sp-parts button[aria-pressed=true] b,#sp-parts button[aria-pressed=true]{color:var(--s-green)}
+#sp-parts button:last-child:not([aria-pressed=true]){background:#253029;border-color:#604f38}
+#sp-parts button:last-child:not([aria-pressed=true]) b{color:var(--s-gold)}
+#sp-parts button+button:before{content:"×";font-size:17px;position:absolute;left:-20px;top:calc(50% - 12px);color:#8ca9a4}
+#sp-parts button:last-child:before{content:"=";color:var(--s-gold)}
+#sp-detail{margin-top:18px;padding:17px 19px;background:var(--s-deep);border:1px solid #223b3a;border-radius:12px}
+#supportView .sp-trace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+#supportView .sp-trace h3{font-size:15px;color:var(--s-green)}
+#supportView .sp-trace p{margin-top:7px}
+#supportView .sp-trace dl>div{border-bottom:1px solid #203634;padding:5px 0;font-size:13px}
+#supportView .sp-trace dl>div:last-child{border:0}
+#supportView #sp-arithmetic{margin-top:12px;border-radius:8px;padding:4px 16px 14px;background:var(--s-deep)}
+#supportView #sp-arithmetic h3{font-size:13px;margin:12px 0 3px}
+#supportView #sp-arithmetic p{font-size:14px;color:var(--s-text);line-height:1.75;margin:0;font-variant-numeric:tabular-nums}
+#supportView #sp-arithmetic small{display:block;font-size:12px;margin-top:12px}
+#supportView .sp-proof{margin-top:16px;padding-block:16px}
+#supportView .sp-proof summary span{font-weight:600;font-size:16px}
+#sp-tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:13px 0}
+#sp-tests>div{display:grid;gap:4px;background:var(--s-deep);border-radius:10px;padding:13px;align-content:start}
+#sp-tests strong{font-size:14px}
+#sp-tests b{color:var(--s-green);font-size:15px}
+#sp-tests meter{width:100%;height:13px}
+#sp-tests meter::-webkit-meter-bar{background:#26413e;border:0}
+#sp-tests meter::-webkit-meter-optimum-value{background:#81cdaf}
+#supportView #sp-tests small{font-size:12px}
+#supportView footer{text-align:center;padding:28px 0 40px;color:var(--s-soft);font-size:12px}
+#supportView .sp-mobile{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #supportView details[open]>.sp-guide,#supportView details[open]>.sp-duo,#sp-arithmetic,.sp-trace.is-changing{animation:spEnter .2s ease-out}
+  @keyframes spEnter{from{transform:translateY(-3px);opacity:.6}to{transform:translateY(0);opacity:1}}
+}
+@media(max-width:960px){
+  #supportView .sp-columns{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px}
+  #supportView .sp-row{grid-template-columns:minmax(0,1fr) minmax(184px,1.1fr);gap:8px 12px}
+  .calc-switch button{padding-inline:13px}
+}
+@media(max-width:780px){
+  header:has(.calc-switch){height:auto;min-height:60px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 7px;padding:14px 0;border:0}
+  .calc-switch{width:100%;grid-row:2;grid-column:1/-1}
+  .calc-switch button{flex:1;padding:5px 9px;min-height:33px}
+  #dealerActions,#supportActions{justify-self:end;gap:6px}
+  #supportActions select{height:33px;min-width:0;font-size:13px;padding:5px}
+  #supportView .sp-intro{display:grid;gap:14px;margin:8px 0 13px}
+  #supportView .sp-intro p{font-size:14px}
+  #supportView .sp-modes{width:100%}
+  #supportView .sp-modes button{flex:1}
+  #supportView .sp-columns{grid-template-columns:minmax(0,1fr);gap:12px}
+  #supportView .sp-right{position:static}
+  #supportView .sp-card{padding:17px;border-radius:15px}
+  #supportView .sp-formula,#supportView .sp-proof{margin-top:12px}
+  #supportView .sp-row{grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);padding:12px 0}
+  #supportView .sp-row small{font-size:12px}
+  #supportView .sp-mobile{position:sticky;top:0;display:flex;z-index:4;align-items:center;justify-content:space-between;gap:7px;border:1px solid #457265;background:#163731;padding:9px 14px;border-radius:12px;min-height:46px;margin-bottom:12px;box-shadow:0 6px 18px #07121135;font-size:13px;color:var(--s-text)}
+  #supportView .sp-mobile strong{font-size:17px;color:var(--s-green)}
+  #sp-parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+  #sp-parts button{padding:11px}
+  #sp-parts button:nth-child(3):before{display:none}
+  #sp-parts button+button:before{left:-16px}
+  #sp-detail{padding:14px;margin-top:12px}
+  #supportView .sp-trace{grid-template-columns:minmax(0,1fr);gap:10px}
+  #sp-tests{grid-template-columns:minmax(0,1fr)}
+  #supportView input,#supportView select,#supportView textarea,#supportView summary,#supportView button{font-size:16px;scroll-margin-top:68px}
+  #supportView button,#supportView summary{font-size:14px}
+  #supportView .sp-link{font-size:13px}
+  #supportView .sp-levels,#supportView .sp-duo{gap:11px}
+}
+@media(max-width:520px){
+  #supportView h2{font-size:17px;gap:8px}
+  #supportView .sp-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}
+  #supportView .sp-row label{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px}
+  #supportView .sp-row label small{margin-top:0}
+  #supportView .sp-job{grid-template-columns:auto minmax(0,1fr);gap:12px}
+  #supportView .sp-guide{grid-template-columns:minmax(0,1fr)}
+  #supportView .sp-guide>div{padding:12px}
+  #supportView .sp-levels,#supportView .sp-extras{gap:7px}
+  #supportView .sp-extras button{font-size:13px}
+  #supportView .sp-proof summary{gap:6px}
+  #supportView .sp-proof summary span{flex-shrink:0;font-size:14px}
+  #supportView .sp-proof summary small{font-size:12px}
+  #supportView #sp-parts button b{font-size:16px}
+}
+@media(max-width:380px){
+  #supportView .sp-card{padding:14px}
+  #supportView .sp-duo,#supportView .sp-extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #supportView .sp-extras button{min-height:42px}
+  #sp-parts button{padding:9px}
+  #supportView #sp-parts button b{font-size:14px}
+  #supportActions #sp-share{padding:5px 4px;font-size:11px}
+  #supportActions select{max-width:90px}
+  #supportView .sp-heading h2:before{display:none}
+  #supportView .sp-heading{gap:4px}
+  #supportView .sp-tools{gap:8px}
+  #supportView .sp-levels small{font-size:11px}
+}
+
+/* On phones the top tabs already name the calculator. Preserve the heading for screen readers. */
+@media(max-width:780px){
+  header:has(.calc-switch){padding:9px 0;gap:6px 7px}
+  #supportView .sp-intro{margin:2px 0 9px;display:block}
+  #supportView .sp-intro>div:first-child,#dealerView[data-entry=simple] .entry-heading>div:first-child{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+  }
+  #supportView .sp-modes button,.entry-heading .sp-modes button{min-height:33px}
+  #supportView .sp-mobile{margin-bottom:9px;padding:7px 13px;min-height:43px}
+  #supportView .sp-heading{margin-bottom:6px}
+  #supportView .sp-row{padding:8px 0}
+  #supportView .sp-card{padding-block:12px 15px}
+  #supportView .sp-row input,#supportView .sp-row select{height:43px}
+  #supportView .sp-callout{padding:9px 11px}
+}
+@media(max-width:359px){
+  #supportView .sp-row label{font-size:14px}
+  #supportView .sp-row label small{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -410,16 +680,30 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <svg viewBox="0 0 44 44" width="36" height="36" aria-hidden="true"><path d="M22 1 38 10 34 29 22 42 10 29 6 10Z" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M22 6 26 17 39 19 26 23 22 36 18 23 5 19 18 17Z" fill="currentColor"/><path d="M22 13 25 20 22 27 19 20Z" fill="#102826"/></svg>
     <span>DNF <b>面板试算</b></span>
   </div>
-  <div class="topActions">
+  <nav class="calc-switch" aria-label="计算器类型">
+  <button id="chooseDealer" type="button" aria-pressed="true" aria-controls="dealerView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-5M4 12l8 8M8 12 18 2h4v4L12 16M11 13l7-7"/></svg>输出</button>
+  <button id="chooseSupport" type="button" aria-pressed="false" aria-controls="supportView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-5 9-8 11-3-2-8-6-8-11V5zM9 11h6m-3-3v6"/></svg>辅助</button>
+</nav>
+  <div class="topActions" id="dealerActions">
     <select form="inputs" name="region" class="region" aria-label="面板来源">
       <option value="cn">国服试算</option><option value="kr">韩服对照</option>
     </select>
     <button id="share" type="button" hidden>复制页面链接</button>
   </div>
+  <div class="topActions" id="supportActions" hidden><select id="sp-region" class="region" aria-label="辅助面板来源"><option value="cn">国服试算</option><option value="kr">韩服对照</option></select><button id="sp-share" type="button" hidden>复制页面链接</button></div>
 </header>
+<div id="dealerView" data-entry="simple">
 <div class="intro">
-  <h1>输出装备分计算器</h1>
-  <p id="introNote">填六项城镇属性可先看粗估。要比较装备分，请继续核对冷却、技能、登记与第 04 组基础技伤。</p>
+  <div class="entry-heading">
+    <div><h1>输出装备分计算器</h1>
+      <p id="quickIntro">选转职，填六项站街属性。技能与登记先按参考值计算。</p>
+      <p id="introNote">比较装备分时，请核对冷却、技能、登记与基础技伤。</p>
+    </div>
+    <div class="sp-modes" role="group" aria-label="输出填写方式">
+      <button type="button" id="fastEntry" aria-pressed="true">六项速算</button>
+      <button type="button" id="fullEntry" aria-pressed="false">完整核对</button>
+    </div>
+  </div>
   <div class="ribbon" aria-label="填写进度">
     <div id="tagPanel"><i>01</i><span>城镇面板</span><b>0 / 6</b></div>
     <div id="tagSkills"><i>02</i><span>技能等级</span><b>参考</b></div>
@@ -430,7 +714,7 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 <div class="mobileScore" aria-hidden="true"></div>
 <div class="layout">
 <form id="inputs" autocomplete="off" novalidate>
-<section>
+<section id="outputStart">
   <div class="heading"><h2><i>01</i>城镇面板</h2><button type="button" class="subtle" id="clearPanel">清空本次填写</button></div>
   <div class="grid profession">
     <label>转职<select name="job"></select></label>
@@ -537,6 +821,10 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
   <div class="coolRow" id="coolChoice" hidden>
     <label>真谛冷却档数<select name="cdChoice" aria-describedby="countHelp"><option value="">暂不折算</option></select></label>
     <div><p class="tip" id="countHelp">只数真谛中「减少 8% 冷却时间」的选择次数，每档折算 4%。不要计入其他冷却。</p><button id="enterReading" type="button" class="subtle" aria-controls="coolFromCard">改填面板冷却</button></div>
+  </div>
+  <div class="fast-bottom">
+    <button type="button" class="subtle" id="openFullEntry">核对技能、登记与技伤换算 ›</button>
+    <button type="button" class="subtle" id="quickSheet" disabled>复制填写单</button>
   </div>
 </section>
 <section>
@@ -688,6 +976,10 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <output id="score" aria-live="polite">—</output>
     <div id="status" role="status"></div>
     <div id="progress" aria-hidden="true"><span></span></div>
+    <div id="fastSummary">
+      <strong id="fastState">已填 0 / 6 项</strong>
+      <p class="tip" id="fastHint"></p>
+    </div>
     <div class="checklist" id="nextSteps"><strong id="nextHeading"></strong><p class="tip" id="nextNote"></p></div>
     <div id="delta" hidden></div>
     <details id="changes" hidden>
@@ -741,7 +1033,9 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
     <p class="tip">这里只演示一个基础倍率怎么抵消，不改动上方输入和分数。跨过记忆档位、改变联动或更换附魔时，其他乘区仍会变化。</p>
   </details>
 </section>
-<section id="proof">
+<details id="dealerProof" class="conversion">
+  <summary>查看输出公式的韩服验证结果</summary>
+  <section id="proof">
 <div class="heading"><h2><i>KR</i>韩服官分对照 · 独立盲验</h2><span class="muted">V45 冻结评测　·　2026-12-23</span></div>
 <p class="proofIntro">近期活跃、全身 115 级的 511 名输出角色，覆盖 67 个转职。按韩服公开面板、技能等级和属性词条换算。<strong>国服为试算，暂无国服官分可验证。</strong></p>
 <div class="proofStats">
@@ -801,7 +1095,152 @@ footer{color:#859d9e;letter-spacing:.05em;text-align:center;padding:36px 0;font-
 <tr><td data-col="省略的项目">条件技伤与精密度</td><td data-col="省略后">均不折算</td><td data-col="误差 &lt;1%">326 / 511</td><td data-col="占全部">63.80%</td><td data-col="转为未达标">182 人</td><td data-col="转为达标">0 人</td></tr>
 </tbody></table><p class="tip">每项只需按页面提示核对一次。某些省略值碰巧抵消其他误差，也会让个别人达标。韩服单列终伤仅在该区服单独核对，国服直接填写完整技能伤害。</p></details>
 </section>
+</details>
 <footer>DNF SCORE　/　115 级输出职业　·　手填版 V45.2</footer>
+</div>
+<div id="supportView" hidden>
+  <div class="sp-intro">
+    <div><h1>辅助分计算器</h1><p id="sp-intro"></p></div>
+    <div class="sp-modes" role="group" aria-label="辅助分填写方式">
+      <button type="button" id="sp-direct" aria-pressed="true" aria-controls="spDirectFields">进图直算</button>
+      <button type="button" id="sp-town" aria-pressed="false" aria-controls="spTownFields">站街推算</button>
+    </div>
+  </div>
+  <div class="sp-mobile" aria-hidden="true"><span id="sp-mobileTitle"></span><strong id="sp-mobileValue">—</strong></div>
+  <div class="sp-columns">
+    <div id="spEditor" role="form" aria-label="辅助职业试算">
+      <section class="sp-card">
+        <div class="sp-heading">
+          <h2 id="sp-entryTitle">进图技能数值</h2>
+          <div class="sp-tools"><button class="sp-link" type="button" id="sp-example">填入示例</button><button type="button" class="sp-link" id="sp-clear" disabled>清空</button></div>
+        </div>
+        <div class="sp-row sp-job">
+          <label for="sp-job">辅助转职</label>
+          <div class="sp-jobChoice"><select id="sp-job"></select>
+            <select id="sp-axis" aria-label="男圣骑主属性" hidden><option>体力</option><option>精神</option></select></div>
+        </div>
+        <div id="spDirectFields">
+          <div class="sp-row"><label for="sp-b">主 BUFF 力智<small id="sp-bHint"></small></label>
+            <input id="sp-b" data-sp="b" inputmode="numeric" maxlength="20" placeholder="力量或智力，取一项" autocomplete="off"></div>
+          <div class="sp-row"><label for="sp-a">主 BUFF 三攻<small id="sp-aHint"></small></label>
+            <input id="sp-a" data-sp="a" inputmode="numeric" maxlength="20" placeholder="物攻、魔攻或独立，取一项" autocomplete="off"></div>
+          <div class="sp-row"><label for="sp-linked">三觉力智<small>关联一觉，填三觉生效时的数值</small></label>
+            <input id="sp-linked" data-sp="linked" inputmode="numeric" maxlength="20" placeholder="三觉增加的力量或智力" autocomplete="off"></div>
+          <p class="sp-callout" id="sp-directHint"></p>
+          <p id="sp-checkOrder" class="sp-alert" hidden><span></span> <button class="sp-link" type="button" id="sp-swap">交换前两项</button></p>
+          <details class="sp-help">
+            <summary>进图后在哪里看？</summary>
+            <p id="sp-position"></p>
+            <div class="sp-guide">
+              <div><strong id="sp-skillName"></strong>
+                <p>力量<span data-guide="b"></span></p><p>智力<span data-guide="b"></span></p>
+                <p>物理攻击力<span data-guide="a"></span></p><p>魔法攻击力<span data-guide="a"></span></p>
+                <p>独立攻击力<span data-guide="a"></span></p></div>
+              <div><strong id="sp-thirdName"></strong><p>力量<span data-guide="linked"></span></p><p>智力<span data-guide="linked"></span></p><small>取同一次施放的队员适用效果。三觉已包含关联增益。</small></div>
+            </div>
+            <p>示意数字只用于定位。若当前版本或组队状态显示的是加成后的效果，请用「站街推算」。</p>
+          </details>
+        </div>
+        <div id="spTownFields" hidden>
+          <div class="sp-row"><label for="sp-stat" id="sp-statLabel">站街主属性</label>
+            <input id="sp-stat" data-sp="stat" inputmode="decimal" maxlength="20" placeholder="角色信息" autocomplete="off"></div>
+          <div class="sp-row"><label for="sp-power">站街增益量<small>使用进图前的数值</small></label>
+            <input id="sp-power" data-sp="power" inputmode="numeric" maxlength="20" placeholder="未乘增幅的增益量" autocomplete="off"></div>
+          <div class="sp-row"><label for="sp-amp">增益量增幅 <small id="sp-ampHint">填写已含玉的总百分数</small></label>
+            <span class="sp-unit"><input id="sp-amp" data-sp="amp" inputmode="decimal" maxlength="20" placeholder="如 25.5" autocomplete="off"></span></div>
+          <div class="sp-cap"><h3>生效技能等级</h3><small id="sp-levelInfo"></small></div>
+          <div class="sp-levels">
+            <label>主 BUFF<input id="sp-buff" data-sp="buff" inputmode="numeric" maxlength="2" autocomplete="off"><small id="sp-buffName"></small></label>
+            <label>一觉<input id="sp-awake" data-sp="awake" inputmode="numeric" maxlength="2" autocomplete="off"><small id="sp-awakeName"></small></label>
+            <label>三觉<input id="sp-third" data-sp="third" inputmode="numeric" maxlength="2" autocomplete="off"><small>绑定一觉</small></label>
+          </div>
+          <div class="sp-cap"><h3>进图额外增益量</h3><small>已计入则选 0</small></div>
+          <div class="sp-extras" role="group" aria-label="进图额外增益量">
+            <button type="button" data-extra="0" aria-pressed="true">0</button><button type="button" data-extra="1500" aria-pressed="false">+1,500</button>
+            <button type="button" data-extra="3000" aria-pressed="false">+3,000</button>
+            <input id="sp-extra" data-sp="extra" inputmode="numeric" aria-label="进图额外增益量，自填合计" maxlength="20" placeholder="自填合计" autocomplete="off">
+          </div>
+          <p class="sp-note">按进图才生效的条件填写。每触发一档加 1,500 的效果，就多计一档，另有加成时填总和。</p>
+          <details class="sp-help" id="sp-reg">
+            <summary>登记与实穿的差异 <small id="sp-regSummary">默认相同</small></summary>
+            <p>主 BUFF 用登记属性，觉醒用实穿属性。可以直接填进图时主 BUFF 图标写的适用属性，或按登记减实穿填差值。</p>
+            <div class="sp-duo">
+              <label>登记主属性的填法<select id="sp-shiftMode"><option value="value">填适用属性</option><option value="delta">填差值</option></select></label>
+              <label id="sp-valueLabel"><span id="sp-applicableLabel">适用主属性</span><input id="sp-applicable" data-sp="applicable" maxlength="20" inputmode="decimal" placeholder="留空沿用实穿" autocomplete="off"></label>
+              <label id="sp-deltaLabel" hidden>登记主属性差<input id="sp-shift" data-sp="shift" maxlength="20" inputmode="text" placeholder="如 -16" autocomplete="off"></label>
+              <label>增益量差<input id="sp-powerShift" data-sp="powerShift" maxlength="20" inputmode="text" placeholder="0" autocomplete="off"></label>
+              <label>增幅差（百分点）<input id="sp-ampShift" data-sp="ampShift" maxlength="20" inputmode="text" placeholder="如 -2" autocomplete="off"></label>
+              <label>进图主属性变化<input id="sp-dungeon" data-sp="dungeon" maxlength="20" inputmode="text" placeholder="两套通用，默认 0" autocomplete="off"></label>
+            </div>
+          </details>
+          <details class="sp-help" id="sp-jade">
+            <summary>辟邪玉词条 <small id="sp-jadeSummary">可选</small></summary>
+            <p>填玉的原始词条，同类相加。站街总增幅已含玉时，只校正有依据的小数，不再叠加总增幅。</p>
+            <div class="sp-duo">
+              <label>上方填写的增幅<select id="sp-ampSource"><option value="total">已包含玉</option><option value="base">未包含玉</option></select></label>
+              <label>玉面总增幅（%）<input id="sp-jadeTotal" data-sp="jadeTotal" inputmode="decimal" maxlength="18" placeholder="照抄玉上的总百分数" autocomplete="off"></label>
+              <label>主 BUFF 三攻增幅（%）<input id="sp-jadeA" data-sp="jadeA" inputmode="decimal" maxlength="18" placeholder="0" autocomplete="off"></label>
+              <label>一觉固定力智<input id="sp-jadeW" data-sp="jadeW" inputmode="numeric" maxlength="18" placeholder="直接填整数" autocomplete="off"></label>
+              <label>主 BUFF 固定三攻<input id="sp-jadeAF" data-sp="jadeAF" inputmode="text" maxlength="18" placeholder="0" autocomplete="off"></label>
+              <label>主 BUFF 固定力智<input id="sp-jadeBF" data-sp="jadeBF" inputmode="text" maxlength="18" placeholder="0" autocomplete="off"></label>
+              <label>主 BUFF 力智增幅（%）<input id="sp-jadeB" data-sp="jadeB" inputmode="text" maxlength="18" placeholder="0" autocomplete="off"></label>
+              <label>一觉力智增幅（%）<input id="sp-jadeWA" data-sp="jadeWA" inputmode="text" maxlength="18" placeholder="0" autocomplete="off"></label>
+            </div>
+            <p id="sp-jadeNote" role="status"></p>
+          </details>
+        </div>
+        <div class="sp-footerActions">
+          <button id="sp-paste" type="button" class="sp-link" aria-expanded="false" aria-controls="spPasteBox">粘贴数字或填写单</button>
+          <button type="button" id="sp-sheet" class="sp-link" disabled>复制填写单</button>
+        </div>
+        <div id="spPasteBox" hidden>
+          <label><span id="sp-pasteOrder"></span><textarea id="sp-batch" autocomplete="off" rows="2" maxlength="2048" placeholder="用空格、制表符或换行分隔"></textarea></label>
+          <button type="button" id="sp-apply">填入</button>
+        </div>
+        <p class="sp-note" id="sp-feedback" role="status"></p>
+      </section>
+    </div>
+    <aside class="sp-right">
+      <section class="sp-card sp-result">
+        <svg class="sp-emblem" viewBox="0 0 160 190" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M80 5 148 36V86Q146 137 80 180 14 137 12 86V36Z"/><path d="M80 17 138 42V86Q136 130 80 167 24 130 22 86V42Z"/><circle cx="80" cy="86" r="45"/><circle cx="80" cy="86" r="34"/><path d="M80 26 95 71 132 86 95 101 80 146 65 101 28 86 65 71Z"/></g><path fill="currentColor" d="M80 41 88 78 121 86 88 94 80 131 72 94 39 86 72 78Z"/></svg>
+        <div class="sp-resultTop"><h2 id="sp-resultLabel">国服辅助分试算</h2><span id="sp-resultJob"></span></div>
+        <output id="sp-score" aria-live="polite">—</output>
+        <div id="sp-status" role="status"></div>
+        <div class="sp-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="sp-delta" hidden></div>
+        <dl id="sp-values"></dl>
+        <p id="sp-assume" class="sp-note"></p>
+        <div class="sp-buttons"><button id="sp-pin" type="button" disabled>设为对照</button><button type="button" id="sp-copy" disabled>复制结果</button></div>
+        <div class="sp-footerActions" id="sp-pinnedActions" hidden>
+          <button class="sp-link" type="button" id="sp-restore">还原对照数值</button><button class="sp-link" type="button" id="sp-unpin">取消对照</button>
+        </div>
+        <div id="sp-copyFallback" hidden><label>请手动复制<textarea readonly id="sp-clipboard" rows="4"></textarea></label><button type="button" id="sp-copied">关闭</button></div>
+      </section>
+      <p class="sp-scope" id="sp-scope"></p>
+    </aside>
+  </div>
+  <section class="sp-card sp-formula" id="sp-formula">
+    <div class="sp-heading"><h2>辅助分怎么算</h2><small>点选数值看来源</small></div>
+    <div id="sp-parts" role="group" aria-label="辅助分组成">
+      <button type="button" data-part="stat" aria-pressed="true">力智倍率<b>—</b></button>
+      <button type="button" data-part="attack" aria-pressed="false">队伍三攻<b>—</b></button>
+      <button type="button" data-part="scale" aria-pressed="false">换算系数<b>0.001174241</b></button>
+      <button type="button" data-part="total" aria-pressed="false">辅助分<b>—</b></button>
+    </div>
+    <div id="sp-detail"></div>
+    <details class="sp-help" id="sp-expression"><summary>展开完整算式与取整步骤</summary><div id="sp-arithmetic"></div></details>
+  </section>
+  <section class="sp-card sp-proof">
+    <details id="sp-proof"><summary><span>韩服验证</span><small>最新一批 248 / 249 人误差小于 1%</small></summary>
+      <p>先按属性计算并冻结结果，再读取参考分。以下是五个辅助转职的完整属性试算，进图直算还会受到技能显示取整的影响。</p>
+      <div id="sp-tests"></div>
+      <p id="sp-jobProof"></p>
+      <p>七批曾调整规则。最近一批和官网抽查都包含在总数中，不能相加。大样本取自 DunPilot 公开参考分，单独抽取 50 人到 Nexon 官网复核。国服还没有可直接对照的官分。</p>
+      <p id="sp-roundProof"></p>
+    </details>
+  </section>
+  <footer>DNF SCORE　/　115 级辅助职业　·　12.24 改版</footer>
+</div>
 </main>
 <script>
 "use strict";
@@ -1278,6 +1717,21 @@ const PanelMath = (() => {
     "krLines","krDirect","krNormal","krLate","krSpecial","krPieces","krAdditional","krEmblem","krSockets",...PanelNorm.keys];
   const values=()=>Object.fromEntries(names.map(k=>[k,f(k).value]));
   const mobile=document.querySelector(".mobileScore");
+  const entryArgs=new URLSearchParams(location.search);
+  let simple=entryArgs.get("input")!=="full"&&entryArgs.get("region")!=="kr";
+  function entryMode(fast,refresh=true){
+    simple=fast;
+    $("dealerView").dataset.entry=fast?"simple":"full";
+    $("fastEntry").setAttribute("aria-pressed",String(fast));
+    $("fullEntry").setAttribute("aria-pressed",String(!fast));
+    if(refresh)update();
+  }
+  $("fastEntry").onclick=()=>entryMode(true);
+  $("fullEntry").onclick=$("openFullEntry").onclick=()=>entryMode(false);
+  $("quickSheet").onclick=()=>{
+    if(!latest)return;
+    copy($("quickSheet"),sheetText(latest.v,latest.r,s,rows.map(x=>x.n)));
+  };
   const fmt=(n,d=6)=>n.toLocaleString("zh-CN",{maximumFractionDigits:d});
   const sign=(n,d=2)=>(n>0?"+":"")+fmt(n,d);
   const pct=n=>fmt(n)+"%";
@@ -1532,7 +1986,7 @@ const PanelMath = (() => {
     show("advancedNote",$("passiveField").hidden?"只填进图后额外增加的属强。+130 为参考值。":"进图额外属强默认 +130。总增幅只覆盖三攻还原，已核对等级可留空。");
     show("levelHelp",korean()?"官网「스킬」显示学习等级，不含装备加级。最终等级要计入生效加级，额外等级栏只填增加的部分。":"按技能栏的最终等级核对。相同技能只填一次，预选值仅供参考。");
     show("atkLabel",attackName());
-    show("pasteHelp",[M.names[f("type").value.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",korean()?"最终伤害增加":"技能伤害"].join(" → ")+"。可在末尾加第七项「减少冷却时间」。保留千位逗号和百分号即可。");
+    show("pasteHelp",panelLabels().slice(0,6).join(" → ")+"。可在末尾加第七项「减少冷却时间」。带名称的数值可打乱顺序，保留千位逗号和百分号即可。");
     if(korean()){
       const label=M.rareSkills[f("job").value];
       show("lateLabel",p.last+" · 95 级被动");
@@ -2070,6 +2524,29 @@ const PanelMath = (() => {
       note.textContent="浏览器未允许自动复制，已选中填写单，请手动复制。";
     }
   };
+  function panelLabels(){
+    return [M.names[f("type").value.slice(0,3)],attackName(),"最高属强","攻击强化","攻击强化增幅",korean()?"最终伤害增加":"技能伤害","减少冷却时间"];
+  }
+  function pastedNumbers(text){
+    const s=text.normalize("NFKC").trim().replace(/\s+%/g,"%");
+    // Only accept named attributes for the selected class. Do not silently
+    // reorder a partial panel, guess a stat or mix two characters.
+    if(/[\u3400-\u9fff]/.test(s)){
+      const labels=panelLabels(), vals=[];
+      const remain=s.replace(/([\u3400-\u9fff]+)\s*[:=]?\s*(\+?[\d,.]+%?)/g,(pair,name,value)=>{
+        const index=labels.indexOf(name);
+        if(index<0||vals[index]!=null)return pair;
+        vals[index]=value.replace(/^\+/,"");
+        return "";
+      });
+      if(/[^\s;、|]/.test(remain)||keys.some((_,i)=>!vals[i]))throw Error("请核对六个属性名，避免漏项或重复粘贴");
+      return vals;
+    }
+    const parts=s.split(/[\s;、|]+/).filter(Boolean);
+    if(parts.length===6||parts.length===7)return parts.map(v=>v.replace(/,$/,""));
+    const csv=s.split(/\s*,\s*/);
+    return csv.length===6||csv.length===7?csv:parts;
+  }
   function setupShortcuts(){
     for(const [s,o] of [[532.7,471.7],[418.9,502.9],[594.1,500],[437.2,332.9]]){
       const b=element("button","",s+" / "+o);
@@ -2093,9 +2570,11 @@ const PanelMath = (() => {
         catch{$("pasteStatus").classList.add("error");show("pasteStatus","填写单不完整或选项不匹配。请粘贴整份填写单，原输入已保留。");}
         return;
       }
-      const parts=$("pasteValues").value.normalize("NFKC").trim().replace(/\s+%/g,"%").split(/[\s、|]+/).filter(Boolean);
       const note=$("pasteStatus");
       note.classList.add("error");
+      let parts;
+      try{parts=pastedNumbers(incoming);}
+      catch(err){note.textContent=err.message+"。原输入已保留。";return;}
       const withCool=parts.length===keys.length+1;
       if(!withCool&&parts.length!==keys.length){
         note.textContent="识别到 "+parts.length+" 项。请按顺序填六项，末尾可加减少冷却时间。用空格或换行分开。";
@@ -2117,6 +2596,24 @@ const PanelMath = (() => {
       }catch(err){note.textContent=err.message+"。原输入已保留。";}
     };
     $("pasteValues").addEventListener("input",()=>show("pasteStatus",""));
+    f("stat").addEventListener("paste",e=>{
+      const str=e.clipboardData?.getData("text/plain")?.trim();
+      if(!str||!(str.startsWith("DNF")||str.split(/[\s、;；|]+/).length>=5||str.split(/[,，]/).length>=6))return;
+      e.preventDefault();
+      if(str.length>4096){$("pasteBox").open=true;show("pasteStatus","内容过长，请只粘贴六项属性或填写单。");return;}
+      $("pasteValues").value=str;
+      $("pasteApply").click();
+      if($("pasteStatus").classList.contains("error"))$("pasteBox").open=true;
+      else if(simple&&!str.startsWith("DNF"))$("pasteBox").open=false;
+    });
+    for(const [index,k] of keys.entries()){
+      f(k).enterKeyHint=index===keys.length-1?"done":"next";
+      f(k).addEventListener("keydown",e=>{
+        if(e.key!=="Enter"||e.isComposing)return;
+        e.preventDefault();
+        if(index<keys.length-1){const n=f(keys[index+1]);n.focus();n.select();}else f(k).blur();
+      });
+    }
   }
   const combinations={
     none:["没有这两类条件技伤",0,0,0,0],
@@ -2579,6 +3076,17 @@ const PanelMath = (() => {
     show("buffValue",r?"× "+fmt(r.reg.value):"—");
     show("skillValue",r?"× "+fmt(r.skill.multiplier*r.skill.late):"—");
     $("pin").disabled=$("copy").disabled=$("copyInputs").disabled=!r;
+    $("quickSheet").disabled=!r;
+    if(simple){
+      const count=keys.length-missing.length;
+      $("progress").firstElementChild.style.width=(100*count/keys.length)+"%";
+      const next=missing[0],labels={stat:M.names[raw.type.slice(0,3)],attack:attackName(),element:"最高属强",inc:"攻击强化",amp:"攻击强化增幅",damage:korean()?"最终伤害增加":"技能伤害"};
+      const pending=next?"下一项填写"+labels[next]+"。也可在第一个框粘贴六项数值。":"请选择「完整核对」检查提示中的参数。";
+      const state=!r?(next?"已填 "+count+" / 6 项":"请核对数值"):r.norm.defaults.length?"当前为粗估分":"沿用已填换算参数";
+      show("fastState",state);
+      show("fastHint",!r?pending:r.norm.defaults.length?"部分装备效果已按参考值折算。比较两套配装前，请先完整核对。":"已保留完整核对中的输入。改动配装后请一起更新。");
+      mobile.dataset.label=r?$("scoreLabel").textContent:"城镇面板";
+    }
     if(!r)$("math").append(element("p","tip",status));
     compare(r);
     mobile.classList.toggle("error",error);mobile.classList.toggle("noValue",!r);
@@ -2637,6 +3145,7 @@ const PanelMath = (() => {
   });
   form.addEventListener("submit",e=>e.preventDefault());
   f("region").onchange=()=>{
+    if(korean())entryMode(false,false);
     pinned=null;resetJob(f("job").value,f("type").value);update();
   };
   $("verifySkills").onclick=()=>{s.checked=!s.checked;update();};
@@ -2745,7 +3254,625 @@ const PanelMath = (() => {
   list(f("job"),jobNames,"刃影");
   list(f("cdChoice"),[["","暂不折算"],...Array.from({length:5},(_,v)=>[v,v+" 档"])],"");
   if(new URLSearchParams(location.search).get("region")==="kr")f("region").value="kr";
-  buildEmblems();setupShortcuts();resetJob("刃影");update();
+  entryMode(simple,false);buildEmblems();setupShortcuts();resetJob("刃影");update();
+})();
+/* The two public panels share this implementation. The score has no fitted
+   character anchor. Keep the sum/product order in sync with the CN calculator
+   and the independent locked KR trial in outputs/support_20261224. */
+const BuffPanelMath = (() => {
+  "use strict";
+  const jobs = Object.freeze({
+    "男圣骑": {title:"男圣骑 · 奶爸", stat:"体力", buff:"荣誉祝福", awake:"天启之光", k:1.021, m:1.12},
+    "女圣骑": {title:"女圣骑 · 奶妈", stat:"智力", buff:"勇气祝福", awake:"圣光天启", k:1.017, m:1.12},
+    "小魔女": {title:"小魔女 · 奶萝", stat:"智力", buff:"禁术吟咏", awake:"开幕！人偶剧场", k:.9775, m:1.155},
+    "缪斯":   {title:"缪斯 · 奶弓", stat:"精神", buff:"可爱节拍", awake:"梦想的舞台", k:1.0192, m:1.10},
+    "协战师": {title:"协战师", stat:"精神", buff:"军械强化", awake:"强袭策略·区域肃清", k:1.025, m:1.12}
+  });
+  const f = Math.fround;
+  const fields = {
+    b:["主 BUFF 力智",1,50000000], a:["主 BUFF 三攻",1,5000000], linked:["三觉力智",1,50000000],
+    stat:["站街主属性",1,999999], power:["站街增益量",1,50000000], amp:["增益量增幅",0,1000],
+    buff:["主 BUFF 等级",1,50,true], awake:["一觉等级",1,50,true], third:["三觉等级",1,50,true],
+    extra:["进图增益量",0,5000000], dungeon:["进图主属性变化",-99999,99999],
+    shift:["登记主属性差",-999999,999999], applicable:["主 BUFF 适用属性",1,999999],
+    powerShift:["登记增益量差",-5000000,5000000], ampShift:["登记增幅差",-1000,1000],
+    jadeTotal:["玉面总增幅",0,100], jadeAF:["主 BUFF 固定三攻",-6000,12000,true],
+    jadeA:["主 BUFF 三攻增幅",-100,200], jadeBF:["主 BUFF 固定力智",-1200,4000,true],
+    jadeB:["主 BUFF 力智增幅",-100,200], jadeW:["一觉固定力智",-1000,5000,true], jadeWA:["一觉力智增幅",-100,200]
+  };
+  const percentages = new Set(["amp","ampShift","jadeTotal","jadeA","jadeB","jadeWA"]);
+  const jadePerThousand = {jadeAF:500,jadeA:500,jadeBF:100,jadeB:500,jadeW:25,jadeWA:500};
+  function numeric(key, value) {
+    if(!Object.hasOwn(fields,key)) throw Error("无法识别该属性。");
+    const [label,lo,hi,integer] = fields[key];
+    if(typeof value!=="number" && typeof value!=="string") throw Error("请填写"+label+"。");
+    let str=String(value).normalize("NFKC").trim().replace(/−/g,"-");
+    if(percentages.has(key)) str=str.replace(/\s*%$/,"");
+    if(!/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(str)) throw Error("请核对"+label+"的数字格式。");
+    const n=Number(str.replaceAll(",",""));
+    if(!(n>=lo && n<=hi) || integer&&!Number.isInteger(n)) throw Error(label+"请填 "+lo+" 至 "+hi+(integer?" 的整数。":"。"));
+    return n;
+  }
+  function checkJob(job) {
+    if(!Object.hasOwn(jobs,job)) throw Error("请选择辅助转职。");
+    return jobs[job];
+  }
+  function finish(partyA,partyB,linked) {
+    const totals=f(linked+f(partyB+25000)),totalA=f(partyA+3300),factor=f(f(totals*f(.004))+1);
+    const raw=f(f(factor*totalA)*f(1.174241))*.001;
+    if(!(raw>=0 && Number.isSafeInteger(Math.floor(raw)))) throw Error("请核对输入的数量级。");
+    return {totals,totalA,factor,raw,score:Math.floor(raw)};
+  }
+  function direct(s) {
+    const {m,k}=checkJob(s.job);
+    const a=numeric("a",s.a), b=numeric("b",s.b), linked=numeric("linked",s.linked);
+    const combine=(offset=0)=>{
+      const adj=v=>Number.isInteger(v)?v+offset:v;
+      const partyA=f(f(adj(a))*f(m)),partyB=f(f(adj(b))*f(m));
+      return {partyA,partyB,...finish(partyA,partyB,f(adj(linked)))};
+    };
+    const result=combine(), range=[combine(-.5).score,combine(.5).score];
+    return {job:s.job,mode:"direct",k,m,a,b,linked,...result,range};
+  }
+  function jade(s) {
+    // Raw rolls give thousandths of one percentage point. They may alter the
+    // old base too. Correct a rounded whole-panel value only with corroboration.
+    const amp=numeric("amp",s.amp), withJade=s.ampSource!=="base";
+    if(s.kr) return {amp,amount:0,rolls:{},warning:""};
+    let milli=0, complete=true, count=0;
+    const rolls={};
+    for(const [key,coef] of Object.entries(jadePerThousand)){
+      const value=rolls[key]=numeric(key,s[key]??0);
+      if(!value) continue;
+      if(Math.abs(value*10-Math.round(value*10))>1e-7) complete=false;
+      milli+=Math.round(value*coef);
+      count++;
+    }
+    const readTotal=s.jadeTotal!=null && s.jadeTotal!=="";
+    const shown=readTotal?numeric("jadeTotal",s.jadeTotal):0;
+    const inferred=milli/1000,rounded=Math.floor((milli+5)/10)/100;
+    // Normal CN panel already contains the jade. Do not infer a hidden
+    // fraction from a partial list unless its tooltip sum is confirmed.
+    const matched=complete&&milli>0&&readTotal&&(shown===rounded||shown===inferred);
+    const amount=matched ? inferred : readTotal ? shown : 0;
+    let warning="", adjusted=amp;
+    if(!withJade){
+      if(!readTotal && count) throw Error("选择未计玉的增幅时，请补上玉面总增幅。");
+      adjusted=amp+amount;
+    }else if(matched && shown===rounded && Math.abs(amp*100-Math.round(amp*100))<1e-7){
+      adjusted=amp+amount-shown;
+    }
+    adjusted=Math.round(adjusted*1e9)/1e9;
+    if(withJade && readTotal && shown>amp+.005001) throw Error("玉面总增幅大于站街总增幅，请核对是否已含玉。");
+    if(count&&readTotal&&!matched) warning="词条折算与玉面总增幅不一致，保留所填总增幅，请核对各行数值。";
+    else if(count&&!readTotal) warning="按所填站街总增幅计算。若总数经过取整，可再填玉面总增幅核对小数。";
+    else if(!count&&shown>0) warning="只计总增幅。另有三攻或力智词条时，请补对应数值。";
+    return {amp:adjusted,amount,shown,matched,rolls,warning,count,inferred,withJade};
+  }
+  function town(s) {
+    const {k,m}=checkJob(s.job),j=jade(s),amp=j.amp;
+    const initial=numeric("stat",s.stat),stat=initial+numeric("dungeon",s.dungeon??0);
+    const power=numeric("power",s.power),extra=numeric("extra",s.extra??0);
+    const buff=numeric("buff",s.buff),awake=numeric("awake",s.awake),third=numeric("third",s.third);
+    const sr=s.shiftMode==="value" ? numeric("applicable",s.applicable) : stat+numeric("shift",s.shift??0);
+    const regP=power+extra+numeric("powerShift",s.powerShift??0),regR=amp+numeric("ampShift",s.ampShift??0);
+    if(Math.min(stat,sr,regP)<=0||Math.min(amp,regR)<0) throw Error("实穿、登记主属性和增益量必须大于 0，增幅不能为负。");
+    const pw=f((power+extra)*(1+amp/100)),pr=regP*(1+regR/100);
+    const level=awake>30?920*awake-17740:2*awake*awake+260*awake+260, link=(108+third)/100;
+    const qa=(36+1.8*buff)*k, qb=(150+11*buff)*k;
+    const oldScale=f(1/7500),wi=f(f(f(7500+f(stat))*oldScale)+1),wp=f(f(f(68000+pw)/f(8500))+1);
+    let a,b,first,linked,partyA,partyB,sc,g,h,old,base,oldA=qa,oldB=qb,oldAwake=0;
+    if(s.kr) {
+      g=f(f(f(sr)/f(2993))+1);
+      h=f(f(f(g/f(4800))*f(pr))+g);
+      const scale=f(g+h),coreB=f(qb),coreA=f(1.8*(buff+20)*k),party=f(1+f(m-1));
+      a=f(scale*coreA); b=f(scale*coreB);
+      partyA=f(scale*f(coreA*party)); partyB=f(scale*f(coreB*party));
+      old=f(1+f(oldScale*f(stat)));sc=f(f(f(wi*wp)+f(oldScale*f(stat)))+1);
+      base=f(f(f(level)*f(.00001))*f(10000));
+      first=f(sc*base); linked=f(sc*f(base*f(link)));
+    } else {
+      const u=j.rolls;
+      g=1+sr/2993;
+      h=g*(1+pr/4800);
+      oldA=(qa+u.jadeAF*(.1*k))*(1+u.jadeA/100);
+      oldB=(qb+u.jadeBF*k)*(1+u.jadeB/100);
+      if(Math.min(oldA,oldB)<0) throw Error("原始词条使主 BUFF 基础值为负，请核对。");
+      a=oldA*g+qa*h; b=oldB*g+qb*h;
+      partyA=f(f(a)*f(m));partyB=f(f(b)*f(m));
+      old=f(1+f(stat)*oldScale);sc=f(old+f(wi*wp));base=f(level/10);
+      const corrected=f(f(base+f(u.jadeW*.1))*f(1+u.jadeWA/100));
+      if(corrected<0) throw Error("原始词条使一觉基础值为负，请核对。");
+      oldAwake=corrected-base;
+      function w(ratio){
+        const skill=f(base*f(ratio)),change=f(f(corrected*f(ratio))-skill);
+        return f(f(sc*skill)+f(old*change));
+      }
+      first=w(1);linked=w(link);
+    }
+    return {job:s.job,mode:"town",k,m,jade:j,amp,stat,initial,sr,power,extra,regP,regR,pw,pr,buff,awake,third,
+            qa,qb,oldA,oldB,g,h,sc,base,oldAwake,old,link,a,b,partyA,partyB,first,linked,...finish(partyA,partyB,linked)};
+  }
+  function display(r) {
+    const a=Math.round(r.a),b=Math.round(r.b);
+    const tip={a,b,linked:Math.round(r.linked)};
+    if(r.mode==="town") Object.assign(tip,{sr:Math.floor(r.sr),stat:Math.floor(r.stat),first:Math.round(r.first)});
+    if(r.job==="小魔女") Object.assign(tip,{preferredA:Math.floor(a*115/100),preferredB:Math.floor(b*115/100)});
+    return tip;
+  }
+  return {jobs,fields,numeric,direct,town,display,jade,jadePerThousand};
+})();
+if(typeof module!=="undefined")module.exports=BuffPanelMath;
+(() => {
+  "use strict";
+  const M=BuffPanelMath, proof={"last":{"n":249,"hits":248,"exact":149,"p90":0.0378554,"max":1.07685},"all":{"n":1406,"hits":1377,"exact":785,"p90":0.0383148,"max":11.953528},"cards":{"n":50,"hits":49,"exact":26,"p90":0.0375665,"max":9.5199349},"jobs":{"协战师":{"n":50,"hits":50,"exact":29,"p90":0.0363814,"max":0.1908425},"女圣骑":{"n":50,"hits":50,"exact":36,"p90":0.0306014,"max":0.3116998},"小魔女":{"n":50,"hits":50,"exact":24,"p90":0.0380621,"max":0.0432109},"男圣骑":{"n":49,"hits":48,"exact":24,"p90":0.0405565,"max":1.07685},"缪斯":{"n":50,"hits":50,"exact":36,"p90":0.0289151,"max":0.0421524}},"round":{"n":1394,"max":2}};
+  const by=id=>document.getElementById(id), $=key=>by("sp-"+key), view=by("supportView");
+  if(!view) return;
+  const all=selector=>Array.from(view.querySelectorAll(selector));
+  const set=(key,text)=>$(key).textContent=text, toggle=(key,on)=>$(key).hidden=!on;
+  const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;};
+  const fmt=(v,d=6)=>Number.isFinite(v)?v.toLocaleString("zh-CN",{maximumFractionDigits:d}):"—";
+  const sign=(v,d=3)=>(v>0?"+":"")+fmt(v,d);
+  const gearKeys=["stat","power","amp"], castKeys=["b","a","linked"], levels=["buff","awake","third"];
+  const reg=["extra","dungeon","shift","applicable","powerShift","ampShift"];
+  const jadeKeys=["jadeTotal",...Object.keys(M.jadePerThousand)];
+  const presets={cn:[37,41,7],kr:[32,37,7]};
+  const spRegion=by("sp-region"), dealerRegion=document.querySelector("select[name=region]");
+  const job=()=>$("job").value, bio=()=>M.jobs[job()], kr=()=>spRegion.value==="kr";
+  const rootTitle=document.title, qs=new URLSearchParams(location.search);
+  const plainURL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"";
+  let mode="direct",part="stat",latest=null, pinned=null, active=false, savedClear=null;
+  let exampleKeys=new Set(),visitedSupport=false;
+  const isTown=()=>mode==="town", mainKeys=()=>isTown()?gearKeys:castKeys;
+  const axis=()=>job()==="男圣骑"?$("axis").value:bio().stat;
+  const isDoll=()=>job()==="小魔女";
+  const activeKeys=()=>isTown()?[...gearKeys,...levels,...reg.filter(k=>k!==($("shiftMode").value==="delta"?"applicable":"shift")),...kr()?[]:jadeKeys]:castKeys;
+  const raw=k=>$(k).value.trim(), filled=k=>!!raw(k), selectedKeys=()=>activeKeys().filter(filled);
+  const first=(key)=>{$(key).focus();$(key).select();};
+  const on=(id,fn)=>$(id).addEventListener("click",fn);
+  for(const [id,p] of Object.entries(M.jobs)) $("job").add(new Option(p.title,id));
+  $("job").value="小魔女";
+  spRegion.value=qs.get("region")==="kr"?"kr":"cn";
+  const shownTitle=()=>kr()?"韩服辅助分对照":"国服辅助分试算";
+  const modeName=()=>isTown()?"站街推算":"进图直算";
+  const storedKeys=()=>[...castKeys,...gearKeys,...levels,...reg,...jadeKeys,"job","axis","ampSource","shiftMode"];
+  const usingExample=()=>selectedKeys().some(k=>exampleKeys.has(k));
+  const collect=()=>({region:spRegion.value,mode,example:usingExample(),exampleKeys:[...exampleKeys],fields:Object.fromEntries(storedKeys().map(k=>[k,$(k).value]))});
+  function routeURL() {
+    const search=new URLSearchParams();
+    if(active) search.set("mode","support");
+    if(active&&isTown()) search.set("input","town");
+    if((active?spRegion:dealerRegion)?.value==="kr") search.set("region","kr");
+    return search.size?"?"+search.toString():"";
+  }
+  function publishRoute(){
+    if(!plainURL)return;
+    try{history.replaceState(history.state,"",plainURL+routeURL()+location.hash);}catch{}
+  }
+  function showMode(selected, updateURL=true){
+    active=selected;
+    by("dealerView").hidden=active;
+    view.hidden=!active;
+    by("dealerActions").hidden=active;
+    by("supportActions").hidden=!active;
+    by("chooseDealer").setAttribute("aria-pressed",String(!active));
+    by("chooseSupport").setAttribute("aria-pressed",String(active));
+    document.title=active?"DNF 辅助分计算器 · "+modeName()+" · "+(kr()?"韩服对照":"国服试算"):rootTitle;
+    if(active){visitedSupport=true;render();}
+    if(updateURL) publishRoute();
+  }
+  by("chooseDealer").addEventListener("click",()=>showMode(false));
+  by("chooseSupport").addEventListener("click",()=>{
+    if(!visitedSupport&&dealerRegion?.value==="kr"){spRegion.value="kr";syncJob();}
+    showMode(true);
+  });
+  if(dealerRegion)dealerRegion.addEventListener("change",()=>{if(!active)publishRoute();});
+  function setMode(next){
+    mode=next;
+    $("direct").setAttribute("aria-pressed",String(!isTown()));
+    $("town").setAttribute("aria-pressed",String(isTown()));
+    by("spDirectFields").hidden=isTown();
+    by("spTownFields").hidden=!isTown();
+    $("paste").setAttribute("aria-expanded","false");by("spPasteBox").hidden=true;
+    $("batch").value="";set("feedback","");toggle("copyFallback",false);
+    savedClear=null;
+    set("entryTitle",isTown()?"站街面板":"进图技能数值");
+    set("intro",isTown()?"先填三项站街属性，再核对技能等级、登记和进图加成。":"选转职，抄下进图后的三个增益数值，即时估算辅助分。");
+    set("pasteOrder",isTown()?"按站街主属性、增益量、增幅的顺序填三项，或粘贴完整填写单。":"按主 BUFF 力智、主 BUFF 三攻、三觉力智的顺序填三项，或粘贴完整填写单。");
+    mainKeys().forEach((k,i)=>$(k).enterKeyHint=i===2?"done":"next");
+    syncJob();
+  }
+  function changeMode(next){
+    if(mode===next) return;
+    setMode(next);showMode(true);
+  }
+  function syncJob(){
+    const p=bio();
+    toggle("axis",isTown()&&job()==="男圣骑");
+    set("bHint",p.buff+" · 队员增益");
+    set("aHint",p.buff+" · 队员增益");
+    set("skillName",p.buff);
+    set("thirdName",isDoll()?"终幕！人偶剧场":"三次觉醒 · 关联一觉");
+    set("buffName",p.buff);set("awakeName",p.awake);
+    set("statLabel","站街"+axis());set("applicableLabel","适用"+axis());
+    set("directHint",isDoll()?"奶萝填括号外的普通数值。偏爱由公式计入，三觉只填「终幕」的力智。":"填队员获得的技能加成。每行只抄一个数，三觉力智无需再加一觉。");
+    set("position","进图施放「"+p.buff+"」和三觉，依次查看两个增益图标里的队员适用效果。"+(isDoll()?"奶萝看括号前的数值。":"有多项相同增益时，任选一项。"));
+    set("ampHint",kr()?"站街增益量增幅，照抄百分数":$("ampSource").value==="base"?"填写未计玉的百分数":"填写已含玉的总百分数");
+    set("levelInfo","空白参考 "+presets[spRegion.value].join(" / ")+" 级");
+    levels.forEach((k,i)=>$(k).placeholder=String(presets[spRegion.value][i]));
+    toggle("jade",!kr());
+    toggle("valueLabel",$("shiftMode").value!=="delta");
+    toggle("deltaLabel",$("shiftMode").value==="delta");
+    set("resultLabel",shownTitle());
+    set("resultJob",p.title);set("mobileTitle",job()+" · 辅助分");
+    set("scope",(kr()?"韩服对照只用于比较。":"国服试算，尚无国服官分验证。")+"适用 115 级、三觉关联一觉。所有输入只在本页计算。");
+    const g={b:200000,a:40000,linked:400000};
+    for(const field of all("[data-guide]")){
+      const v=g[field.dataset.guide];
+      field.replaceChildren(el("b",fmt(v)));
+      if(isDoll()&&field.dataset.guide!=="linked") field.append(el("small"," ("+fmt(Math.floor(v*1.15))+")"));
+    }
+    showProof();
+  }
+  function values(){
+    const fields={job:job(),kr:kr(),ampSource:$("ampSource").value,
+      shiftMode:$("shiftMode").value==="value"&&filled("applicable")?"value":"delta"};
+    for(const k of selectedKeys()){
+      try{fields[k]=M.numeric(k,raw(k));}
+      catch(error){$(k).setAttribute("aria-invalid","true");throw error;}
+    }
+    if(isTown()) levels.forEach((k,i)=>{fields[k]??=presets[spRegion.value][i];});
+    return fields;
+  }
+  function line(dl,label,v,tone){
+    const row=el("div");
+    row.append(el("dt",label),el("dd",v,tone));
+    dl.append(row);
+  }
+  function resultValues(r){
+    const dl=$("values"),v=r?M.display(r):{};
+    const shown=(n,p)=>fmt(n)+(p?"  ("+fmt(p)+")":"");
+    dl.replaceChildren();
+    if(isTown()) {
+      line(dl,"登记适用"+axis(),fmt(v.sr));
+      line(dl,"觉醒适用"+axis(),fmt(v.stat));
+      line(dl,"结算增幅",r?fmt(r.amp)+"%":"—");
+    }
+    line(dl,"主 BUFF 力智",shown(v.b,v.preferredB));
+    line(dl,"主 BUFF 三攻",shown(v.a,v.preferredA));
+    if(isTown()) line(dl,"一觉力智",fmt(v.first));
+    line(dl,"三觉力智",fmt(v.linked));
+    if(isDoll()&&r) dl.append(el("small","括号内为偏爱队员的估算值"));
+  }
+  function render(){
+    $("amp").parentElement.classList.toggle("hasPercent",/[%％]$/.test(raw("amp")));
+    let fail="",input,r=null;
+    const todo=mainKeys().filter(k=>!filled(k));
+    for(const c of all("[data-sp][aria-invalid]")) c.removeAttribute("aria-invalid");
+    try{input=values();if(!todo.length)r=isTown()?M.town(input):M.direct(input);}
+    catch(e){fail=e.message;}
+    latest=r;
+    const count=3-todo.length;
+    const error=!!fail, example=usingExample();
+    const hasInput=selectedKeys().length>0;
+    const problem=error?fail:todo.length?"还需 "+todo.length+" 项 · "+(todo[0]==="stat"?"站街"+axis():M.fields[todo[0]][0]):"";
+    const status=problem||((example?"示例 · ":"")+modeName()+(isTown()?" · "+[r.buff,r.awake,r.third].join(" / ")+" 级":" · 已按职业换算"));
+    set("status",status);$("status").classList.toggle("sp-error",error);
+    toggle("checkOrder",!isTown()&&!!r&&r.a>=r.b);
+    if(!isTown()&&r&&r.a>=r.b)$("checkOrder").firstElementChild.textContent="三攻不小于力智，请确认前两项的顺序。";
+    set("score",r?fmt(r.score):"—");
+    set("mobileValue",r?(example?"示例 ":"")+fmt(r.score):error?"请核对数值":"已填 "+count+" / 3");
+    $("score").classList.toggle("sp-pending",!r);
+    for(const id of ["pin","copy","sheet"])$(id).disabled=!r;
+    set("clear",savedClear&&!hasInput?"撤销清空":"清空");
+    $("clear").disabled=!hasInput&&!savedClear;
+    toggle("example",!hasInput);
+    all(".sp-progress i").forEach((el,i)=>el.classList.toggle("sp-filled",filled(mainKeys()[i])&&$(mainKeys()[i]).getAttribute("aria-invalid")!=="true"));
+    for(const btn of all("[data-extra]"))btn.setAttribute("aria-pressed",String(Number(btn.dataset.extra)===(input?.extra??(filled("extra")?NaN:0))));
+    const regFilled=reg.some(k=>k!=="extra"&&activeKeys().includes(k)&&filled(k));
+    set("regSummary",regFilled?"已调整":"默认相同");
+    set("jadeSummary",jadeKeys.some(filled)?"已填写":"可选");
+    const jade=r?.jade;
+    set("jadeNote",jade?.warning||(jade?.matched?"玉面 "+fmt(jade.shown)+"%，按词条精度计入 "+fmt(jade.amount)+"%，结算增幅 "+fmt(jade.amp)+"%。":""));
+    $("jadeNote").classList.toggle("sp-error",!!jade?.warning);
+    let note="";
+    if(isTown()){
+      const notChecked=levels.filter(k=>!filled(k)).length;
+      note=[notChecked?"未填等级按参考值。":"",regFilled?"":"登记属性暂按实穿。",filled("extra")?"":"进图加成暂按 0。",
+          jade?.warning||"",r&&r.regR!==r.amp?"登记增幅 "+fmt(r.regR)+"%。":""].filter(Boolean).join("");
+      if(!note) note="三觉按关联一觉结算，最终分使用取整前的技能值。";
+    }else if(r){
+      note=r.range[0]===r.range[1]?"使用所填技能数值计算。":"仅考虑技能显示取整，估算约 "+fmt(r.range[0])+" – "+fmt(r.range[1])+" 分。";
+    }else note="可在第一个框一次粘贴三个数字。";
+    set("assume",(example?"含示例数据，请核对后使用。":"")+note);
+    resultValues(r);comparison();detail();
+  }
+  function comparison(){
+    const chip=$("delta");chip.replaceChildren();toggle("delta",!!pinned);
+    toggle("pinnedActions",!!pinned);
+    set("pin",pinned?"更新对照":"设为对照");
+    if(!pinned) return;
+    chip.append(el("span","对照　"+(pinned.state.example?"示例 · ":"")+(pinned.state.region==="kr"?"韩服":"国服")+" · "+pinned.state.fields.job+" · "+(pinned.state.mode==="town"?"站街":"进图")+"　"+fmt(pinned.score)+" 分"));
+    if(latest){
+      const diff=latest.score-pinned.score,pct=(latest.raw/pinned.raw-1)*100;
+      chip.append(el("strong",sign(diff)+" 分　"+sign(pct,4)+"%",diff<0?"sp-error":""));
+    }
+  }
+  function detail(animate=false){
+    const p=bio(),r=latest;
+    const v={stat:fmt(r?.factor),attack:fmt(r?.totalA),scale:"0.001174241",total:fmt(r?.score)};
+    for(const b of all("[data-part]")){
+      b.setAttribute("aria-pressed",String(part===b.dataset.part));b.querySelector("b").textContent=v[b.dataset.part];
+    }
+    const area=$("detail"),full=$("arithmetic");
+    area.replaceChildren();full.replaceChildren();
+    const list=el("dl"),grid=el("div",null,animate?"sp-trace is-changing":"sp-trace"),about=el("div");
+    const pair=(label,num,suffix="")=>line(list,label,typeof num==="string"?num:fmt(num)+suffix);
+    const head=(title,text)=>{about.append(el("h3",title),el("p",text));};
+    const why=isDoll()?"两名普通队员各 ×1.1，偏爱队员 ×1.265。三人平均得到 1.155。":"该转职的队伍增益倍率为 "+fmt(p.m)+"。";
+    if(part==="stat"){
+      head("力智倍率",why+"主 BUFF 先换算成全队平均增益，再加三觉力智。");
+      pair("固定力智",25000);pair("主 BUFF 力智 × "+fmt(p.m),r?.partyB);
+      pair("三觉力智",r?.linked);pair("1 + 合计 × 0.004",r?.factor);
+    }else if(part==="attack"){
+      head("队伍三攻",why+"取主 BUFF 的一项攻击力，物理、魔法、独立无需相加。");
+      pair("固定三攻",3300);pair("主 BUFF 三攻",r?.a);
+      pair("队伍倍率","× "+fmt(p.m));pair("队伍三攻",r?.totalA);
+    }else if(part==="scale"){
+      head("分数换算","1.174241 来自公开实测与韩服样本复核，末位精度尚未得到官方确认。");
+      pair("实测系数","× 1.174241");pair("单位换算","÷ 1,000");pair("合并展示","× 0.001174241");
+    }else{
+      head("辅助分","先用未取整的增益参与运算。进图直算仅掌握输入的显示值，会有小幅取整误差。");
+      pair("力智倍率",r?.factor);pair("队伍三攻",r?.totalA);pair("取整前",r?.raw);pair("向下取整",r?.score);
+    }
+    grid.append(about,list);area.append(grid);
+    const add=(label,value)=>full.append(el("h3",label),el("p",value));
+    if(!r){add("辅助分","向下取整 { [1 + (25,000 + 主 BUFF 力智 × "+fmt(p.m)+" + 三觉力智) × 0.004] × (3,300 + 主 BUFF 三攻 × "+fmt(p.m)+") × 1.174241 ÷ 1,000 }");return;}
+    if(isTown()){
+      const j=r.jade,u=j.rolls;
+      if(j.count){
+        const terms=Object.keys(M.jadePerThousand).filter(k=>u[k]).map(k=>fmt(u[k])+" × "+fmt(M.jadePerThousand[k]/1000));
+        add("玉面词条折算",terms.join(" + ")+" ≈ "+fmt(j.inferred)+"%。"+(j.matched?"已按原始词条校正。":"按已填增幅口径结算。"));
+      }
+      add("两套适用属性","主 BUFF 用 "+fmt(r.sr)+"，觉醒用 "+fmt(r.stat)+"。职业技能系数 "+fmt(r.k)+" 只乘一次。");
+      add("登记有效增益量",fmt(r.regP)+" × (1 + "+fmt(r.regR)+"%) = "+fmt(r.pr));
+      add("实穿有效增益量","("+fmt(r.power)+" + "+fmt(r.extra)+") × (1 + "+fmt(r.amp)+"%) ≈ "+fmt(r.pw));
+      const g="(1 + "+fmt(r.sr)+" ÷ 2,993)",h="(1 + "+fmt(r.pr)+" ÷ 4,800)";
+      const skill=(base,flat,amp)=>"["+base+(flat?" + "+fmt(flat):"")+"] × "+fmt(r.k)+(amp?" × (1 + "+fmt(amp)+"%)":"");
+      add("主 BUFF 三攻",g+" × {"+skill("36 + 1.8 × "+r.buff,(u.jadeAF||0)/10,u.jadeA)+" + (36 + 1.8 × "+r.buff+") × "+fmt(r.k)+" × "+h+"} ≈ "+fmt(r.a));
+      add("主 BUFF 力智",g+" × {"+skill("150 + 11 × "+r.buff,u.jadeBF,u.jadeB)+" + (150 + 11 × "+r.buff+") × "+fmt(r.k)+" × "+h+"} ≈ "+fmt(r.b));
+      const s=fmt(r.stat),aw=r.awake;
+      const baseExpr=aw>30?"(920 × "+aw+" − 17,740) ÷ 10":"(2 × "+aw+"² + 260 × "+aw+" + 260) ÷ 10";
+      add("一觉基础",baseExpr+" ≈ "+fmt(r.base));
+      const core=fmt(r.base)+" × [(1 + "+s+" ÷ 7,500) + (2 + "+s+" ÷ 7,500) × (9 + "+fmt(r.pw)+" ÷ 8,500)]";
+      const extra=r.oldAwake?" + [("+fmt(r.base)+" + "+fmt((u.jadeW||0)/10)+") × (1 + "+fmt(u.jadeWA||0)+"%) − "+fmt(r.base)+"] × (1 + "+s+" ÷ 7,500)":"";
+      add("一觉力智",core+extra+" ≈ "+fmt(r.first));
+      add("三觉力智","("+core+extra+") × (108 + "+r.third+") ÷ 100 ≈ "+fmt(r.linked));
+    }
+    add("代入辅助分","[1 + (25,000 + "+fmt(r.b)+" × "+fmt(r.m)+" + "+fmt(r.linked)+") × 0.004] × (3,300 + "+fmt(r.a)+" × "+fmt(r.m)+") × 1.174241 ÷ 1,000 ≈ "+fmt(r.raw)+" → "+fmt(r.score));
+    full.append(el("small","为便于阅读，算式合并了同类项。程序在部分节点使用单精度，最终向下取整。"));
+  }
+  function showProof(){
+    const dst=$("tests");dst.replaceChildren();
+    const m=proof.jobs[job()];
+    const row=(label,a)=>{
+      const line=el("div");line.append(el("strong",label),el("b",fmt(a.hits)+" / "+fmt(a.n)+" · "+fmt(a.hits*100/a.n,2)+"%"));
+      const bar=el("meter");bar.min=0;bar.max=a.n;bar.value=a.hits;bar.setAttribute("aria-label",label+"误差小于百分之一的人数");
+      line.append(bar,el("small","同分 "+fmt(a.exact)+" 人　P90 "+fmt(a.p90,5)+"%　最大 "+fmt(a.max,5)+"%"));dst.append(line);
+    };
+    row("最新独立批次",proof.last);row("七批累计",proof.all);row("Nexon 官网抽查",proof.cards);
+    set("jobProof","最新一批 · "+job()+" "+m.hits+" / "+m.n+" 人误差小于 1%，"+m.exact+" 人完全同分。P90 为误差从小到大排列后第 90% 位置的数值。");
+    set("roundProof","只测输入取整影响　"+fmt(proof.round.n)+" 份推算的技能值取整后再直算，与完整公式最多相差 "+proof.round.max+" 分。此项未使用游戏截图验证。");
+  }
+  function fillState(s){
+    spRegion.value=s.region;
+    for(const k of storedKeys())$(k).value=s.fields[k]??"";
+    exampleKeys=new Set(s.exampleKeys||[]);
+    setMode(s.mode);
+    for(const [id,keys] of [["reg",reg.slice(1)],["jade",jadeKeys]])$(id).open=keys.some(k=>!!s.fields[k]);
+    showMode(true);
+  }
+  function emptyState(){
+    return {region:spRegion.value,mode,example:false,fields:{job:job(),axis:$("axis").value,shiftMode:"value",ampSource:"total"}};
+  }
+  function demo(){
+    // These are made-up values. Generate both readings from the same inputs.
+    const [buff,awake,third]=presets[spRegion.value];
+    const data={job:job(),kr:kr(),stat:11000,power:350000,amp:25,extra:1500,buff,awake,third,shift:-20};
+    const tip=M.display(M.town(data));
+    if(isTown()){
+      $("shiftMode").value="delta";
+      for(const k of [...gearKeys,...levels,"extra","shift"])$(k).value=String(data[k]);
+    }else for(const k of castKeys)$(k).value=String(tip[k]);
+    for(const k of selectedKeys())exampleKeys.add(k);
+    savedClear=null;
+    set("feedback","示例使用虚构的属性，清空后即可换成自己的数字。");
+    syncJob();render();
+  }
+  function clearCurrent(){
+    if(savedClear&&!selectedKeys().length){const prev=savedClear;fillState(prev);set("feedback","已恢复刚才的填写。");return;}
+    savedClear=collect();
+    const keys=isTown()?[...gearKeys,...levels,...reg,...jadeKeys]:castKeys;
+    for(const k of keys){$(k).value="";exampleKeys.delete(k);}
+    if(isTown()){
+      $("shiftMode").value="value";$("ampSource").value="total";
+      $("reg").open=false;$("jade").open=false;
+    }
+    $("batch").value="";set("feedback","");toggle("copyFallback",false);
+    syncJob();render();
+  }
+  function changed(event){
+    const changedKey=event?.target?.dataset?.sp;
+    if(changedKey)exampleKeys.delete(changedKey);
+    savedClear=null;
+    toggle("copyFallback",false);
+    set("feedback",usingExample()?"部分数值来自示例，请一并核对。":"");
+    render();
+  }
+  function switchRegion(){
+    if(kr())$("jade").open=false;
+    syncJob();changed();showMode(true);
+  }
+  const sheetPrefix="DNF辅助填写单 1";
+  const sheetLabels={...Object.fromEntries(Object.entries(M.fields).map(([k,v])=>[k,v[0]])),axis:"属性方向",shiftMode:"登记方式",ampSource:"增幅口径"};
+  function exportSheet(){
+    const fields=values();
+    const rows=[sheetPrefix,"地区="+(kr()?"韩服":"国服"),"转职="+job(),"模式="+modeName()];
+    if(usingExample())rows.push("示例项="+selectedKeys().filter(k=>exampleKeys.has(k)).map(k=>sheetLabels[k]).join("|"));
+    if(isTown()){
+      if(job()==="男圣骑")rows.push("属性方向="+axis());
+      rows.push("登记方式="+($("shiftMode").value==="delta"?"差值":"适用属性"));
+      if(!kr())rows.push("增幅口径="+($("ampSource").value==="total"?"已含玉":"未计玉"));
+    }
+    for(const k of activeKeys())if(filled(k))rows.push(sheetLabels[k]+"="+fields[k]);
+    return rows.join("\n");
+  }
+  function parseSheet(text){
+    const lines=text.split(/\r?\n/);
+    if(lines.shift()!==sheetPrefix)throw Error("请粘贴本页复制的辅助填写单。");
+    const map=new Map();
+    for(const l of lines){
+      const [k,v,...other]=l.split("=");
+      if(!k||!v||other.length||map.has(k))throw Error("填写单有空项或重复项。");
+      map.set(k,v);
+    }
+    const take=k=>{const v=map.get(k);map.delete(k);return v;};
+    const pick=(k,pairs)=>{
+      const v=take(k);
+      if(!Object.hasOwn(pairs,v))throw Error("请核对填写单中的"+k+"。");
+      return pairs[v];
+    };
+    const s=emptyState(),d=s.fields;
+    s.region=pick("地区",{"韩服":"kr","国服":"cn"});
+    s.mode=pick("模式",{"进图直算":"direct","站街推算":"town"});
+    d.job=take("转职");
+    if(!Object.hasOwn(M.jobs,d.job))throw Error("填写单中的转职不在辅助列表。");
+    const isPanel=s.mode==="town",isKR=s.region==="kr";
+    if(isPanel){
+      if(d.job==="男圣骑")d.axis=pick("属性方向",{"体力":"体力","精神":"精神"});
+      d.shiftMode=pick("登记方式",{"差值":"delta","适用属性":"value"});
+      if(!isKR)d.ampSource=pick("增幅口径",{"已含玉":"total","未计玉":"base"});
+    }
+    const allowed=isPanel?[...gearKeys,...levels,...reg.filter(k=>k!==(d.shiftMode==="delta"?"applicable":"shift")),...(isKR?[]:jadeKeys)]:castKeys;
+    for(const k of allowed){
+      if(!map.has(sheetLabels[k]))continue;
+      d[k]=String(M.numeric(k,take(sheetLabels[k])));
+      if(d[k].length>$(k).maxLength)throw Error("填写单数字过长。");
+    }
+    const examples=take("示例项")?.split("|")||[];
+    s.exampleKeys=examples.map(label=>{
+      const k=allowed.find(k=>sheetLabels[k]===label&&d[k]!=null);
+      if(!k)throw Error("请核对填写单中的示例项。");
+      return k;
+    });
+    if(map.size||(isPanel?gearKeys:castKeys).some(k=>!d[k]))throw Error("填写单中有未识别的行，或缺少必要属性。");
+    const check={...d,kr:isKR};
+    if(isPanel){
+      if(!d.applicable)check.shiftMode="delta";
+      levels.forEach((k,i)=>check[k]??=presets[s.region][i]);
+      M.town(check);
+    }else M.direct(check);
+    // Import only the selected calculation path, leaving the other draft intact.
+    const inactive=isPanel?castKeys:[...gearKeys,...levels,...reg,...jadeKeys,"axis","ampSource","shiftMode"];
+    for(const k of inactive){d[k]=$(k).value;if(exampleKeys.has(k))s.exampleKeys.push(k);}
+    return s;
+  }
+  function ordinary(text){
+    if(!isDoll()||isTown())return text;
+    return text.replace(/([\d,]+)\s*\(\s*[\d,]+\s*\)/g,"$1");
+  }
+  function parseThree(text){
+    const raw=ordinary(text.normalize("NFKC")).trim().replace(/[;；、|]+/g," ").replace(/\s+%/g,"%");
+    const chunks=raw.split(/[\s]+/g);
+    const vals=chunks.length===3?chunks.map(x=>x.replace(/,$/,"")):raw.split(/\s*,\s*/);
+    if(vals.length!==3)throw Error("请按顺序粘贴三个数，用空格或换行分隔。");
+    return vals.map((v,i)=>String(M.numeric(mainKeys()[i],v)));
+  }
+  function applyBatch(text){
+    try{
+      const clean=text.trim();
+      if(clean.length>2048) throw Error("粘贴内容过长。");
+      if(clean.startsWith(sheetPrefix))fillState(parseSheet(clean));
+      else {
+        const data=parseThree(clean);mainKeys().forEach((k,i)=>{$(k).value=data[i];exampleKeys.delete(k);});
+        changed();
+      }
+      by("spPasteBox").hidden=true;$("paste").setAttribute("aria-expanded","false");
+      $("batch").value="";set("feedback",clean.startsWith(sheetPrefix)?"已恢复填写单。":"已填入三项数值。");
+    }catch(e){set("feedback",e.message);}
+  }
+  async function copy(b,text){
+    try{
+      await navigator.clipboard.writeText(text);
+      if(!b.dataset.caption)b.dataset.caption=b.textContent;
+      b.textContent="已复制";clearTimeout(b._timer);
+      b._timer=setTimeout(()=>b.textContent=b.dataset.caption,1300);
+    }catch{
+      toggle("copyFallback",true);$("clipboard").value=text;first("clipboard");
+    }
+  }
+  function copyResult(){
+    if(!latest)return;
+    const r=latest,tip=M.display(r);
+    const info=[shownTitle()+" · "+job()+" · "+modeName()+(usingExample()?" · 示例":"")+"　"+fmt(r.score)+" 分",
+      bio().buff+"　力智 "+fmt(tip.b)+"，三攻 "+fmt(tip.a),"三觉力智 "+fmt(tip.linked)];
+    if(isTown())info.push("适用"+axis()+"　主 BUFF "+fmt(tip.sr)+"，觉醒 "+fmt(tip.stat)+"，一觉力智 "+fmt(tip.first));
+    if(isDoll())info.push("偏爱　力智 "+fmt(tip.preferredB)+"，三攻 "+fmt(tip.preferredA));
+    if(pinned)info.push("与 "+fmt(pinned.score)+" 分对照　"+sign(r.score-pinned.score)+" 分");
+    info.push($("assume").textContent,"玩家试算，仅供参考。");
+    if(plainURL)info.push(plainURL+routeURL());
+    copy($("copy"),info.filter(Boolean).join("\n"));
+  }
+  on("direct",()=>changeMode("direct"));on("town",()=>changeMode("town"));
+  on("example",demo);on("clear",clearCurrent);
+  on("swap",()=>{
+    [$("a").value,$("b").value]=[$("b").value,$("a").value];
+    if(exampleKeys.has("a")!==exampleKeys.has("b")){
+      const old=exampleKeys.has("a")?"a":"b";exampleKeys.delete(old);exampleKeys.add(old==="a"?"b":"a");
+    }
+    changed();
+  });
+  on("paste",()=>{
+    const box=by("spPasteBox");box.hidden=!box.hidden;$("paste").setAttribute("aria-expanded",String(!box.hidden));
+    if(!box.hidden)$("batch").focus();
+  });
+  on("apply",()=>applyBatch($("batch").value));
+  on("sheet",()=>{if(latest)copy($("sheet"),exportSheet());});
+  on("copy",copyResult);
+  on("copied",()=>{toggle("copyFallback",false);$("clipboard").value="";});
+  on("pin",()=>{if(latest){pinned={score:latest.score,raw:latest.raw,state:collect()};comparison();}});
+  on("restore",()=>{if(pinned)fillState(pinned.state);});
+  on("unpin",()=>{pinned=null;comparison();});
+  on("share",()=>copy($("share"),plainURL+routeURL()));
+  toggle("share",!!plainURL);
+  for(const b of all("[data-part]"))b.addEventListener("click",()=>{part=b.dataset.part;detail(true);});
+  for(const b of all("[data-extra]"))b.addEventListener("click",()=>{$("extra").value=b.dataset.extra;exampleKeys.delete("extra");changed();});
+  for(const k of ["job","axis","shiftMode","ampSource"])$(k).addEventListener("change",()=>{syncJob();changed();});
+  spRegion.addEventListener("change",switchRegion);
+  for(const input of all("[data-sp]")){
+    input.addEventListener("input",changed);
+    input.addEventListener("keydown",e=>{
+      if(e.key!=="Enter"||e.isComposing)return;
+      e.preventDefault();
+      const i=mainKeys().indexOf(input.dataset.sp);
+      if(i>=0&&i<2)first(mainKeys()[i+1]);else input.blur();
+    });
+    input.addEventListener("paste",e=>{
+      const t=e.clipboardData?.getData("text/plain").trim();
+      if(!t)return;
+      const before=t.normalize("NFKC"),clean=ordinary(before);
+      if(clean!==before&&["b","a"].includes(input.dataset.sp)&&/^[\d,]+$/.test(clean)){
+        e.preventDefault();input.value=clean;input.dispatchEvent(new Event("input",{bubbles:true}));return;
+      }
+      if(!(input.dataset.sp===mainKeys()[0]||t.startsWith(sheetPrefix)))return;
+      if(t.startsWith(sheetPrefix)||clean.split(/\s+/).length>=3||/[;；、|]/.test(t)||
+         (clean.split(",").length===3&&!/^\d{1,3}(,\d{3}){2}$/.test(clean))){
+        e.preventDefault();applyBatch(t);
+      }
+    });
+  }
+  setMode(qs.get("input")==="town"?"town":"direct");
+  showMode(qs.get("mode")==="support",false);
 })();
 </script>
 </body>
